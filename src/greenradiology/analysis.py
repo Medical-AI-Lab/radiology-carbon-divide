@@ -123,12 +123,38 @@ EMBER_GRID_FILE = EXTERNAL_DATA / "ember_carbon_intensity_yearly.csv"
 WORLDBANK_POP_FILE = EXTERNAL_DATA / "worldbank_population.csv"
 FACTORY_ENV = Path("/srv/projects/factory_gh/.env")
 
+# Per-examination electricity anchors. The 2021 anchors are the
+# best-measured values (Heye et al., Radiology 2020, University Hospital
+# Basel full-year metering): CT is all-state annual consumption amortised
+# per examination (78,679 kWh / 23,712 examinations = 3.3), MRI is the
+# directly reported active-state (room-time) mean (19.9). The
+# measurement-boundary asymmetry is disclosed in the Methods.
 CT_KWH_2021 = 3.3
 MRI_KWH_2021 = 19.9
-CT_KWH_2012_REFERENCE = 5.5
-MRI_KWH_2012_REFERENCE = 23.8
-CT_KWH_2030_EFFICIENCY_SENSITIVITY = 2.8
-MRI_KWH_2030_EFFICIENCY_SENSITIVITY = 17.0
+# Literature-mean anchors (Kouropoulos, J Urban Environ Eng 2018, Table 1):
+# mixed-boundary per-examination means compiled from Heye 2017, Twomey
+# 2012, and NREL 2014 for CT (5.53 +/- 31.55%) and from Herrmann 2012,
+# COCIR 2012, and NREL 2014 for MRI (15.63 +/- 22.96%). Used as an
+# anchor-choice sensitivity that perturbs both the level and the CT:MRI
+# mix; these are not year-specific measurements.
+CT_KWH_LITERATURE_MEAN = 5.5
+MRI_KWH_LITERATURE_MEAN = 15.6
+# Highest per-examination MRI value in the same compilation (NREL
+# day-amortised unit); Monte Carlo upper corner.
+MRI_KWH_LITERATURE_MAX = 25.8
+# Roletto et al. (Eur Radiol Exp 2026) measured a 16.3% reduction in
+# 10-year cumulative total energy between consecutive MRI scanner
+# generations (Magnetom Aera -> Sola). Dividing the 2021 anchors by
+# (1 - 0.163) yields earlier-generation anchors for the reference
+# scenario; multiplying yields the 2030 efficiency sensitivity. The
+# measured saving is predominantly idle/standby (-39% idle, -10%
+# stand-by, -2% active), so applying it uniformly to the anchors is an
+# analytic assumption, stated as such in the Methods.
+GENERATIONAL_EFFICIENCY_SAVING = 0.163
+CT_KWH_EARLIER_GENERATION = 3.9    # 3.3 / (1 - 0.163) = 3.94
+MRI_KWH_EARLIER_GENERATION = 23.8  # 19.9 / (1 - 0.163) = 23.78
+CT_KWH_2030_EFFICIENCY_SENSITIVITY = 2.8    # 3.3 * (1 - 0.163) = 2.76
+MRI_KWH_2030_EFFICIENCY_SENSITIVITY = 16.7  # 19.9 * (1 - 0.163) = 16.66
 
 ENERGY_INTENSITY_SCENARIOS = {
     "constant_2021": {
@@ -139,20 +165,20 @@ ENERGY_INTENSITY_SCENARIOS = {
         "mri_start": MRI_KWH_2021,
         "mri_end": MRI_KWH_2021,
     },
-    "constant_2012": {
-        "label": "Sensitivity (constant 2012)",
+    "literature_mean": {
+        "label": "Sensitivity (literature-mean anchors)",
         "role": "Sensitivity",
-        "ct_start": CT_KWH_2012_REFERENCE,
-        "ct_end": CT_KWH_2012_REFERENCE,
-        "mri_start": MRI_KWH_2012_REFERENCE,
-        "mri_end": MRI_KWH_2012_REFERENCE,
+        "ct_start": CT_KWH_LITERATURE_MEAN,
+        "ct_end": CT_KWH_LITERATURE_MEAN,
+        "mri_start": MRI_KWH_LITERATURE_MEAN,
+        "mri_end": MRI_KWH_LITERATURE_MEAN,
     },
-    "linear_decline_reference": {
-        "label": "Reference scenario (linear decline)",
+    "generational_efficiency": {
+        "label": "Reference scenario (generational efficiency)",
         "role": "Reference scenario",
-        "ct_start": CT_KWH_2012_REFERENCE,
+        "ct_start": CT_KWH_EARLIER_GENERATION,
         "ct_end": CT_KWH_2021,
-        "mri_start": MRI_KWH_2012_REFERENCE,
+        "mri_start": MRI_KWH_EARLIER_GENERATION,
         "mri_end": MRI_KWH_2021,
     },
 }
@@ -543,9 +569,11 @@ def load_panel():
     panel["grid_gco2"] = panel["grid_gco2_measured"].fillna(panel["grid_gco2_proxy"])
 
     # Literature-anchored electricity use per examination. The primary
-    # analysis holds the 2021 values constant across all years, avoiding an
-    # implicit claim that the 2012-2021 fleet followed a measured efficiency
-    # trajectory. Linear decline is retained only as a reference scenario.
+    # analysis holds the measured 2021 anchors constant across all years,
+    # avoiding an implicit claim that the 2012-2021 fleet followed a
+    # measured efficiency trajectory. Alternative anchor choices and a
+    # generational-efficiency decline are retained as non-primary
+    # specifications (ENERGY_INTENSITY_SCENARIOS).
     panel = apply_energy_intensity_scenario(panel, "constant_2021")
 
     # COVID dummy
@@ -1318,8 +1346,8 @@ def energy_intensity_scenario_sensitivity(panel):
     end = int(panel["year"].max())
     scenario_order = [
         "constant_2021",
-        "constant_2012",
-        "linear_decline_reference",
+        "literature_mean",
+        "generational_efficiency",
     ]
     for scenario_key in scenario_order:
         scenario = ENERGY_INTENSITY_SCENARIOS[scenario_key]
@@ -1367,7 +1395,7 @@ def energy_intensity_scenario_sensitivity(panel):
         OUTPUT_DATA / "energy_intensity_scenario_sensitivity.csv",
         index=False,
     )
-    reference_lmdi = lmdi_by_scenario["linear_decline_reference"]
+    reference_lmdi = lmdi_by_scenario["generational_efficiency"]
     reference_lmdi.to_csv(
         OUTPUT_DATA / "lmdi_reference_efficiency_decomposition.csv",
         index=False,
@@ -1599,8 +1627,13 @@ def monte_carlo_sensitivity(panel, n_iter=5000, seed=20260512):
     q4_q1_ratios = []
     clean_reductions = []
     for _ in range(n_iter):
+        # Modes are the 2021 anchors; corners are citable literature
+        # values: CT lower = Roletto-derived efficiency value (2.8),
+        # CT upper = Kouropoulos literature mean (5.5); MRI lower =
+        # Kouropoulos literature mean (15.6), MRI upper = highest value
+        # in the same compilation (NREL day-amortised, 25.8).
         ct_kwh = rng.triangular(2.8, 3.3, 5.5)
-        mri_kwh = rng.triangular(17.0, 19.9, 23.8)
+        mri_kwh = rng.triangular(15.6, 19.9, 25.8)
         grid_multiplier = rng.normal(1.0, 0.10, size=len(grid))
         grid_sample = grid * np.clip(grid_multiplier, 0.75, 1.25)
         activity = ct * ct_kwh + mri * mri_kwh
