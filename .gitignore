@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+tmp/
+outputs/*
+!outputs/analysis
+outputs/analysis/*
+!outputs/analysis/data
+outputs/analysis/data/*
+!outputs/analysis/data/key_numbers.json
+.venv/
+manuscript/

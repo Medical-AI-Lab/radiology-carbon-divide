@@ -1,0 +1,77 @@
+country_code,modality,provider_scope,observed_years_window,observed_years_total,first_observed,last_observed,imputed_window_years,included,exclusion_reason
+AUS,CT,Total,10,17,2007.0,2023.0,,True,
+AUS,MRI,Total,10,17,2007.0,2023.0,,True,
+AUT,CT,Hospitals,10,19,2005.0,2023.0,,True,
+AUT,MRI,Hospitals,10,19,2005.0,2023.0,,True,
+BEL,CT,Total,10,19,2005.0,2023.0,,True,
+BEL,MRI,Total,10,19,2005.0,2023.0,,True,
+CAN,CT,Total,5,12,2005.0,2022.0,,False,CT: only 5 in-window observed years (threshold 6; observed 2005-2022); MRI: only 5 in-window observed years (threshold 6; observed 2005-2022)
+CAN,MRI,Total,5,12,2005.0,2022.0,,False,CT: only 5 in-window observed years (threshold 6; observed 2005-2022); MRI: only 5 in-window observed years (threshold 6; observed 2005-2022)
+CHE,CT,Hospitals,9,11,2013.0,2023.0,2012,True,
+CHE,MRI,Hospitals,9,11,2013.0,2023.0,2012,True,
+CHL,CT,Total,10,16,2008.0,2023.0,,True,
+CHL,MRI,Total,10,16,2008.0,2023.0,,True,
+COL,CT,,0,0,,,,False,"no Total, Hospitals, or ambulatory provider scope"
+COL,MRI,,0,0,,,,False,"no Total, Hospitals, or ambulatory provider scope"
+CRI,CT,Total,10,19,2005.0,2023.0,,False,MRI: only 3 in-window observed years (threshold 6; observed 2019-2023)
+CRI,MRI,Total,3,5,2019.0,2023.0,,False,MRI: only 3 in-window observed years (threshold 6; observed 2019-2023)
+CZE,CT,Total,10,19,2005.0,2023.0,,True,
+CZE,MRI,Total,10,19,2005.0,2023.0,,True,
+DEU,CT,Total,10,19,2005.0,2023.0,,True,
+DEU,MRI,Total,10,19,2005.0,2023.0,,True,
+DNK,CT,Total,10,19,2005.0,2023.0,,True,
+DNK,MRI,Total,10,19,2005.0,2023.0,,True,
+ESP,CT,Total,10,14,2010.0,2023.0,,True,
+ESP,MRI,Total,10,14,2010.0,2023.0,,True,
+EST,CT,Total,7,9,2015.0,2023.0,,False,CT: 7 in-window observed years but window not completable (interior gap >3 y or edge fill >1 y; observed 2015-2023); MRI: 7 in-window observed years but window not completable (interior gap >3 y or edge fill >1 y; observed 2015-2023)
+EST,MRI,Total,7,9,2015.0,2023.0,,False,CT: 7 in-window observed years but window not completable (interior gap >3 y or edge fill >1 y; observed 2015-2023); MRI: 7 in-window observed years but window not completable (interior gap >3 y or edge fill >1 y; observed 2015-2023)
+FIN,CT,Total,10,14,2010.0,2023.0,,True,
+FIN,MRI,Total,10,14,2010.0,2023.0,,True,
+FRA,CT,Total,10,18,2006.0,2023.0,,True,
+FRA,MRI,Total,10,18,2006.0,2023.0,,True,
+GBR,CT,Hospitals,9,17,2005.0,2023.0,2021,True,
+GBR,MRI,Hospitals,9,17,2005.0,2023.0,2021,True,
+GRC,CT,Total,10,13,2008.0,2023.0,,True,
+GRC,MRI,Total,10,13,2008.0,2023.0,,True,
+HUN,CT,Providers of ambulatory healthcare,10,19,2005.0,2023.0,,True,
+HUN,MRI,Providers of ambulatory healthcare,10,18,2006.0,2023.0,,True,
+IRL,CT,,0,0,,,,False,"no Total, Hospitals, or ambulatory provider scope"
+IRL,MRI,,0,0,,,,False,"no Total, Hospitals, or ambulatory provider scope"
+ISL,CT,Total,9,15,2006.0,2020.0,2021,True,
+ISL,MRI,Total,9,15,2006.0,2020.0,2021,True,
+ISR,CT,Total,10,17,2007.0,2023.0,,True,
+ISR,MRI,Total,10,17,2007.0,2023.0,,True,
+ITA,CT,Total,9,11,2013.0,2023.0,2012,True,
+ITA,MRI,Total,9,11,2013.0,2023.0,2012,True,
+KOR,CT,Total,10,17,2007.0,2023.0,,True,
+KOR,MRI,Total,10,17,2007.0,2023.0,,True,
+LTU,CT,Total,10,18,2006.0,2023.0,,True,
+LTU,MRI,Total,10,18,2006.0,2023.0,,True,
+LUX,CT,Total,10,19,2005.0,2023.0,,True,
+LUX,MRI,Total,10,19,2005.0,2023.0,,True,
+LVA,CT,Total,10,19,2005.0,2023.0,,True,
+LVA,MRI,Total,10,19,2005.0,2023.0,,True,
+MEX,CT,,0,0,,,,False,"no Total, Hospitals, or ambulatory provider scope"
+MEX,MRI,,0,0,,,,False,"no Total, Hospitals, or ambulatory provider scope"
+NLD,CT,Total,8,14,2008.0,2023.0,2012;2013,True,
+NLD,MRI,Total,8,14,2008.0,2023.0,2012;2013,True,
+NOR,CT,Total,10,12,2012.0,2023.0,,True,
+NOR,MRI,Total,10,12,2012.0,2023.0,,True,
+NZL,CT,Hospitals,2,9,2005.0,2013.0,,False,CT: only 2 in-window observed years (threshold 6; observed 2005-2013); MRI: only 2 in-window observed years (threshold 6; observed 2005-2013)
+NZL,MRI,Hospitals,2,9,2005.0,2013.0,,False,CT: only 2 in-window observed years (threshold 6; observed 2005-2013); MRI: only 2 in-window observed years (threshold 6; observed 2005-2013)
+POL,CT,Total,8,10,2014.0,2023.0,,False,CT: 8 in-window observed years but window not completable (interior gap >3 y or edge fill >1 y; observed 2014-2023); MRI: 8 in-window observed years but window not completable (interior gap >3 y or edge fill >1 y; observed 2014-2023)
+POL,MRI,Total,8,10,2014.0,2023.0,,False,CT: 8 in-window observed years but window not completable (interior gap >3 y or edge fill >1 y; observed 2014-2023); MRI: 8 in-window observed years but window not completable (interior gap >3 y or edge fill >1 y; observed 2014-2023)
+PRT,CT,Hospitals,10,19,2005.0,2023.0,,True,
+PRT,MRI,Hospitals,10,19,2005.0,2023.0,,True,
+SVK,CT,Total,10,19,2005.0,2023.0,,True,
+SVK,MRI,Total,10,19,2005.0,2023.0,,True,
+SVN,CT,Total,10,19,2005.0,2023.0,,True,
+SVN,MRI,Total,10,19,2005.0,2023.0,,True,
+SWE,CT,,0,0,,,,False,"no Total, Hospitals, or ambulatory provider scope"
+SWE,MRI,,0,0,,,,False,"no Total, Hospitals, or ambulatory provider scope"
+USA,CT,Total,10,17,2005.0,2021.0,,True,
+USA,MRI,Total,10,17,2005.0,2021.0,,True,
+JPN,CT,"National (NDB, survey-anchored)",8,9,2011.0,2021.0,2012;2013,True,
+JPN,MRI,"National (NDB, survey-anchored)",8,9,2011.0,2021.0,2012;2013,True,
+TUR,CT,"National (MoH yearbook, hospitals)",10,10,2012.0,2021.0,,True,
+TUR,MRI,"National (MoH yearbook, hospitals)",10,10,2012.0,2021.0,,True,

@@ -1,0 +1,25 @@
+series,year,modality,count,unit,source,url
+ndb,2014,CT,28145878,claims per fiscal year (Apr-Mar; E200 all subcategories; outpatient+inpatient),NDB Open Data 1st edition,https://www.mhlw.go.jp/file/06-Seisakujouhou-12400000-Hokenkyoku/0000139443.xlsx
+ndb,2015,CT,29136034,claims per fiscal year,NDB Open Data 2nd edition,https://www.mhlw.go.jp/file/06-Seisakujouhou-12400000-Hokenkyoku/0000177245.xlsx
+ndb,2016,CT,29636838,claims per fiscal year,NDB Open Data 3rd edition,https://www.mhlw.go.jp/content/12400000/000347714.xlsx
+ndb,2017,CT,30330978,claims per fiscal year,NDB Open Data 4th edition,https://www.mhlw.go.jp/content/12400000/000711838.xlsx
+ndb,2018,CT,30956260,claims per fiscal year,NDB Open Data 5th edition,https://www.mhlw.go.jp/content/12400000/000607901.xlsx
+ndb,2019,CT,31368751,claims per fiscal year,NDB Open Data 6th edition,https://www.mhlw.go.jp/content/12400000/000821453.xlsx
+ndb,2020,CT,30563414,claims per fiscal year,NDB Open Data 7th edition,https://www.mhlw.go.jp/content/12400000/001262152.xlsx
+ndb,2021,CT,31646664,claims per fiscal year,NDB Open Data 8th edition,https://www.mhlw.go.jp/content/12400000/001122100.xlsx
+ndb,2014,MRI,13974337,claims per fiscal year (E202 all subcategories; outpatient+inpatient),NDB Open Data 1st edition,https://www.mhlw.go.jp/file/06-Seisakujouhou-12400000-Hokenkyoku/0000139443.xlsx
+ndb,2015,MRI,14413130,claims per fiscal year,NDB Open Data 2nd edition,https://www.mhlw.go.jp/file/06-Seisakujouhou-12400000-Hokenkyoku/0000177245.xlsx
+ndb,2016,MRI,14521975,claims per fiscal year,NDB Open Data 3rd edition,https://www.mhlw.go.jp/content/12400000/000347714.xlsx
+ndb,2017,MRI,14943350,claims per fiscal year,NDB Open Data 4th edition,https://www.mhlw.go.jp/content/12400000/000711838.xlsx
+ndb,2018,MRI,15228411,claims per fiscal year,NDB Open Data 5th edition,https://www.mhlw.go.jp/content/12400000/000607901.xlsx
+ndb,2019,MRI,15425475,claims per fiscal year,NDB Open Data 6th edition,https://www.mhlw.go.jp/content/12400000/000821453.xlsx
+ndb,2020,MRI,14670493,claims per fiscal year,NDB Open Data 7th edition,https://www.mhlw.go.jp/content/12400000/001262152.xlsx
+ndb,2021,MRI,15621792,claims per fiscal year,NDB Open Data 8th edition,https://www.mhlw.go.jp/content/12400000/001122100.xlsx
+survey,2011,CT,2357580,examinations in September (hospitals 2107030 + clinics 250550),Static Survey of Medical Institutions 2011 (Tables 16-17),https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/11/dl/1-3.pdf
+survey,2014,CT,2606717,examinations in September (hospitals 2331652 + clinics 275065),Static Survey of Medical Institutions 2014 (Tables 17-18),https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/14/dl/1-3.pdf
+survey,2017,CT,2763715,examinations in September (hospitals 2453023 + clinics 310692),Static Survey of Medical Institutions 2017 (Tables 17-18),https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/17/dl/02sisetu29-3.pdf
+survey,2020,CT,2947913,examinations in September (hospitals 2615017 + clinics 332896),Static Survey of Medical Institutions 2020 (Tables 17-18),https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/20/dl/09gaikyo02.pdf
+survey,2011,MRI,1121834,examinations in September (hospitals 869504 + clinics 252330),Static Survey of Medical Institutions 2011 (Tables 16-17),https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/11/dl/1-3.pdf
+survey,2014,MRI,1254021,examinations in September (hospitals 956692 + clinics 297329),Static Survey of Medical Institutions 2014 (Tables 17-18),https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/14/dl/1-3.pdf
+survey,2017,MRI,1329453,examinations in September (hospitals 985860 + clinics 343593),Static Survey of Medical Institutions 2017 (Tables 17-18),https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/17/dl/02sisetu29-3.pdf
+survey,2020,MRI,1357548,examinations in September (hospitals 987151 + clinics 370397),Static Survey of Medical Institutions 2020 (Tables 17-18),https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/20/dl/09gaikyo02.pdf

@@ -1,0 +1,280 @@
+{
+  "ct_cagr_2019_median_pct": {
+    "formatted": "4.2",
+    "lower_95": null,
+    "patterns": [],
+    "source": "growth_rate_robustness",
+    "unit": "%",
+    "upper_95": null,
+    "value": 4.2
+  },
+  "ct_cagr_median_pct": {
+    "formatted": "3.9",
+    "lower_95": 2.2893543839478614,
+    "patterns": [
+      "2.3",
+      "5.2",
+      "3.927"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "%",
+    "upper_95": 5.1798552332145364,
+    "value": 3.926511724018611
+  },
+  "ct_trend_growth_median_pct": {
+    "formatted": "3.6",
+    "lower_95": null,
+    "patterns": [],
+    "source": "growth_rate_robustness",
+    "unit": "%",
+    "upper_95": null,
+    "value": 3.6
+  },
+  "fd_elasticity": {
+    "formatted": "-0.040",
+    "lower_95": -0.1315533739464893,
+    "patterns": [
+      "-0.132 to 0.051",
+      "-0.132〜0.051"
+    ],
+    "source": "within_country_decoupling",
+    "unit": "elasticity",
+    "upper_95": 0.05056926548601236,
+    "value": -0.04049205423023848
+  },
+  "fe_elasticity": {
+    "formatted": "0.083",
+    "lower_95": -0.12026453715735391,
+    "patterns": [
+      "-0.120 to 0.287",
+      "-0.120〜0.287"
+    ],
+    "source": "within_country_decoupling",
+    "unit": "elasticity",
+    "upper_95": 0.28711903806887423,
+    "value": 0.08342725045576016
+  },
+  "lmdi_total_activity_kg": {
+    "formatted": "+7058",
+    "lower_95": 4847.897250000001,
+    "patterns": [
+      "+4848",
+      "+9395",
+      "+7,058"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "kg CO2 / 1000 pop",
+    "upper_95": 9394.859749999996,
+    "value": 7058.01
+  },
+  "lmdi_total_grid_kg": {
+    "formatted": "-5366",
+    "lower_95": -7297.277249999999,
+    "patterns": [
+      "-7297",
+      "-3585",
+      "-5,366"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "kg CO2 / 1000 pop",
+    "upper_95": -3585.4410000000025,
+    "value": -5366.159999999999
+  },
+  "lmdi_total_net_kg": {
+    "formatted": "+1692",
+    "lower_95": -1038.83675,
+    "patterns": [
+      "-1039",
+      "+4426",
+      "+1,692"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "kg CO2 / 1000 pop",
+    "upper_95": 4426.464749999997,
+    "value": 1691.83
+  },
+  "mri_cagr_2019_median_pct": {
+    "formatted": "4.8",
+    "lower_95": null,
+    "patterns": [],
+    "source": "growth_rate_robustness",
+    "unit": "%",
+    "upper_95": null,
+    "value": 4.8
+  },
+  "mri_cagr_median_pct": {
+    "formatted": "4.7",
+    "lower_95": 3.785950763549062,
+    "patterns": [
+      "3.8",
+      "5.9",
+      "4.681"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "%",
+    "upper_95": 5.923741816364725,
+    "value": 4.68143431740784
+  },
+  "mri_trend_growth_median_pct": {
+    "formatted": "4.2",
+    "lower_95": null,
+    "patterns": [],
+    "source": "growth_rate_robustness",
+    "unit": "%",
+    "upper_95": null,
+    "value": 4.2
+  },
+  "q1_clean_reduction_fully_observed_pct": {
+    "formatted": "61.6",
+    "lower_95": null,
+    "patterns": [],
+    "source": "counterfactual_2021",
+    "unit": "%",
+    "upper_95": null,
+    "value": 61.5995663657708
+  },
+  "q1_clean_reduction_oecd_source_pct": {
+    "formatted": "68.1",
+    "lower_95": null,
+    "patterns": [],
+    "source": "counterfactual_2021",
+    "unit": "%",
+    "upper_95": null,
+    "value": 68.14317145154133
+  },
+  "q1_clean_reduction_pct": {
+    "formatted": "67.8",
+    "lower_95": 49.339504274002294,
+    "patterns": [
+      "49.3",
+      "83.9",
+      "67.816"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "%",
+    "upper_95": 83.94613593079738,
+    "value": 67.81646973847874
+  },
+  "rho_change_activity_grid": {
+    "formatted": "0.14",
+    "lower_95": null,
+    "patterns": [],
+    "source": "within_country_decoupling",
+    "unit": "rho",
+    "upper_95": null,
+    "value": 0.13842364532019702
+  },
+  "rho_dactivity_dgrid": {
+    "formatted": "0.14",
+    "lower_95": -0.2414611438740203,
+    "patterns": [
+      "-0.24",
+      "0.49",
+      "0.138"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "rho",
+    "upper_95": 0.4867972394044602,
+    "value": 0.13842364532019702
+  },
+  "rho_grid_carbon": {
+    "formatted": "0.87",
+    "lower_95": 0.7016757649711425,
+    "patterns": [
+      "0.70",
+      "0.94",
+      "0.867"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "rho",
+    "upper_95": 0.9416130628401778,
+    "value": 0.866502463054187
+  },
+  "rho_grid_energy_weighted": {
+    "formatted": "-0.11",
+    "lower_95": -0.49943787505463455,
+    "patterns": [
+      "-0.50",
+      "0.30",
+      "-0.106"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "rho",
+    "upper_95": 0.2988043428424709,
+    "value": -0.10640394088669947
+  },
+  "twopart_q1_reduction_adjusted_pct": {
+    "formatted": "71.7",
+    "lower_95": null,
+    "patterns": [],
+    "source": "two_part_energy_model",
+    "unit": "%",
+    "upper_95": null,
+    "value": 71.65142613891906
+  },
+  "twopart_q4_q1_ratio_adjusted": {
+    "formatted": "7.05",
+    "lower_95": null,
+    "patterns": [],
+    "source": "two_part_energy_model",
+    "unit": "fold",
+    "upper_95": null,
+    "value": 7.051009560062046
+  },
+  "twopart_rank_agreement_rho": {
+    "formatted": "0.94",
+    "lower_95": null,
+    "patterns": [],
+    "source": "two_part_energy_model",
+    "unit": "rho",
+    "upper_95": null,
+    "value": 0.9443478260869566
+  },
+  "var_share_activity_pct": {
+    "formatted": "19.2",
+    "lower_95": 9.703858485159973,
+    "patterns": [],
+    "source": "decoupling_statistics",
+    "unit": "%",
+    "upper_95": 35.12956986121377,
+    "value": 19.187750268969307
+  },
+  "var_share_cov_pct": {
+    "formatted": "-13.2",
+    "lower_95": -49.15598771296048,
+    "patterns": [],
+    "source": "decoupling_statistics",
+    "unit": "%",
+    "upper_95": 13.239025573076418,
+    "value": -13.203623443865373
+  },
+  "var_share_grid_pct": {
+    "formatted": "94.0",
+    "lower_95": 62.6158018679256,
+    "patterns": [],
+    "source": "decoupling_statistics",
+    "unit": "%",
+    "upper_95": 125.96555207763643,
+    "value": 94.01587317489603
+  },
+  "weighted_net_change_pct": {
+    "formatted": "+0.2",
+    "lower_95": -14.104724640275366,
+    "patterns": [
+      "0.2"
+    ],
+    "source": "aggregation_weighting_sensitivity",
+    "unit": "%",
+    "upper_95": 34.75198943266588,
+    "value": 0.23302272297756055
+  },
+  "weighted_q1_reduction_pct": {
+    "formatted": "76.9",
+    "lower_95": 67.25191722875226,
+    "patterns": [],
+    "source": "aggregation_weighting_sensitivity",
+    "unit": "%",
+    "upper_95": 79.79688851854068,
+    "value": 76.90515702702254
+  }
+}
