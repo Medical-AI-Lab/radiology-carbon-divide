@@ -4,7 +4,7 @@ Data and analysis code for:
 
 > **The Radiology Carbon Divide: a Cross-National Accounting and Scenario
 > Analysis of CT and MRI Operational Carbon in 29 OECD Health Systems,
-> 2012-2021.** (Under review; citation to be updated upon publication.)
+> 2012-2021.** (Under review)
 
 The study estimates population-normalised operational CT/MRI carbon
 footprints (examinations per 1000 population × per-examination electricity
@@ -32,7 +32,10 @@ outputs/analysis/data/key_numbers.json   Ledger of headline numbers as published
 | `data/external/tur_national_exams.csv` | Republic of Türkiye Ministry of Health, Health Statistics Yearbooks 2012-2021 | Hospital-scope examination counts; archived per-row URLs |
 | `data/external/ember_carbon_intensity_yearly.csv` | Ember yearly electricity data API | Grid carbon intensity (gCO2/kWh) |
 | `data/external/owid_carbon_intensity_electricity.csv` | Our World in Data grapher mirror of the Ember series | Fallback used for Chile |
-| `data/external/worldbank_population.csv` | World Bank WDI `SP.POP.TOTL` | Population denominators |
+| `data/external/population.csv` | Our World in Data grapher population series (UN World Population Prospects compilation); each row carries its source, with World Bank WDI for the Japan 2011 anchor | Population denominators |
+
+SHA-256 checksums of the committed extracts are listed in
+`data/external/MANIFEST.sha256`.
 
 The derived panel (`data/processed/panel_carbon_divide.csv`) flags every
 imputed examination-rate cell (`ct_imputed`, `mri_imputed`; 16/580 cells,

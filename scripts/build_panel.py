@@ -67,7 +67,7 @@ PROVIDER_PREFERENCE = ["Total", "Hospitals",
 # the same-year OECD/survey ratio) so 2012-2013 are interior interpolations.
 JPN_NATIONAL_FILE = EXTERNAL / "jpn_national_exams.csv"
 TUR_NATIONAL_FILE = EXTERNAL / "tur_national_exams.csv"
-POPULATION_FILE = EXTERNAL / "worldbank_population.csv"
+POPULATION_FILE = EXTERNAL / "population.csv"
 OECD_JPN_2014 = {"CT": 230.8, "MRI": 112.3}  # exams per 1000, OECD datapoint
 
 OECD_MEMBERS = {
@@ -78,19 +78,58 @@ OECD_MEMBERS = {
 }
 
 
-def complete_series(obs):
-    """Fill the analysis window from observed anchors.
+def validate_source_table(
+    frame, *, name, required, key, positive=(), nonnegative=(), allowed=None,
+):
+    """Fail early when a committed source extract violates its data contract."""
+    missing = set(required) - set(frame.columns)
+    if missing:
+        raise ValueError(f"{name}: missing required columns {sorted(missing)}")
+    if frame[list(required)].isna().any().any():
+        bad = frame[list(required)].columns[
+            frame[list(required)].isna().any()].tolist()
+        raise ValueError(f"{name}: null values in required columns {bad}")
+    duplicated = frame.duplicated(list(key), keep=False)
+    if duplicated.any():
+        examples = frame.loc[duplicated, list(key)].head(5).to_dict("records")
+        raise ValueError(f"{name}: duplicate keys {examples}")
+    for column in positive:
+        values = pd.to_numeric(frame[column], errors="coerce")
+        if values.isna().any() or (values <= 0).any():
+            raise ValueError(f"{name}: {column} must be numeric and positive")
+    for column in nonnegative:
+        values = pd.to_numeric(frame[column], errors="coerce")
+        if values.isna().any() or (values < 0).any():
+            raise ValueError(
+                f"{name}: {column} must be numeric and nonnegative")
+    for column, permitted in (allowed or {}).items():
+        unexpected = set(frame[column].astype(str)) - set(permitted)
+        if unexpected:
+            raise ValueError(
+                f"{name}: unexpected {column} values {sorted(unexpected)}")
+    return frame
+
+
+def complete_series_with_provenance(obs):
+    """Fill the analysis window and retain cell-level completion provenance.
 
     obs: Series of observed values indexed by year (anchor window).
-    Returns (filled, imputed) Series over YEARS; filled may contain NaN
+    Returns (filled, imputed, provenance) over YEARS. ``provenance`` records
+    whether each value was observed, linearly interpolated, or edge-carried,
+    together with the observed anchor year(s). ``filled`` may contain NaN
     where neither interpolation nor edge fill is permitted.
     """
     obs = obs[~obs.index.duplicated()].sort_index()
     obs_years = list(obs.index)
-    filled, imputed = {}, {}
+    filled, imputed, provenance = {}, {}, {}
     for year in YEARS:
         if year in obs.index:
             filled[year], imputed[year] = float(obs[year]), False
+            provenance[year] = {
+                "data_status": "observed",
+                "anchor_year_start": year,
+                "anchor_year_end": year,
+            }
             continue
         prev = max((t for t in obs_years if t < year), default=None)
         nxt = min((t for t in obs_years if t > year), default=None)
@@ -98,13 +137,43 @@ def complete_series(obs):
             weight = (year - prev) / (nxt - prev)
             filled[year] = float(obs[prev] * (1 - weight) + obs[nxt] * weight)
             imputed[year] = True
+            provenance[year] = {
+                "data_status": "linear_interpolation",
+                "anchor_year_start": prev,
+                "anchor_year_end": nxt,
+            }
         elif nxt is None and prev is not None and year - prev <= EDGE_LIMIT:
             filled[year], imputed[year] = float(obs[prev]), True
+            provenance[year] = {
+                "data_status": "carry_forward",
+                "anchor_year_start": prev,
+                "anchor_year_end": prev,
+            }
         elif prev is None and nxt is not None and nxt - year <= EDGE_LIMIT:
             filled[year], imputed[year] = float(obs[nxt]), True
+            provenance[year] = {
+                "data_status": "carry_backward",
+                "anchor_year_start": nxt,
+                "anchor_year_end": nxt,
+            }
         else:
             filled[year], imputed[year] = np.nan, False
-    return pd.Series(filled), pd.Series(imputed)
+            provenance[year] = {
+                "data_status": "missing",
+                "anchor_year_start": prev,
+                "anchor_year_end": nxt,
+            }
+    return (
+        pd.Series(filled),
+        pd.Series(imputed),
+        pd.DataFrame.from_dict(provenance, orient="index"),
+    )
+
+
+def complete_series(obs):
+    """Backward-compatible value and imputation-flag interface."""
+    filled, imputed, _ = complete_series_with_provenance(obs)
+    return filled, imputed
 
 
 def modality_status(rows, provider, modality):
@@ -113,10 +182,11 @@ def modality_status(rows, provider, modality):
     obs = sub.set_index("year")["exams_per_1000"]
     obs = obs[~obs.index.duplicated()].sort_index()
     n_window = int(obs.index.isin(YEARS).sum())
-    filled, imputed = complete_series(obs)
+    filled, imputed, provenance = complete_series_with_provenance(obs)
     qualifies = n_window >= MIN_OBS and not filled.isna().any()
     return {
         "obs": obs, "filled": filled, "imputed": imputed,
+        "provenance": provenance,
         "n_window": n_window, "qualifies": qualifies,
         "first_observed": int(obs.index.min()) if len(obs) else None,
         "last_observed": int(obs.index.max()) if len(obs) else None,
@@ -132,6 +202,17 @@ def build_japan_series():
     """
     nat = pd.read_csv(JPN_NATIONAL_FILE)
     pop = pd.read_csv(POPULATION_FILE)
+    validate_source_table(
+        nat, name=JPN_NATIONAL_FILE.name,
+        required={"series", "year", "modality", "count", "source", "url"},
+        key=("series", "year", "modality"), positive=("count",),
+        allowed={"series": {"ndb", "survey"}, "modality": {"CT", "MRI"}},
+    )
+    validate_source_table(
+        pop, name=POPULATION_FILE.name,
+        required={"country_code", "year", "population", "source"},
+        key=("country_code", "year"), positive=("population",),
+    )
     pop = (pop[pop["country_code"] == "JPN"]
            .set_index("year")["population"].astype(float))
     series = {}
@@ -164,11 +245,24 @@ def build_turkey_series():
     Annual CT/MRI examination counts on hospital-located devices (Ministry
     of Health + university + private sectors), 2012-2021, committed with
     per-row source URLs at data/external/tur_national_exams.csv; rates use
-    World Bank population. Hospital-only scope (flagged), analogous to the
+    the OWID grapher population series (UN World Population Prospects
+    compilation; data/external/population.csv). Hospital-only scope
+    (flagged), analogous to the
     OECD hospital-scope reporters.
     """
     nat = pd.read_csv(TUR_NATIONAL_FILE)
     pop = pd.read_csv(POPULATION_FILE)
+    validate_source_table(
+        nat, name=TUR_NATIONAL_FILE.name,
+        required={"year", "modality", "count", "source", "url"},
+        key=("year", "modality"), positive=("count",),
+        allowed={"modality": {"CT", "MRI"}},
+    )
+    validate_source_table(
+        pop, name=POPULATION_FILE.name,
+        required={"country_code", "year", "population", "source"},
+        key=("country_code", "year"), positive=("population",),
+    )
     pop = (pop[pop["country_code"] == "TUR"]
            .set_index("year")["population"].astype(float))
     series = {}
@@ -200,11 +294,29 @@ def load_grid():
                            ["country_code", "year", "grid_gco2_measured",
                             "grid_source"]])
     grid = pd.concat(frames, ignore_index=True)
-    return grid[grid["year"].isin(YEARS)]
+    grid = grid[
+        grid["year"].isin(YEARS)
+        & grid["country_code"].isin(OECD_MEMBERS)
+    ].copy()
+    return validate_source_table(
+        grid, name="combined grid-intensity extract",
+        required={"country_code", "year", "grid_gco2_measured", "grid_source"},
+        key=("country_code", "year"), positive=("grid_gco2_measured",),
+    )
 
 
 def main():
     exams = load_exam_rates()
+    validate_source_table(
+        exams, name="OECD diagnostic-exams extract",
+        required={
+            "country_code", "year", "modality", "provider",
+            "exams_per_1000", "source",
+        },
+        key=("country_code", "year", "modality", "provider"),
+        nonnegative=("exams_per_1000",),
+        allowed={"modality": {"CT", "MRI"}},
+    )
     exams = exams[exams["country_code"].isin(OECD_MEMBERS)]
 
     coverage_rows = []
@@ -271,7 +383,18 @@ def main():
                 "mri_exams_per_1000": round(mri["filled"][year], 1),
                 "ct_imputed": bool(ct["imputed"][year]),
                 "mri_imputed": bool(mri["imputed"][year]),
+                "ct_data_status": ct["provenance"].loc[year, "data_status"],
+                "ct_anchor_year_start": int(
+                    ct["provenance"].loc[year, "anchor_year_start"]),
+                "ct_anchor_year_end": int(
+                    ct["provenance"].loc[year, "anchor_year_end"]),
+                "mri_data_status": mri["provenance"].loc[year, "data_status"],
+                "mri_anchor_year_start": int(
+                    mri["provenance"].loc[year, "anchor_year_start"]),
+                "mri_anchor_year_end": int(
+                    mri["provenance"].loc[year, "anchor_year_end"]),
                 "provider_scope": provider,
+                "exam_source": "OECD Health Statistics",
             })
 
     # National-source extension: Japan (OECD has a single harmonised year).
@@ -279,10 +402,10 @@ def main():
         jpn = build_japan_series()
         filled_flags = {}
         for modality, obs in jpn.items():
-            filled, imputed = complete_series(obs)
+            filled, imputed, provenance = complete_series_with_provenance(obs)
             if filled.isna().any():
                 raise RuntimeError("JPN national series incomplete")
-            filled_flags[modality] = (filled, imputed)
+            filled_flags[modality] = (filled, imputed, provenance)
         for year in YEARS:
             panel_rows.append({
                 "country_code": "JPN",
@@ -291,7 +414,21 @@ def main():
                 "mri_exams_per_1000": round(filled_flags["MRI"][0][year], 1),
                 "ct_imputed": bool(filled_flags["CT"][1][year]),
                 "mri_imputed": bool(filled_flags["MRI"][1][year]),
+                "ct_data_status": filled_flags["CT"][2].loc[
+                    year, "data_status"],
+                "ct_anchor_year_start": int(filled_flags["CT"][2].loc[
+                    year, "anchor_year_start"]),
+                "ct_anchor_year_end": int(filled_flags["CT"][2].loc[
+                    year, "anchor_year_end"]),
+                "mri_data_status": filled_flags["MRI"][2].loc[
+                    year, "data_status"],
+                "mri_anchor_year_start": int(filled_flags["MRI"][2].loc[
+                    year, "anchor_year_start"]),
+                "mri_anchor_year_end": int(filled_flags["MRI"][2].loc[
+                    year, "anchor_year_end"]),
                 "provider_scope": "National (NDB, survey-anchored)",
+                "exam_source": (
+                    "Japan NDB Open Data; Static Survey; OECD 2014 bridge"),
             })
         coverage_rows = [r for r in coverage_rows
                          if r["country_code"] != "JPN"]
@@ -317,10 +454,10 @@ def main():
         tur = build_turkey_series()
         tur_flags = {}
         for modality, obs in tur.items():
-            filled, imputed = complete_series(obs)
+            filled, imputed, provenance = complete_series_with_provenance(obs)
             if filled.isna().any():
                 raise RuntimeError("TUR national series incomplete")
-            tur_flags[modality] = (filled, imputed)
+            tur_flags[modality] = (filled, imputed, provenance)
         for year in YEARS:
             panel_rows.append({
                 "country_code": "TUR",
@@ -329,7 +466,20 @@ def main():
                 "mri_exams_per_1000": round(tur_flags["MRI"][0][year], 1),
                 "ct_imputed": bool(tur_flags["CT"][1][year]),
                 "mri_imputed": bool(tur_flags["MRI"][1][year]),
+                "ct_data_status": tur_flags["CT"][2].loc[
+                    year, "data_status"],
+                "ct_anchor_year_start": int(tur_flags["CT"][2].loc[
+                    year, "anchor_year_start"]),
+                "ct_anchor_year_end": int(tur_flags["CT"][2].loc[
+                    year, "anchor_year_end"]),
+                "mri_data_status": tur_flags["MRI"][2].loc[
+                    year, "data_status"],
+                "mri_anchor_year_start": int(tur_flags["MRI"][2].loc[
+                    year, "anchor_year_start"]),
+                "mri_anchor_year_end": int(tur_flags["MRI"][2].loc[
+                    year, "anchor_year_end"]),
                 "provider_scope": "National (MoH yearbook, hospitals)",
+                "exam_source": "Türkiye Ministry of Health yearbooks",
             })
         coverage_rows = [r for r in coverage_rows
                          if r["country_code"] != "TUR"]

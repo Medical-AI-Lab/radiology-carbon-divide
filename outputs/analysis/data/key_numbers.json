@@ -1,4 +1,22 @@
 {
+  "bau_2030_growth_sensitivity_high": {
+    "formatted": "33,610.0",
+    "lower_95": null,
+    "patterns": [],
+    "source": "scenario_2030_growth_sensitivity",
+    "unit": "kg CO2 / 1000 pop",
+    "upper_95": null,
+    "value": 33610.0
+  },
+  "bau_2030_growth_sensitivity_low": {
+    "formatted": "30,438.3",
+    "lower_95": null,
+    "patterns": [],
+    "source": "scenario_2030_growth_sensitivity",
+    "unit": "kg CO2 / 1000 pop",
+    "upper_95": null,
+    "value": 30438.3
+  },
   "ct_cagr_2019_median_pct": {
     "formatted": "4.2",
     "lower_95": null,
@@ -20,6 +38,17 @@
     "unit": "%",
     "upper_95": 5.1798552332145364,
     "value": 3.926511724018611
+  },
+  "ct_rate_2021_median": {
+    "formatted": "156.8",
+    "lower_95": 133.5,
+    "patterns": [
+      "133.5 to 218.1"
+    ],
+    "source": "write_tables: Table 1 summary",
+    "unit": "exams per 1000 population",
+    "upper_95": 218.1,
+    "value": 156.8
   },
   "ct_trend_growth_median_pct": {
     "formatted": "3.6",
@@ -93,6 +122,20 @@
     "upper_95": 4426.464749999997,
     "value": 1691.83
   },
+  "lmdi_total_net_pct": {
+    "formatted": "+9.8",
+    "lower_95": -5.423874117773385,
+    "patterns": [
+      "-5.4",
+      "+28.3",
+      "-5.4",
+      "28.3"
+    ],
+    "source": "bootstrap_headline_cis",
+    "unit": "%",
+    "upper_95": 28.342052662738148,
+    "value": 9.828917815715997
+  },
   "mri_cagr_2019_median_pct": {
     "formatted": "4.8",
     "lower_95": null,
@@ -114,6 +157,17 @@
     "unit": "%",
     "upper_95": 5.923741816364725,
     "value": 4.68143431740784
+  },
+  "mri_rate_2021_median": {
+    "formatted": "82.5",
+    "lower_95": 58.0,
+    "patterns": [
+      "58.0 to 107.5"
+    ],
+    "source": "write_tables: Table 1 summary",
+    "unit": "exams per 1000 population",
+    "upper_95": 107.5,
+    "value": 82.5
   },
   "mri_trend_growth_median_pct": {
     "formatted": "4.2",

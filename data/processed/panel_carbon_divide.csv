@@ -1,291 +1,291 @@
-country_code,year,ct_exams_per_1000,mri_exams_per_1000,ct_imputed,mri_imputed,provider_scope,grid_gco2_measured,grid_source,fossil_elec_pct,country_name,grid_gco2_proxy,grid_gco2,kwh_ct,kwh_mri,carbon_ct_kg,carbon_mri_kg,carbon_total_kg,covid
-AUS,2012,104.1,26.0,False,False,Total,746.99,Ember API carbon-intensity/yearly,,Australia,,746.99,3.3,19.9,256.6134747,386.492626,643.1061007,0
-AUS,2013,109.8,27.6,False,False,Total,726.16,Ember API carbon-intensity/yearly,,Australia,,726.16,3.3,19.9,263.11681439999995,398.8361184,661.9529327999999,0
-AUS,2014,115.4,35.3,False,False,Total,734.18,Ember API carbon-intensity/yearly,,Australia,,734.18,3.3,19.9,279.5904276,515.7394245999999,795.3298521999999,0
-AUS,2015,119.5,40.9,False,False,Total,729.71,Ember API carbon-intensity/yearly,,Australia,,729.71,3.3,19.9,287.7611385,593.9182661,881.6794046,0
-AUS,2016,119.3,42.4,False,False,Total,713.51,Ember API carbon-intensity/yearly,,Australia,,713.51,3.3,19.9,280.90175189999997,602.0311975999999,882.9329495,0
-AUS,2017,126.1,44.8,False,False,Total,718.08,Ember API carbon-intensity/yearly,,Australia,,718.08,3.3,19.9,298.81463039999994,640.1826815999999,938.9973119999999,0
-AUS,2018,134.7,48.1,False,False,Total,688.42,Ember API carbon-intensity/yearly,,Australia,,688.42,3.3,19.9,306.0095741999999,658.9487397999999,964.9583139999997,0
-AUS,2019,141.1,51.4,False,False,Total,670.1,Ember API carbon-intensity/yearly,,Australia,,670.1,3.3,19.9,312.01866299999995,685.4184859999999,997.4371489999999,0
-AUS,2020,144.8,51.3,False,False,Total,642.32,Ember API carbon-intensity/yearly,,Australia,,642.32,3.3,19.9,306.92618880000003,655.7252184,962.6514072,1
-AUS,2021,164.0,56.9,False,False,Total,605.91,Ember API carbon-intensity/yearly,,Australia,,605.91,3.3,19.9,327.91849199999996,686.0779520999998,1013.9964440999997,0
-AUT,2012,133.4,51.0,False,False,Hospitals,185.87,Ember API carbon-intensity/yearly,,Austria,,185.87,3.3,19.9,81.8236914,188.63946299999998,270.4631544,0
-AUT,2013,133.6,50.3,False,False,Hospitals,173.35,Ember API carbon-intensity/yearly,,Austria,,173.35,3.3,19.9,76.42654799999998,173.51814949999996,249.94469749999996,0
-AUT,2014,143.8,58.6,False,False,Hospitals,150.45,Ember API carbon-intensity/yearly,,Austria,,150.45,3.3,19.9,71.39454299999998,175.44576299999997,246.84030599999994,0
-AUT,2015,139.6,47.8,False,False,Hospitals,172.06,Ember API carbon-intensity/yearly,,Austria,,172.06,3.3,19.9,79.26460079999998,163.66691319999998,242.93151399999996,0
-AUT,2016,136.5,48.4,False,False,Hospitals,154.62,Ember API carbon-intensity/yearly,,Austria,,154.62,3.3,19.9,69.648579,148.9237992,218.5723782,0
-AUT,2017,132.5,49.4,False,False,Hospitals,162.92,Ember API carbon-intensity/yearly,,Austria,,162.92,3.3,19.9,71.23676999999999,160.16013519999998,231.3969052,0
-AUT,2018,139.8,50.5,False,False,Hospitals,157.88,Ember API carbon-intensity/yearly,,Austria,,157.88,3.3,19.9,72.8363592,158.661506,231.4978652,0
-AUT,2019,148.1,51.4,False,False,Hospitals,152.78,Ember API carbon-intensity/yearly,,Austria,,152.78,3.3,19.9,74.6681694,156.2725508,230.9407202,0
-AUT,2020,133.1,43.7,False,False,Hospitals,133.28,Ember API carbon-intensity/yearly,,Austria,,133.28,3.3,19.9,58.5405744,115.9042864,174.44486080000001,1
-AUT,2021,141.3,47.6,False,False,Hospitals,135.29,Ember API carbon-intensity/yearly,,Austria,,135.29,3.3,19.9,63.0843741,128.15209959999999,191.23647369999998,0
-BEL,2012,186.8,74.0,False,False,Total,202.68,Ember API carbon-intensity/yearly,,Belgium,,202.68,3.3,19.9,124.94005920000002,298.466568,423.4066272,0
-BEL,2013,186.3,77.1,False,False,Total,184.26,Ember API carbon-intensity/yearly,,Belgium,,184.26,3.3,19.9,113.28120539999999,282.70827539999993,395.9894807999999,0
-BEL,2014,193.1,81.5,False,False,Total,189.89,Ember API carbon-intensity/yearly,,Belgium,,189.89,3.3,19.9,121.00360469999997,307.9730965,428.9767012,0
-BEL,2015,198.4,85.6,False,False,Total,215.55,Ember API carbon-intensity/yearly,,Belgium,,215.55,3.3,19.9,141.124896,367.176492,508.301388,0
-BEL,2016,199.7,89.4,False,False,Total,158.7,Ember API carbon-intensity/yearly,,Belgium,,158.7,3.3,19.9,104.58488699999997,282.336822,386.92170899999996,0
-BEL,2017,200.5,93.9,False,False,Total,159.48,Ember API carbon-intensity/yearly,,Belgium,,159.48,3.3,19.9,105.519942,298.00592279999995,403.52586479999997,0
-BEL,2018,201.9,95.4,False,False,Total,186.95,Ember API carbon-intensity/yearly,,Belgium,,186.95,3.3,19.9,124.55917649999999,354.917097,479.4762735,0
-BEL,2019,204.9,98.1,False,False,Total,156.54,Ember API carbon-intensity/yearly,,Belgium,,156.54,3.3,19.9,105.8476518,305.59582259999996,411.44347439999996,0
-BEL,2020,205.0,87.4,False,False,Total,166.61,Ember API carbon-intensity/yearly,,Belgium,,166.61,3.3,19.9,112.71166500000001,289.77810860000005,402.48977360000004,1
-BEL,2021,223.3,104.2,False,False,Total,131.79,Ember API carbon-intensity/yearly,,Belgium,,131.79,3.3,19.9,97.1147331,273.2771082,370.3918413,0
-CHE,2012,90.3,60.5,True,True,Hospitals,36.25,Ember API carbon-intensity/yearly,,Switzerland,,36.25,3.3,19.9,10.802137499999999,43.643187499999996,54.445325,0
-CHE,2013,90.3,60.5,False,False,Hospitals,35.52,Ember API carbon-intensity/yearly,,Switzerland,,35.52,3.3,19.9,10.5846048,42.764303999999996,53.3489088,0
-CHE,2014,98.2,65.7,False,False,Hospitals,34.39,Ember API carbon-intensity/yearly,,Switzerland,,34.39,3.3,19.9,11.144423399999999,44.96251770000001,56.10694110000001,0
-CHE,2015,100.3,69.9,False,False,Hospitals,35.57,Ember API carbon-intensity/yearly,,Switzerland,,35.57,3.3,19.9,11.773314299999997,49.4782257,61.25154,0
-CHE,2016,104.0,72.2,False,False,Hospitals,39.44,Ember API carbon-intensity/yearly,,Switzerland,,39.44,3.3,19.9,13.535808,56.6666032,70.2024112,0
-CHE,2017,109.9,74.1,False,False,Hospitals,39.73,Ember API carbon-intensity/yearly,,Switzerland,,39.73,3.3,19.9,14.4088791,58.585460699999985,72.99433979999998,0
-CHE,2018,113.9,77.8,False,False,Hospitals,36.05,Ember API carbon-intensity/yearly,,Switzerland,,36.05,3.3,19.9,13.5501135,55.81333099999999,69.36344449999999,0
-CHE,2019,120.6,81.2,False,False,Hospitals,35.28,Ember API carbon-intensity/yearly,,Switzerland,,35.28,3.3,19.9,14.0407344,57.0082464,71.0489808,0
-CHE,2020,121.8,78.4,False,False,Hospitals,36.64,Ember API carbon-intensity/yearly,,Switzerland,,36.64,3.3,19.9,14.727081599999998,57.164262400000005,71.891344,1
-CHE,2021,135.4,88.5,False,False,Hospitals,38.52,Ember API carbon-intensity/yearly,,Switzerland,,38.52,3.3,19.9,17.2115064,67.839498,85.05100440000001,0
-CHL,2012,70.4,12.7,False,False,Total,531.41,Ember (OWID grapher mirror),,Chile,,531.41,3.3,19.9,123.45717119999998,134.30324929999998,257.76042049999995,0
-CHL,2013,75.4,15.1,False,False,Total,551.76,Ember (OWID grapher mirror),,Chile,,551.76,3.3,19.9,137.2889232,165.79836239999997,303.0872856,0
-CHL,2014,86.7,18.7,False,False,Total,493.66,Ember (OWID grapher mirror),,Chile,,493.66,3.3,19.9,141.2410626,183.7056958,324.9467584,0
-CHL,2015,89.5,20.1,False,False,Total,491.39,Ember (OWID grapher mirror),,Chile,,491.39,3.3,19.9,145.1320365,196.5510861,341.6831226,0
-CHL,2016,100.0,24.7,False,False,Total,496.39,Ember (OWID grapher mirror),,Chile,,496.39,3.3,19.9,163.8087,243.99057669999996,407.79927669999995,0
-CHL,2017,95.8,31.1,False,False,Total,487.27,Ember (OWID grapher mirror),,Chile,,487.27,3.3,19.9,154.04553779999998,301.5665303,455.6120681,0
-CHL,2018,97.0,24.0,False,False,Total,470.28,Ember (OWID grapher mirror),,Chile,,470.28,3.3,19.9,150.53662799999998,224.60572799999997,375.14235599999995,0
-CHL,2019,111.7,28.6,False,False,Total,456.54,Ember (OWID grapher mirror),,Chile,,456.54,3.3,19.9,168.2852094,259.8351756,428.12038500000006,0
-CHL,2020,95.4,20.6,False,False,Total,436.83,Ember (OWID grapher mirror),,Chile,,436.83,3.3,19.9,137.52282060000002,179.0740902,316.59691080000005,1
-CHL,2021,118.4,27.2,False,False,Total,430.99,Ember (OWID grapher mirror),,Chile,,430.99,3.3,19.9,168.39641279999998,233.2862672,401.68268,0
-CZE,2012,94.5,43.2,False,False,Total,552.78,Ember API carbon-intensity/yearly,,Czechia,,552.78,3.3,19.9,172.38444299999998,475.2139103999999,647.5983534,0
-CZE,2013,95.8,45.2,False,False,Total,527.53,Ember API carbon-intensity/yearly,,Czechia,,527.53,3.3,19.9,166.7733342,474.50268439999996,641.2760185999999,0
-CZE,2014,98.3,46.3,False,False,Total,530.83,Ember API carbon-intensity/yearly,,Czechia,,530.83,3.3,19.9,172.19594370000002,489.0908371,661.2867808,0
-CZE,2015,101.9,48.0,False,False,Total,553.16,Ember API carbon-intensity/yearly,,Czechia,,553.16,3.3,19.9,186.01111319999998,528.3784319999999,714.3895451999998,0
-CZE,2016,107.4,49.8,False,False,Total,573.9,Ember API carbon-intensity/yearly,,Czechia,,573.9,3.3,19.9,203.40163800000002,568.7463779999999,772.148016,0
-CZE,2017,103.5,52.7,False,False,Total,542.33,Ember API carbon-intensity/yearly,,Czechia,,542.33,3.3,19.9,185.23281149999997,568.7577409,753.9905524000001,0
-CZE,2018,110.9,54.7,False,False,Total,532.59,Ember API carbon-intensity/yearly,,Czechia,,532.59,3.3,19.9,194.91196230000003,579.7401927,774.652155,0
-CZE,2019,114.1,60.1,False,False,Total,503.5,Ember API carbon-intensity/yearly,,Czechia,,503.5,3.3,19.9,189.582855,602.180965,791.76382,0
-CZE,2020,108.1,57.7,False,False,Total,460.18,Ember API carbon-intensity/yearly,,Czechia,,460.18,3.3,19.9,164.1600114,528.3924814000001,692.5524928000001,1
-CZE,2021,119.9,66.1,False,False,Total,471.79,Ember API carbon-intensity/yearly,,Czechia,,471.79,3.3,19.9,186.6731493,620.5878481,807.2609974,0
-DEU,2012,131.2,115.3,False,False,Total,534.16,Ember API carbon-intensity/yearly,,Germany,,534.16,3.3,19.9,231.26991359999994,1225.6140951999998,1456.8840087999997,0
-DEU,2013,135.3,124.2,False,False,Total,538.04,Ember API carbon-intensity/yearly,,Germany,,538.04,3.3,19.9,240.2294796,1329.8089031999998,1570.0383828,0
-DEU,2014,143.8,131.3,False,False,Total,521.68,Ember API carbon-intensity/yearly,,Germany,,521.68,3.3,19.9,247.55802719999997,1363.0820216,1610.6400488,0
-DEU,2015,143.1,138.6,False,False,Total,503.59,Ember API carbon-intensity/yearly,,Germany,,503.59,3.3,19.9,237.81030569999996,1388.9717226,1626.7820283,0
-DEU,2016,148.5,143.4,False,False,Total,498.3,Ember API carbon-intensity/yearly,,Germany,,498.3,3.3,19.9,244.19191499999997,1421.978778,1666.1706929999998,0
-DEU,2017,139.9,140.8,False,False,Total,469.71,Ember API carbon-intensity/yearly,,Germany,,469.71,3.3,19.9,216.85101569999998,1316.0898432,1532.9408589,0
-DEU,2018,144.7,145.1,False,False,Total,454.55,Ember API carbon-intensity/yearly,,Germany,,454.55,3.3,19.9,217.0521705,1312.5085795,1529.56075,0
-DEU,2019,151.2,149.8,False,False,Total,392.51,Ember API carbon-intensity/yearly,,Germany,,392.51,3.3,19.9,195.84678959999997,1170.0801602000001,1365.9269498,0
-DEU,2020,150.0,149.9,False,False,Total,355.61,Ember API carbon-intensity/yearly,,Germany,,355.61,3.3,19.9,176.02695,1060.7881861,1236.8151361,1
-DEU,2021,159.8,157.7,False,False,Total,394.64,Ember API carbon-intensity/yearly,,Germany,,394.64,3.3,19.9,208.10945759999998,1238.4710871999998,1446.5805447999999,0
-DNK,2012,130.1,67.0,False,False,Total,431.14,Ember API carbon-intensity/yearly,,Denmark,,431.14,3.3,19.9,185.1013362,574.8389619999999,759.9402981999999,0
-DNK,2013,141.9,60.3,False,False,Total,472.41,Ember API carbon-intensity/yearly,,Denmark,,472.41,3.3,19.9,221.21543069999998,566.8778276999999,788.0932583999999,0
-DNK,2014,150.5,75.0,False,False,Total,400.75,Ember API carbon-intensity/yearly,,Denmark,,400.75,3.3,19.9,199.0324875,598.119375,797.1518625,0
-DNK,2015,161.8,82.1,False,False,Total,313.76,Ember API carbon-intensity/yearly,,Denmark,,313.76,3.3,19.9,167.52901440000002,512.6179503999999,680.1469648,0
-DNK,2016,160.7,82.2,False,False,Total,360.86,Ember API carbon-intensity/yearly,,Denmark,,360.86,3.3,19.9,191.3676666,590.2875708,781.6552374,0
-DNK,2017,172.8,87.0,False,False,Total,282.85,Ember API carbon-intensity/yearly,,Denmark,,282.85,3.3,19.9,161.29238400000003,489.69820500000003,650.990589,0
-DNK,2018,184.6,89.1,False,False,Total,296.92,Ember API carbon-intensity/yearly,,Denmark,,296.92,3.3,19.9,180.87772560000002,526.4658827999999,707.3436084,0
-DNK,2019,190.2,90.6,False,False,Total,204.29,Ember API carbon-intensity/yearly,,Denmark,,204.29,3.3,19.9,128.22466139999997,368.32261259999996,496.5472739999999,0
-DNK,2020,191.7,88.1,False,False,Total,188.94,Ember API carbon-intensity/yearly,,Denmark,,188.94,3.3,19.9,119.52533339999998,331.2477186,450.77305199999995,1
-DNK,2021,202.3,95.2,False,False,Total,222.97,Ember API carbon-intensity/yearly,,Denmark,,222.97,3.3,19.9,148.8525423,422.4122056,571.2647479,0
-ESP,2012,90.6,64.7,False,False,Total,351.11,Ember API carbon-intensity/yearly,,Spain,,351.11,3.3,19.9,104.9748678,452.0646583,557.0395261,0
-ESP,2013,96.2,69.9,False,False,Total,286.86,Ember API carbon-intensity/yearly,,Spain,,286.86,3.3,19.9,91.0665756,399.0251286,490.0917042,0
-ESP,2014,101.4,77.4,False,False,Total,288.99,Ember API carbon-intensity/yearly,,Spain,,288.99,3.3,19.9,96.7018338,445.11973739999996,541.8215712,0
-ESP,2015,104.5,78.3,False,False,Total,328.5,Ember API carbon-intensity/yearly,,Spain,,328.5,3.3,19.9,113.28322499999999,511.858845,625.14207,0
-ESP,2016,109.7,83.2,False,False,Total,282.93,Ember API carbon-intensity/yearly,,Spain,,282.93,3.3,19.9,102.4234893,468.4415424,570.8650317,0
-ESP,2017,115.0,88.6,False,False,Total,329.17,Ember API carbon-intensity/yearly,,Spain,,329.17,3.3,19.9,124.920015,580.3727938,705.2928088,0
-ESP,2018,118.1,92.4,False,False,Total,290.86,Ember API carbon-intensity/yearly,,Spain,,290.86,3.3,19.9,113.35686779999999,534.8217336,648.1786014,0
-ESP,2019,124.4,99.1,False,False,Total,246.67,Ember API carbon-intensity/yearly,,Spain,,246.67,3.3,19.9,101.26296839999998,486.4554402999999,587.7184086999998,0
-ESP,2020,113.4,84.8,False,False,Total,199.1,Ember API carbon-intensity/yearly,,Spain,,199.1,3.3,19.9,74.50720199999999,335.98523199999994,410.49243399999995,1
-ESP,2021,133.9,109.7,False,False,Total,193.54,Ember API carbon-intensity/yearly,,Spain,,193.54,3.3,19.9,85.5195198,422.5036261999999,508.02314599999994,0
-FIN,2012,30.6,28.2,False,False,Total,215.17,Ember API carbon-intensity/yearly,,Finland,,215.17,3.3,19.9,21.727866600000002,120.74910059999998,142.4769672,0
-FIN,2013,33.4,30.7,False,False,Total,257.65,Ember API carbon-intensity/yearly,,Finland,,257.65,3.3,19.9,28.398182999999992,157.40611449999997,185.80429749999996,0
-FIN,2014,33.1,32.5,False,False,Total,226.43,Ember API carbon-intensity/yearly,,Finland,,226.43,3.3,19.9,24.732948900000004,146.4436025,171.1765514,0
-FIN,2015,35.7,39.3,False,False,Total,182.04,Ember API carbon-intensity/yearly,,Finland,,182.04,3.3,19.9,21.4461324,142.36802279999998,163.8141552,0
-FIN,2016,38.6,39.0,False,False,Total,199.56,Ember API carbon-intensity/yearly,,Finland,,199.56,3.3,19.9,25.4199528,154.87851599999996,180.29846879999997,0
-FIN,2017,45.8,42.9,False,False,Total,186.17,Ember API carbon-intensity/yearly,,Finland,,186.17,3.3,19.9,28.137733799999996,158.93519069999996,187.07292449999997,0
-FIN,2018,49.5,44.9,False,False,Total,193.37,Ember API carbon-intensity/yearly,,Finland,,193.37,3.3,19.9,31.5869895,172.77802869999996,204.36501819999995,0
-FIN,2019,33.7,37.1,False,False,Total,171.55,Ember API carbon-intensity/yearly,,Finland,,171.55,3.3,19.9,19.078075500000004,126.6536495,145.731725,0
-FIN,2020,33.7,36.6,False,False,Total,130.27,Ember API carbon-intensity/yearly,,Finland,,130.27,3.3,19.9,14.4873267,94.88085180000002,109.36817850000001,1
-FIN,2021,37.8,39.4,False,False,Total,135.63,Ember API carbon-intensity/yearly,,Finland,,135.63,3.3,19.9,16.918486199999997,106.34205779999999,123.26054399999998,0
-FRA,2012,172.1,82.0,False,False,Total,77.61,Ember API carbon-intensity/yearly,,France,,77.61,3.3,19.9,44.0770473,126.643998,170.7210453,0
-FRA,2013,183.4,88.9,False,False,Total,76.29,Ember API carbon-intensity/yearly,,France,,76.29,3.3,19.9,46.17223380000001,134.9654019,181.1376357,0
-FRA,2014,178.2,93.6,False,False,Total,52.22,Ember API carbon-intensity/yearly,,France,,52.22,3.3,19.9,30.708493199999996,97.26706079999998,127.97555399999997,0
-FRA,2015,187.5,101.8,False,False,Total,59.18,Ember API carbon-intensity/yearly,,France,,59.18,3.3,19.9,36.617625,119.88802759999999,156.5056526,0
-FRA,2016,190.7,109.1,False,False,Total,68.62,Ember API carbon-intensity/yearly,,France,,68.62,3.3,19.9,43.183252200000005,148.9801958,192.163448,0
-FRA,2017,188.0,112.6,False,False,Total,78.31,Ember API carbon-intensity/yearly,,France,,78.31,3.3,19.9,48.583524,175.47234939999998,224.0558734,0
-FRA,2018,193.6,118.1,False,False,Total,59.92,Ember API carbon-intensity/yearly,,France,,59.92,3.3,19.9,38.2816896,140.82338479999996,179.10507439999995,0
-FRA,2019,199.6,123.1,False,False,Total,59.79,Ember API carbon-intensity/yearly,,France,,59.79,3.3,19.9,39.3824772,146.46696509999998,185.84944229999996,0
-FRA,2020,197.6,117.0,False,False,Total,59.08,Ember API carbon-intensity/yearly,,France,,59.08,3.3,19.9,38.52488639999999,137.555964,176.08085039999997,1
-FRA,2021,218.1,136.3,False,False,Total,59.8,Ember API carbon-intensity/yearly,,France,,59.8,3.3,19.9,43.03985399999999,162.199726,205.23958,0
-GBR,2012,62.6,43.9,False,False,Hospitals,537.23,Ember API carbon-intensity/yearly,,United Kingdom,,537.23,3.3,19.9,110.98097339999998,469.32950029999995,580.3104736999999,0
-GBR,2013,70.1,48.5,False,False,Hospitals,506.92,Ember API carbon-intensity/yearly,,United Kingdom,,506.92,3.3,19.9,117.26580359999998,489.253838,606.5196416,0
-GBR,2014,77.3,53.2,False,False,Hospitals,462.88,Ember API carbon-intensity/yearly,,United Kingdom,,462.88,3.3,19.9,118.07605919999999,490.0417984,608.1178576,0
-GBR,2015,81.5,56.3,False,False,Hospitals,397.79,Ember API carbon-intensity/yearly,,United Kingdom,,397.79,3.3,19.9,106.98562050000001,445.67198229999997,552.6576028,0
-GBR,2016,87.2,60.8,False,False,Hospitals,333.45,Ember API carbon-intensity/yearly,,United Kingdom,,333.45,3.3,19.9,95.953572,403.4478239999999,499.4013959999999,0
-GBR,2017,92.6,62.4,False,False,Hospitals,302.2,Ember API carbon-intensity/yearly,,United Kingdom,,302.2,3.3,19.9,92.346276,375.259872,467.60614799999996,0
-GBR,2018,101.4,67.0,False,False,Hospitals,285.65,Ember API carbon-intensity/yearly,,United Kingdom,,285.65,3.3,19.9,95.58420299999999,380.85714499999995,476.44134799999995,0
-GBR,2019,103.5,67.9,False,False,Hospitals,268.41,Ember API carbon-intensity/yearly,,United Kingdom,,268.41,3.3,19.9,91.67543549999999,362.6782761,454.3537116,0
-GBR,2020,94.9,50.9,False,False,Hospitals,242.54,Ember API carbon-intensity/yearly,,United Kingdom,,242.54,3.3,19.9,75.9562518,245.67119139999994,321.62744319999996,1
-GBR,2021,100.4,55.8,True,True,Hospitals,267.1,Ember API carbon-intensity/yearly,,United Kingdom,,267.1,3.3,19.9,88.495572,296.59318199999996,385.08875399999994,0
-GRC,2012,181.1,67.9,False,False,Total,704.06,Ember API carbon-intensity/yearly,,Greece,,704.06,3.3,19.9,420.76737779999996,951.3329125999999,1372.1002903999997,0
-GRC,2013,140.4,53.8,False,False,Total,636.69,Ember API carbon-intensity/yearly,,Greece,,636.69,3.3,19.9,294.9912108,681.6530478,976.6442586,0
-GRC,2014,168.0,58.3,False,False,Total,667.88,Ember API carbon-intensity/yearly,,Greece,,667.88,3.3,19.9,370.27267199999994,774.8543396,1145.1270116,0
-GRC,2015,146.0,60.5,False,False,Total,603.53,Ember API carbon-intensity/yearly,,Greece,,603.53,3.3,19.9,290.78075399999994,726.6199434999999,1017.4006974999998,0
-GRC,2016,150.3,64.0,False,False,Total,571.51,Ember API carbon-intensity/yearly,,Greece,,571.51,3.3,19.9,283.4632449,727.8751359999999,1011.3383809,0
-GRC,2017,194.5,73.2,False,False,Total,579.75,Ember API carbon-intensity/yearly,,Greece,,579.75,3.3,19.9,372.1125374999999,844.51023,1216.6227675,0
-GRC,2018,213.9,83.4,False,False,Total,545.14,Ember API carbon-intensity/yearly,,Greece,,545.14,3.3,19.9,384.7979718,904.7470524,1289.5450242000002,0
-GRC,2019,195.4,87.4,False,False,Total,496.98,Ember API carbon-intensity/yearly,,Greece,,496.98,3.3,19.9,320.4626436,864.3774348000001,1184.8400784,0
-GRC,2020,121.9,46.5,False,False,Total,423.07,Ember API carbon-intensity/yearly,,Greece,,423.07,3.3,19.9,170.1883689,391.48782449999993,561.6761933999999,1
-GRC,2021,150.4,106.6,False,False,Total,383.11,Ember API carbon-intensity/yearly,,Greece,,383.11,3.3,19.9,190.1451552,812.7065673999999,1002.8517225999999,0
-HUN,2012,84.9,34.0,False,False,Providers of ambulatory healthcare,332.76,Ember API carbon-intensity/yearly,,Hungary,,332.76,3.3,19.9,93.22936920000001,225.14541599999995,318.37478519999996,0
-HUN,2013,88.1,34.0,False,False,Providers of ambulatory healthcare,317.48,Ember API carbon-intensity/yearly,,Hungary,,317.48,3.3,19.9,92.3009604,214.80696799999998,307.1079284,0
-HUN,2014,97.0,35.7,False,False,Providers of ambulatory healthcare,300.1,Ember API carbon-intensity/yearly,,Hungary,,300.1,3.3,19.9,96.06201,213.200043,309.262053,0
-HUN,2015,104.9,37.9,False,False,Providers of ambulatory healthcare,299.04,Ember API carbon-intensity/yearly,,Hungary,,299.04,3.3,19.9,103.51867680000001,225.5389584,329.05763520000005,0
-HUN,2016,116.8,42.5,False,False,Providers of ambulatory healthcare,300.19,Ember API carbon-intensity/yearly,,Hungary,,300.19,3.3,19.9,115.70523359999999,253.88569249999998,369.59092609999993,0
-HUN,2017,123.3,44.5,False,False,Providers of ambulatory healthcare,290.71,Ember API carbon-intensity/yearly,,Hungary,,290.71,3.3,19.9,118.28699189999999,257.43824049999995,375.7252323999999,0
-HUN,2018,137.9,47.4,False,False,Providers of ambulatory healthcare,284.56,Ember API carbon-intensity/yearly,,Hungary,,284.56,3.3,19.9,129.4947192,268.41406559999996,397.9087847999999,0
-HUN,2019,145.7,50.0,False,False,Providers of ambulatory healthcare,266.04,Ember API carbon-intensity/yearly,,Hungary,,266.04,3.3,19.9,127.9146924,264.7098,392.6244924,0
-HUN,2020,132.9,40.8,False,False,Providers of ambulatory healthcare,257.45,Ember API carbon-intensity/yearly,,Hungary,,257.45,3.3,19.9,112.9098465,209.02880399999995,321.93865049999994,1
-HUN,2021,151.5,45.3,False,False,Providers of ambulatory healthcare,238.5,Ember API carbon-intensity/yearly,,Hungary,,238.5,3.3,19.9,119.238075,215.00059499999998,334.23866999999996,0
-ISL,2012,175.7,80.6,False,False,Total,27.76,Ember API carbon-intensity/yearly,,Iceland,,27.76,3.3,19.9,16.0955256,44.525374400000004,60.620900000000006,0
-ISL,2013,173.1,74.5,False,False,Total,27.79,Ember API carbon-intensity/yearly,,Iceland,,27.79,3.3,19.9,15.874481699999997,41.2000645,57.0745462,0
-ISL,2014,179.9,81.1,False,False,Total,28.09,Ember API carbon-intensity/yearly,,Iceland,,28.09,3.3,19.9,16.6761903,45.334170099999994,62.010360399999996,0
-ISL,2015,190.9,81.9,False,False,Total,27.49,Ember API carbon-intensity/yearly,,Iceland,,27.49,3.3,19.9,17.3178753,44.80347689999999,62.12135219999999,0
-ISL,2016,204.8,92.9,False,False,Total,27.52,Ember API carbon-intensity/yearly,,Iceland,,27.52,3.3,19.9,18.5991168,50.8764992,69.475616,0
-ISL,2017,213.7,90.9,False,False,Total,27.27,Ember API carbon-intensity/yearly,,Iceland,,27.27,3.3,19.9,19.2310767,49.3289757,68.5600524,0
-ISL,2018,227.3,102.8,False,False,Total,28.44,Ember API carbon-intensity/yearly,,Iceland,,28.44,3.3,19.9,21.3325596,58.1802768,79.5128364,0
-ISL,2019,232.1,108.3,False,False,Total,28.41,Ember API carbon-intensity/yearly,,Iceland,,28.41,3.3,19.9,21.7600713,61.22837969999999,82.988451,0
-ISL,2020,215.4,103.9,False,False,Total,28.06,Ember API carbon-intensity/yearly,,Iceland,,28.06,3.3,19.9,19.9456092,58.0171366,77.9627458,1
-ISL,2021,215.4,103.9,True,True,Total,27.85,Ember API carbon-intensity/yearly,,Iceland,,27.85,3.3,19.9,19.796337,57.582938500000004,77.3792755,0
-ISR,2012,139.1,28.0,False,False,Total,761.78,Ember API carbon-intensity/yearly,,Israel,,761.78,3.3,19.9,349.67987339999996,424.46381599999995,774.1436893999999,0
-ISR,2013,141.3,30.5,False,False,Total,719.83,Ember API carbon-intensity/yearly,,Israel,,719.83,3.3,19.9,335.64953070000007,436.9008185,772.5503492,0
-ISR,2014,140.6,32.1,False,False,Total,705.39,Ember API carbon-intensity/yearly,,Israel,,705.39,3.3,19.9,327.28685219999994,450.5960781,777.8829303,0
-ISR,2015,131.3,34.8,False,False,Total,692.67,Ember API carbon-intensity/yearly,,Israel,,692.67,3.3,19.9,300.1269843,479.6878283999999,779.8148127,0
-ISR,2016,136.3,36.4,False,False,Total,662.14,Ember API carbon-intensity/yearly,,Israel,,662.14,3.3,19.9,297.8239506,479.62773039999996,777.451681,0
-ISR,2017,145.2,38.4,False,False,Total,653.17,Ember API carbon-intensity/yearly,,Israel,,653.17,3.3,19.9,312.97293719999993,499.12638719999995,812.0993243999999,0
-ISR,2018,146.6,46.6,False,False,Total,643.58,Ember API carbon-intensity/yearly,,Israel,,643.58,3.3,19.9,311.3511324,596.8174772,908.1686096,0
-ISR,2019,158.9,47.5,False,False,Total,634.03,Ember API carbon-intensity/yearly,,Israel,,634.03,3.3,19.9,332.4663111,599.3168575,931.7831686,0
-ISR,2020,149.9,46.6,False,False,Total,615.21,Ember API carbon-intensity/yearly,,Israel,,615.21,3.3,19.9,304.3259307,570.5088414,874.8347721,1
-ISR,2021,156.8,47.0,False,False,Total,596.33,Ember API carbon-intensity/yearly,,Israel,,596.33,3.3,19.9,308.56499520000006,557.7474490000001,866.3124442000001,0
-ITA,2012,86.1,78.2,True,True,Total,438.17,Ember API carbon-intensity/yearly,,Italy,,438.17,3.3,19.9,124.49724209999998,681.8713905999999,806.3686326999999,0
-ITA,2013,86.1,78.2,False,False,Total,398.96,Ember API carbon-intensity/yearly,,Italy,,398.96,3.3,19.9,113.35650479999997,620.8535727999998,734.2100775999997,0
-ITA,2014,88.2,80.1,False,False,Total,379.31,Ember API carbon-intensity/yearly,,Italy,,379.31,3.3,19.9,110.4019686,604.6163468999999,715.0183155,0
-ITA,2015,89.2,78.6,False,False,Total,398.68,Ember API carbon-intensity/yearly,,Italy,,398.68,3.3,19.9,117.35544480000001,623.5913352,740.94678,0
-ITA,2016,86.5,68.0,False,False,Total,389.58,Ember API carbon-intensity/yearly,,Italy,,389.58,3.3,19.9,111.20561099999999,527.1796559999999,638.3852669999999,0
-ITA,2017,90.7,72.0,False,False,Total,392.82,Ember API carbon-intensity/yearly,,Italy,,392.82,3.3,19.9,117.5749542,562.8324959999999,680.4074501999999,0
-ITA,2018,94.0,74.0,False,False,Total,366.88,Ember API carbon-intensity/yearly,,Italy,,366.88,3.3,19.9,113.806176,540.267488,654.073664,0
-ITA,2019,97.3,75.4,False,False,Total,351.32,Ember API carbon-intensity/yearly,,Italy,,351.32,3.3,19.9,112.80533879999999,527.1416072,639.9469459999999,0
-ITA,2020,87.5,64.7,False,False,Total,334.2,Ember API carbon-intensity/yearly,,Italy,,334.2,3.3,19.9,96.50025,430.29252599999995,526.792776,1
-ITA,2021,101.9,77.2,False,False,Total,339.1,Ember API carbon-intensity/yearly,,Italy,,339.1,3.3,19.9,114.02915700000001,520.952548,634.981705,0
-KOR,2012,142.9,24.2,False,False,Total,501.89,Ember API carbon-intensity/yearly,,Korea,,501.89,3.3,19.9,236.67626729999998,241.70018619999996,478.3764534999999,0
-KOR,2013,150.6,26.2,False,False,Total,511.75,Ember API carbon-intensity/yearly,,Korea,,511.75,3.3,19.9,254.329515,266.816215,521.14573,0
-KOR,2014,163.9,29.9,False,False,Total,493.39,Ember API carbon-intensity/yearly,,Korea,,493.39,3.3,19.9,266.8598493,293.5719838999999,560.4318331999999,0
-KOR,2015,174.8,31.2,False,False,Total,487.64,Ember API carbon-intensity/yearly,,Korea,,487.64,3.3,19.9,281.2902576,302.7659232,584.0561808,0
-KOR,2016,191.3,33.8,False,False,Total,489.38,Ember API carbon-intensity/yearly,,Korea,,489.38,3.3,19.9,308.9407002,329.16677559999994,638.1074758,0
-KOR,2017,205.0,36.3,False,False,Total,511.48,Ember API carbon-intensity/yearly,,Korea,,511.48,3.3,19.9,346.01622000000003,369.47780759999995,715.4940276,0
-KOR,2018,228.4,49.1,False,False,Total,518.81,Ember API carbon-intensity/yearly,,Korea,,518.81,3.3,19.9,391.03747319999997,506.9240628999999,897.9615360999999,0
-KOR,2019,248.5,73.8,False,False,Total,496.97,Ember API carbon-intensity/yearly,,Korea,,496.97,3.3,19.9,407.54024849999996,729.8600814,1137.4003299,0
-KOR,2020,250.0,71.7,False,False,Total,457.63,Ember API carbon-intensity/yearly,,Korea,,457.63,3.3,19.9,377.54475,652.9602128999999,1030.5049629,1
-KOR,2021,281.4,80.1,False,False,Total,459.46,Ember API carbon-intensity/yearly,,Korea,,459.46,3.3,19.9,426.66374519999994,732.3746454,1159.0383906,0
-LTU,2012,77.3,27.7,False,False,Total,322.22,Ember API carbon-intensity/yearly,,Lithuania,,322.22,3.3,19.9,82.1950998,177.61733059999997,259.8124304,0
-LTU,2013,87.1,33.5,False,False,Total,293.56,Ember API carbon-intensity/yearly,,Lithuania,,293.56,3.3,19.9,84.3779508,195.701774,280.0797248,0
-LTU,2014,88.5,36.5,False,False,Total,284.55,Ember API carbon-intensity/yearly,,Lithuania,,284.55,3.3,19.9,83.1028275,206.68289249999998,289.78571999999997,0
-LTU,2015,94.6,40.7,False,False,Total,295.51,Ember API carbon-intensity/yearly,,Lithuania,,295.51,3.3,19.9,92.25231179999999,239.34241429999997,331.59472609999995,0
-LTU,2016,102.9,44.9,False,False,Total,234.16,Ember API carbon-intensity/yearly,,Lithuania,,234.16,3.3,19.9,79.51371119999999,209.2243016,288.7380128,0
-LTU,2017,105.8,49.8,False,False,Total,182.58,Ember API carbon-intensity/yearly,,Lithuania,,182.58,3.3,19.9,63.7459812,180.94043159999998,244.68641279999997,0
-LTU,2018,120.1,57.1,False,False,Total,178.08,Ember API carbon-intensity/yearly,,Lithuania,,178.08,3.3,19.9,70.5784464,202.3505232,272.9289696,0
-LTU,2019,131.7,66.6,False,False,Total,170.66,Ember API carbon-intensity/yearly,,Lithuania,,170.66,3.3,19.9,74.17054259999999,226.18252439999995,300.35306699999995,0
-LTU,2020,110.1,53.9,False,False,Total,231.92,Ember API carbon-intensity/yearly,,Lithuania,,231.92,3.3,19.9,84.26349359999999,248.75971119999997,333.0232048,1
-LTU,2021,148.3,79.2,False,False,Total,220.93,Ember API carbon-intensity/yearly,,Lithuania,,220.93,3.3,19.9,108.12093270000001,348.2033544,456.32428710000005,0
-LUX,2012,216.6,84.4,False,False,Total,304.35,Ember API carbon-intensity/yearly,,Luxembourg,,304.35,3.3,19.9,217.543293,511.174086,728.7173789999999,0
-LUX,2013,214.8,87.2,False,False,Total,288.04,Ember API carbon-intensity/yearly,,Luxembourg,,288.04,3.3,19.9,204.17427360000002,499.83005120000007,704.0043248000001,0
-LUX,2014,216.0,87.2,False,False,Total,287.96,Ember API carbon-intensity/yearly,,Luxembourg,,287.96,3.3,19.9,205.25788799999998,499.6912288,704.9491168,0
-LUX,2015,216.4,87.0,False,False,Total,268.66,Ember API carbon-intensity/yearly,,Luxembourg,,268.66,3.3,19.9,191.85547920000002,465.131058,656.9865372,0
-LUX,2016,222.6,89.3,False,False,Total,215.19,Ember API carbon-intensity/yearly,,Luxembourg,,215.19,3.3,19.9,158.07427019999997,382.40769329999995,540.4819634999999,0
-LUX,2017,224.4,87.0,False,False,Total,188.89,Ember API carbon-intensity/yearly,,Luxembourg,,188.89,3.3,19.9,139.87682279999999,327.025257,466.9020798,0
-LUX,2018,232.7,89.3,False,False,Total,187.5,Ember API carbon-intensity/yearly,,Luxembourg,,187.5,3.3,19.9,143.983125,333.20062499999995,477.1837499999999,0
-LUX,2019,239.1,97.6,False,False,Total,168.22,Ember API carbon-intensity/yearly,,Luxembourg,,168.22,3.3,19.9,132.7306266,326.72361279999996,459.45423939999995,0
-LUX,2020,226.1,101.3,False,False,Total,163.93,Ember API carbon-intensity/yearly,,Luxembourg,,163.93,3.3,19.9,122.3130909,330.4615691,452.77466000000004,1
-LUX,2021,263.2,127.4,False,False,Total,162.6,Ember API carbon-intensity/yearly,,Luxembourg,,162.6,3.3,19.9,141.227856,412.23327599999993,553.4611319999999,0
-LVA,2012,154.0,28.4,False,False,Total,145.87,Ember API carbon-intensity/yearly,,Latvia,,145.87,3.3,19.9,74.131134,82.43988920000001,156.5710232,0
-LVA,2013,158.5,32.1,False,False,Total,187.1,Ember API carbon-intensity/yearly,,Latvia,,187.1,3.3,19.9,97.86265499999999,119.517609,217.38026399999998,0
-LVA,2014,159.5,37.9,False,False,Total,202.34,Ember API carbon-intensity/yearly,,Latvia,,202.34,3.3,19.9,106.501659,152.60685139999998,259.1085104,0
-LVA,2015,168.5,42.6,False,False,Total,220.22,Ember API carbon-intensity/yearly,,Latvia,,220.22,3.3,19.9,122.45333099999999,186.6893028,309.1426338,0
-LVA,2016,178.4,47.7,False,False,Total,204.05,Ember API carbon-intensity/yearly,,Latvia,,204.05,3.3,19.9,120.12831600000001,193.69038150000003,313.81869750000004,0
-LVA,2017,171.9,55.3,False,False,Total,140.77,Ember API carbon-intensity/yearly,,Latvia,,140.77,3.3,19.9,79.8545979,154.91316189999998,234.76775979999996,0
-LVA,2018,180.8,64.6,False,False,Total,215.77,Ember API carbon-intensity/yearly,,Latvia,,215.77,3.3,19.9,128.7370128,277.38096579999996,406.11797859999996,0
-LVA,2019,184.2,69.2,False,False,Total,223.6,Ember API carbon-intensity/yearly,,Latvia,,223.6,3.3,19.9,135.91749599999997,307.91508799999997,443.83258399999994,0
-LVA,2020,191.5,71.5,False,False,Total,176.57,Ember API carbon-intensity/yearly,,Latvia,,176.57,3.3,19.9,111.58341149999998,251.2326245,362.81603599999994,1
-LVA,2021,217.8,82.5,False,False,Total,176.07,Ember API carbon-intensity/yearly,,Latvia,,176.07,3.3,19.9,126.5485518,289.0629224999999,415.6114742999999,0
-NLD,2012,73.7,50.4,True,True,Total,494.48,Ember API carbon-intensity/yearly,,Netherlands,,494.48,3.3,19.9,120.2624808,495.9436608,616.2061416,0
-NLD,2013,76.6,50.8,True,True,Total,500.6,Ember API carbon-intensity/yearly,,Netherlands,,500.6,3.3,19.9,126.54166799999999,506.06655199999994,632.60822,0
-NLD,2014,79.5,51.2,False,False,Total,521.25,Ember API carbon-intensity/yearly,,Netherlands,,521.25,3.3,19.9,136.74993749999996,531.0912,667.8411375,0
-NLD,2015,80.8,51.8,False,False,Total,551.43,Ember API carbon-intensity/yearly,,Netherlands,,551.43,3.3,19.9,147.0332952,568.4250725999999,715.4583677999999,0
-NLD,2016,88.7,48.8,False,False,Total,524.57,Ember API carbon-intensity/yearly,,Netherlands,,524.57,3.3,19.9,153.5468847,509.42041839999996,662.9673031,0
-NLD,2017,96.4,51.1,False,False,Total,489.66,Ember API carbon-intensity/yearly,,Netherlands,,489.66,3.3,19.9,155.7706392,497.93035740000005,653.7009966,0
-NLD,2018,105.3,52.2,False,False,Total,467.11,Ember API carbon-intensity/yearly,,Netherlands,,467.11,3.3,19.9,162.31605389999996,485.2245258,647.5405797,0
-NLD,2019,110.9,59.5,False,False,Total,410.0,Ember API carbon-intensity/yearly,,Netherlands,,410.0,3.3,19.9,150.04770000000002,485.4605,635.5082,0
-NLD,2020,113.9,58.6,False,False,Total,342.9,Ember API carbon-intensity/yearly,,Netherlands,,342.9,3.3,19.9,128.885823,399.8694059999999,528.7552289999999,1
-NLD,2021,133.5,58.0,False,False,Total,351.97,Ember API carbon-intensity/yearly,,Netherlands,,351.97,3.3,19.9,155.0603835,406.243774,561.3041575,0
-NOR,2012,64.4,92.0,False,False,Total,32.15,Ember API carbon-intensity/yearly,,Norway,,32.15,3.3,19.9,6.832518,58.86021999999999,65.69273799999999,0
-NOR,2013,67.0,92.3,False,False,Total,33.95,Ember API carbon-intensity/yearly,,Norway,,33.95,3.3,19.9,7.5063450000000005,62.358341499999995,69.86468649999999,0
-NOR,2014,70.8,99.7,False,False,Total,33.93,Ember API carbon-intensity/yearly,,Norway,,33.93,3.3,19.9,7.927405199999999,67.3181379,75.24554309999999,0
-NOR,2015,74.1,105.7,False,False,Total,33.64,Ember API carbon-intensity/yearly,,Norway,,33.64,3.3,19.9,8.2259892,70.75938519999998,78.98537439999998,0
-NOR,2016,77.3,106.2,False,False,Total,33.1,Ember API carbon-intensity/yearly,,Norway,,33.1,3.3,19.9,8.443479,69.95287800000001,78.39635700000001,0
-NOR,2017,80.4,112.4,False,False,Total,32.98,Ember API carbon-intensity/yearly,,Norway,,32.98,3.3,19.9,8.750253599999999,73.7683448,82.51859839999999,0
-NOR,2018,83.1,115.9,False,False,Total,33.1,Ember API carbon-intensity/yearly,,Norway,,33.1,3.3,19.9,9.077012999999999,76.34217100000001,85.419184,0
-NOR,2019,85.9,116.6,False,False,Total,33.48,Ember API carbon-intensity/yearly,,Norway,,33.48,3.3,19.9,9.4905756,77.68498319999999,87.17555879999999,0
-NOR,2020,84.7,117.5,False,False,Total,30.39,Ember API carbon-intensity/yearly,,Norway,,30.39,3.3,19.9,8.4943089,71.0594175,79.55372639999999,1
-NOR,2021,90.5,132.8,False,False,Total,26.92,Ember API carbon-intensity/yearly,,Norway,,26.92,3.3,19.9,8.039658,71.14202240000002,79.18168040000002,0
-PRT,2012,132.9,26.6,False,False,Hospitals,441.24,Ember API carbon-intensity/yearly,,Portugal,,441.24,3.3,19.9,193.5146268,233.56598160000001,427.0806084,0
-PRT,2013,140.6,29.6,False,False,Hospitals,340.42,Ember API carbon-intensity/yearly,,Portugal,,340.42,3.3,19.9,157.9480716,200.5209968,358.46906839999997,0
-PRT,2014,153.6,33.5,False,False,Hospitals,325.68,Ember API carbon-intensity/yearly,,Portugal,,325.68,3.3,19.9,165.08067839999998,217.11457199999998,382.19525039999996,0
-PRT,2015,164.9,36.2,False,False,Hospitals,413.96,Ember API carbon-intensity/yearly,,Portugal,,413.96,3.3,19.9,225.26461319999996,298.2085048,523.473118,0
-PRT,2016,178.5,38.7,False,False,Hospitals,343.61,Ember API carbon-intensity/yearly,,Portugal,,343.61,3.3,19.9,202.4034705,264.6243693,467.02783980000004,0
-PRT,2017,188.2,43.6,False,False,Hospitals,433.76,Ember API carbon-intensity/yearly,,Portugal,,433.76,3.3,19.9,269.39098559999996,376.3475264,645.7385119999999,0
-PRT,2018,204.0,47.9,False,False,Hospitals,358.7,Ember API carbon-intensity/yearly,,Portugal,,358.7,3.3,19.9,241.47683999999998,341.91642699999994,583.3932669999999,0
-PRT,2019,214.6,56.1,False,False,Hospitals,300.97,Ember API carbon-intensity/yearly,,Portugal,,300.97,3.3,19.9,213.1409346,335.9998983,549.1408329,0
-PRT,2020,204.3,50.6,False,False,Hospitals,248.3,Ember API carbon-intensity/yearly,,Portugal,,248.3,3.3,19.9,167.401377,250.023202,417.424579,1
-PRT,2021,261.6,67.7,False,False,Hospitals,210.48,Ember API carbon-intensity/yearly,,Portugal,,210.48,3.3,19.9,181.7031744,283.5649704,465.26814479999996,0
-SVK,2012,107.6,40.9,False,False,Total,203.53,Ember API carbon-intensity/yearly,,Slovakia,,203.53,3.3,19.9,72.26943239999999,165.6551023,237.92453469999998,0
-SVK,2013,122.8,46.3,False,False,Total,181.75,Ember API carbon-intensity/yearly,,Slovakia,,181.75,3.3,19.9,73.65236999999999,167.45899749999998,241.11136749999997,0
-SVK,2014,134.8,51.6,False,False,Total,172.87,Ember API carbon-intensity/yearly,,Slovakia,,172.87,3.3,19.9,76.89949080000001,177.5098308,254.4093216,0
-SVK,2015,156.2,56.8,False,False,Total,177.31,Ember API carbon-intensity/yearly,,Slovakia,,177.31,3.3,19.9,91.39621259999998,200.4170392,291.8132518,0
-SVK,2016,162.3,61.4,False,False,Total,177.24,Ember API carbon-intensity/yearly,,Slovakia,,177.24,3.3,19.9,94.9279716,216.5624664,311.49043800000004,0
-SVK,2017,153.9,63.0,False,False,Total,183.08,Ember API carbon-intensity/yearly,,Slovakia,,183.08,3.3,19.9,92.98083960000001,229.52739599999998,322.5082356,0
-SVK,2018,155.2,69.5,False,False,Total,191.67,Ember API carbon-intensity/yearly,,Slovakia,,191.67,3.3,19.9,98.16570719999999,265.0891935,363.2549007,0
-SVK,2019,160.1,73.7,False,False,Total,171.22,Ember API carbon-intensity/yearly,,Slovakia,,171.22,3.3,19.9,90.46066259999998,251.11638859999996,341.5770511999999,0
-SVK,2020,143.7,68.4,False,False,Total,158.54,Ember API carbon-intensity/yearly,,Slovakia,,158.54,3.3,19.9,75.18125339999999,215.7983064,290.9795598,1
-SVK,2021,167.1,76.1,False,False,Total,167.34,Ember API carbon-intensity/yearly,,Slovakia,,167.34,3.3,19.9,92.27629619999999,253.4180226,345.6943188,0
-SVN,2012,52.6,33.2,False,False,Total,359.49,Ember API carbon-intensity/yearly,,Slovenia,,359.49,3.3,19.9,62.40027419999999,237.50785320000003,299.9081274,0
-SVN,2013,55.1,36.2,False,False,Total,336.71,Ember API carbon-intensity/yearly,,Slovenia,,336.71,3.3,19.9,61.22397929999999,242.55914979999997,303.78312909999994,0
-SVN,2014,57.2,36.9,False,False,Total,244.32,Ember API carbon-intensity/yearly,,Slovenia,,244.32,3.3,19.9,46.117843199999996,179.4066192,225.5244624,0
-SVN,2015,61.8,42.4,False,False,Total,316.89,Ember API carbon-intensity/yearly,,Slovenia,,316.89,3.3,19.9,64.62654659999998,267.37910639999996,332.00565299999994,0
-SVN,2016,65.1,51.9,False,False,Total,325.94,Ember API carbon-intensity/yearly,,Slovenia,,325.94,3.3,19.9,70.02169019999998,336.6340914,406.65578159999995,0
-SVN,2017,70.9,61.8,False,False,Total,318.38,Ember API carbon-intensity/yearly,,Slovenia,,318.38,3.3,19.9,74.4913686,391.5500916,466.04146019999996,0
-SVN,2018,76.0,69.7,False,False,Total,304.59,Ember API carbon-intensity/yearly,,Slovenia,,304.59,3.3,19.9,76.391172,422.47546769999997,498.86663969999995,0
-SVN,2019,84.0,80.1,False,False,Total,298.93,Ember API carbon-intensity/yearly,,Slovenia,,298.93,3.3,19.9,82.863396,476.49143069999997,559.3548267,0
-SVN,2020,84.3,79.5,False,False,Total,277.09,Ember API carbon-intensity/yearly,,Slovenia,,277.09,3.3,19.9,77.08366709999999,438.3702345,515.4539016,1
-SVN,2021,99.9,97.1,False,False,Total,269.4,Ember API carbon-intensity/yearly,,Slovenia,,269.4,3.3,19.9,88.813098,520.5589259999998,609.3720239999998,0
-USA,2012,256.8,104.8,False,False,Total,532.77,Ember API carbon-intensity/yearly,,United States,,532.77,3.3,19.9,451.4906087999999,1111.1024904,1562.5930991999999,0
-USA,2013,240.5,106.9,False,False,Total,533.43,Ember API carbon-intensity/yearly,,United States,,533.43,3.3,19.9,423.35671949999994,1134.7709733,1558.1276927999997,0
-USA,2014,255.0,109.6,False,False,Total,529.41,Ember API carbon-intensity/yearly,,United States,,529.41,3.3,19.9,445.49851499999994,1154.6643863999998,1600.1629013999998,0
-USA,2015,245.4,117.9,False,False,Total,504.9,Ember API carbon-intensity/yearly,,United States,,504.9,3.3,19.9,408.878118,1184.601429,1593.479547,0
-USA,2016,253.8,120.7,False,False,Total,483.35,Ember API carbon-intensity/yearly,,United States,,483.35,3.3,19.9,404.824959,1160.9728655000001,1565.7978245000002,0
-USA,2017,256.2,111.0,False,False,Total,469.02,Ember API carbon-intensity/yearly,,United States,,469.02,3.3,19.9,396.5376491999999,1036.0182779999998,1432.5559271999996,0
-USA,2018,271.4,119.3,False,False,Total,462.61,Ember API carbon-intensity/yearly,,United States,,462.61,3.3,19.9,414.3227681999999,1098.2685227,1512.5912908999999,0
-USA,2019,278.4,127.9,False,False,Total,439.45,Ember API carbon-intensity/yearly,,United States,,439.45,3.3,19.9,403.731504,1118.4925345000001,1522.2240385,0
-USA,2020,220.2,82.6,False,False,Total,411.73,Ember API carbon-intensity/yearly,,United States,,411.73,3.3,19.9,299.1877218,676.7770701999999,975.964792,1
-USA,2021,254.5,107.5,False,False,Total,423.78,Ember API carbon-intensity/yearly,,United States,,423.78,3.3,19.9,355.91163299999994,906.571365,1262.482998,0
-JPN,2012,215.7,104.2,True,True,"National (NDB, survey-anchored)",594.53,Ember API carbon-intensity/yearly,,Japan,,594.53,3.3,19.9,423.1923992999999,1232.8055174,1655.9979167000001,0
-JPN,2013,223.3,108.3,True,True,"National (NDB, survey-anchored)",595.9,Ember API carbon-intensity/yearly,,Japan,,595.9,3.3,19.9,439.112751,1284.2658029999996,1723.3785539999994,0
-JPN,2014,230.8,112.3,False,False,"National (NDB, survey-anchored)",591.53,Ember API carbon-intensity/yearly,,Japan,,591.53,3.3,19.9,450.5329092,1321.9334981,1772.4664073,0
-JPN,2015,239.3,116.0,False,False,"National (NDB, survey-anchored)",578.05,Ember API carbon-intensity/yearly,,Japan,,578.05,3.3,19.9,456.48030449999993,1334.3706199999997,1790.8509244999996,0
-JPN,2016,243.7,117.0,False,False,"National (NDB, survey-anchored)",567.04,Ember API carbon-intensity/yearly,,Japan,,567.04,3.3,19.9,456.0192383999999,1320.239232,1776.2584703999999,0
-JPN,2017,249.5,120.5,False,False,"National (NDB, survey-anchored)",558.03,Ember API carbon-intensity/yearly,,Japan,,558.03,3.3,19.9,459.4540004999999,1338.1280384999998,1797.5820389999997,0
-JPN,2018,255.0,122.9,False,False,"National (NDB, survey-anchored)",541.47,Ember API carbon-intensity/yearly,,Japan,,541.47,3.3,19.9,455.647005,1324.2785937,1779.9255987000001,0
-JPN,2019,258.8,124.7,False,False,"National (NDB, survey-anchored)",528.49,Ember API carbon-intensity/yearly,,Japan,,528.49,3.3,19.9,451.35159960000004,1311.4637896999998,1762.8153892999999,0
-JPN,2020,253.0,119.0,False,False,"National (NDB, survey-anchored)",527.75,Ember API carbon-intensity/yearly,,Japan,,527.75,3.3,19.9,440.618475,1249.7647749999999,1690.3832499999999,1
-JPN,2021,263.2,127.3,False,False,"National (NDB, survey-anchored)",514.49,Ember API carbon-intensity/yearly,,Japan,,514.49,3.3,19.9,446.86543439999997,1303.3420823000001,1750.2075167,0
-TUR,2012,130.7,114.3,False,False,"National (MoH yearbook, hospitals)",527.79,Ember API carbon-intensity/yearly,,Turkey,,527.79,3.3,19.9,227.64110489999996,1200.4953002999998,1428.1364052,0
-TUR,2013,144.5,118.8,False,False,"National (MoH yearbook, hospitals)",509.97,Ember API carbon-intensity/yearly,,Turkey,,509.97,3.3,19.9,243.1791945,1205.6302764000002,1448.8094709000002,0
-TUR,2014,159.0,131.5,False,False,"National (MoH yearbook, hospitals)",567.26,Ember API carbon-intensity/yearly,,Turkey,,567.26,3.3,19.9,297.641322,1484.434331,1782.0756529999999,0
-TUR,2015,170.9,141.1,False,False,"National (MoH yearbook, hospitals)",504.64,Ember API carbon-intensity/yearly,,Turkey,,504.64,3.3,19.9,284.6018208,1416.9736096,1701.5754304,0
-TUR,2016,183.3,153.5,False,False,"National (MoH yearbook, hospitals)",522.78,Ember API carbon-intensity/yearly,,Turkey,,522.78,3.3,19.9,316.2243942,1596.9099269999997,1913.1343211999997,0
-TUR,2017,199.8,169.1,False,False,"National (MoH yearbook, hospitals)",534.26,Ember API carbon-intensity/yearly,,Turkey,,534.26,3.3,19.9,352.2589884,1797.8329833999999,2150.0919718,0
-TUR,2018,217.0,181.1,False,False,"National (MoH yearbook, hospitals)",541.83,Ember API carbon-intensity/yearly,,Turkey,,541.83,3.3,19.9,388.004463,1952.6957186999998,2340.7001817,0
-TUR,2019,227.3,189.7,False,False,"National (MoH yearbook, hospitals)",488.44,Ember API carbon-intensity/yearly,,Turkey,,488.44,3.3,19.9,366.3739596,1843.8756531999995,2210.2496127999993,0
-TUR,2020,262.6,135.9,False,False,"National (MoH yearbook, hospitals)",482.45,Ember API carbon-intensity/yearly,,Turkey,,482.45,3.3,19.9,418.081521,1304.7426045,1722.8241255,1
-TUR,2021,284.8,175.8,False,False,"National (MoH yearbook, hospitals)",500.61,Ember API carbon-intensity/yearly,,Turkey,,500.61,3.3,19.9,470.49330240000006,1751.3440362,2221.8373386,0
+country_code,year,ct_exams_per_1000,mri_exams_per_1000,ct_imputed,mri_imputed,ct_data_status,ct_anchor_year_start,ct_anchor_year_end,mri_data_status,mri_anchor_year_start,mri_anchor_year_end,provider_scope,exam_source,grid_gco2_measured,grid_source,fossil_elec_pct
+AUS,2012,104.1,26.0,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,746.99,Ember API carbon-intensity/yearly,
+AUS,2013,109.8,27.6,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,726.16,Ember API carbon-intensity/yearly,
+AUS,2014,115.4,35.3,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,734.18,Ember API carbon-intensity/yearly,
+AUS,2015,119.5,40.9,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,729.71,Ember API carbon-intensity/yearly,
+AUS,2016,119.3,42.4,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,713.51,Ember API carbon-intensity/yearly,
+AUS,2017,126.1,44.8,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,718.08,Ember API carbon-intensity/yearly,
+AUS,2018,134.7,48.1,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,688.42,Ember API carbon-intensity/yearly,
+AUS,2019,141.1,51.4,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,670.1,Ember API carbon-intensity/yearly,
+AUS,2020,144.8,51.3,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,642.32,Ember API carbon-intensity/yearly,
+AUS,2021,164.0,56.9,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,605.91,Ember API carbon-intensity/yearly,
+AUT,2012,133.4,51.0,False,False,observed,2012,2012,observed,2012,2012,Hospitals,OECD Health Statistics,185.87,Ember API carbon-intensity/yearly,
+AUT,2013,133.6,50.3,False,False,observed,2013,2013,observed,2013,2013,Hospitals,OECD Health Statistics,173.35,Ember API carbon-intensity/yearly,
+AUT,2014,143.8,58.6,False,False,observed,2014,2014,observed,2014,2014,Hospitals,OECD Health Statistics,150.45,Ember API carbon-intensity/yearly,
+AUT,2015,139.6,47.8,False,False,observed,2015,2015,observed,2015,2015,Hospitals,OECD Health Statistics,172.06,Ember API carbon-intensity/yearly,
+AUT,2016,136.5,48.4,False,False,observed,2016,2016,observed,2016,2016,Hospitals,OECD Health Statistics,154.62,Ember API carbon-intensity/yearly,
+AUT,2017,132.5,49.4,False,False,observed,2017,2017,observed,2017,2017,Hospitals,OECD Health Statistics,162.92,Ember API carbon-intensity/yearly,
+AUT,2018,139.8,50.5,False,False,observed,2018,2018,observed,2018,2018,Hospitals,OECD Health Statistics,157.88,Ember API carbon-intensity/yearly,
+AUT,2019,148.1,51.4,False,False,observed,2019,2019,observed,2019,2019,Hospitals,OECD Health Statistics,152.78,Ember API carbon-intensity/yearly,
+AUT,2020,133.1,43.7,False,False,observed,2020,2020,observed,2020,2020,Hospitals,OECD Health Statistics,133.28,Ember API carbon-intensity/yearly,
+AUT,2021,141.3,47.6,False,False,observed,2021,2021,observed,2021,2021,Hospitals,OECD Health Statistics,135.29,Ember API carbon-intensity/yearly,
+BEL,2012,186.8,74.0,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,202.68,Ember API carbon-intensity/yearly,
+BEL,2013,186.3,77.1,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,184.26,Ember API carbon-intensity/yearly,
+BEL,2014,193.1,81.5,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,189.89,Ember API carbon-intensity/yearly,
+BEL,2015,198.4,85.6,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,215.55,Ember API carbon-intensity/yearly,
+BEL,2016,199.7,89.4,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,158.7,Ember API carbon-intensity/yearly,
+BEL,2017,200.5,93.9,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,159.48,Ember API carbon-intensity/yearly,
+BEL,2018,201.9,95.4,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,186.95,Ember API carbon-intensity/yearly,
+BEL,2019,204.9,98.1,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,156.54,Ember API carbon-intensity/yearly,
+BEL,2020,205.0,87.4,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,166.61,Ember API carbon-intensity/yearly,
+BEL,2021,223.3,104.2,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,131.79,Ember API carbon-intensity/yearly,
+CHE,2012,90.3,60.5,True,True,carry_backward,2013,2013,carry_backward,2013,2013,Hospitals,OECD Health Statistics,36.25,Ember API carbon-intensity/yearly,
+CHE,2013,90.3,60.5,False,False,observed,2013,2013,observed,2013,2013,Hospitals,OECD Health Statistics,35.52,Ember API carbon-intensity/yearly,
+CHE,2014,98.2,65.7,False,False,observed,2014,2014,observed,2014,2014,Hospitals,OECD Health Statistics,34.39,Ember API carbon-intensity/yearly,
+CHE,2015,100.3,69.9,False,False,observed,2015,2015,observed,2015,2015,Hospitals,OECD Health Statistics,35.57,Ember API carbon-intensity/yearly,
+CHE,2016,104.0,72.2,False,False,observed,2016,2016,observed,2016,2016,Hospitals,OECD Health Statistics,39.44,Ember API carbon-intensity/yearly,
+CHE,2017,109.9,74.1,False,False,observed,2017,2017,observed,2017,2017,Hospitals,OECD Health Statistics,39.73,Ember API carbon-intensity/yearly,
+CHE,2018,113.9,77.8,False,False,observed,2018,2018,observed,2018,2018,Hospitals,OECD Health Statistics,36.05,Ember API carbon-intensity/yearly,
+CHE,2019,120.6,81.2,False,False,observed,2019,2019,observed,2019,2019,Hospitals,OECD Health Statistics,35.28,Ember API carbon-intensity/yearly,
+CHE,2020,121.8,78.4,False,False,observed,2020,2020,observed,2020,2020,Hospitals,OECD Health Statistics,36.64,Ember API carbon-intensity/yearly,
+CHE,2021,135.4,88.5,False,False,observed,2021,2021,observed,2021,2021,Hospitals,OECD Health Statistics,38.52,Ember API carbon-intensity/yearly,
+CHL,2012,70.4,12.7,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,531.41,Ember (OWID grapher mirror),
+CHL,2013,75.4,15.1,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,551.76,Ember (OWID grapher mirror),
+CHL,2014,86.7,18.7,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,493.66,Ember (OWID grapher mirror),
+CHL,2015,89.5,20.1,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,491.39,Ember (OWID grapher mirror),
+CHL,2016,100.0,24.7,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,496.39,Ember (OWID grapher mirror),
+CHL,2017,95.8,31.1,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,487.27,Ember (OWID grapher mirror),
+CHL,2018,97.0,24.0,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,470.28,Ember (OWID grapher mirror),
+CHL,2019,111.7,28.6,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,456.54,Ember (OWID grapher mirror),
+CHL,2020,95.4,20.6,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,436.83,Ember (OWID grapher mirror),
+CHL,2021,118.4,27.2,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,430.99,Ember (OWID grapher mirror),
+CZE,2012,94.5,43.2,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,552.78,Ember API carbon-intensity/yearly,
+CZE,2013,95.8,45.2,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,527.53,Ember API carbon-intensity/yearly,
+CZE,2014,98.3,46.3,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,530.83,Ember API carbon-intensity/yearly,
+CZE,2015,101.9,48.0,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,553.16,Ember API carbon-intensity/yearly,
+CZE,2016,107.4,49.8,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,573.9,Ember API carbon-intensity/yearly,
+CZE,2017,103.5,52.7,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,542.33,Ember API carbon-intensity/yearly,
+CZE,2018,110.9,54.7,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,532.59,Ember API carbon-intensity/yearly,
+CZE,2019,114.1,60.1,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,503.5,Ember API carbon-intensity/yearly,
+CZE,2020,108.1,57.7,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,460.18,Ember API carbon-intensity/yearly,
+CZE,2021,119.9,66.1,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,471.79,Ember API carbon-intensity/yearly,
+DEU,2012,131.2,115.3,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,534.16,Ember API carbon-intensity/yearly,
+DEU,2013,135.3,124.2,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,538.04,Ember API carbon-intensity/yearly,
+DEU,2014,143.8,131.3,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,521.68,Ember API carbon-intensity/yearly,
+DEU,2015,143.1,138.6,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,503.59,Ember API carbon-intensity/yearly,
+DEU,2016,148.5,143.4,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,498.3,Ember API carbon-intensity/yearly,
+DEU,2017,139.9,140.8,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,469.71,Ember API carbon-intensity/yearly,
+DEU,2018,144.7,145.1,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,454.55,Ember API carbon-intensity/yearly,
+DEU,2019,151.2,149.8,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,392.51,Ember API carbon-intensity/yearly,
+DEU,2020,150.0,149.9,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,355.61,Ember API carbon-intensity/yearly,
+DEU,2021,159.8,157.7,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,394.64,Ember API carbon-intensity/yearly,
+DNK,2012,130.1,67.0,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,431.14,Ember API carbon-intensity/yearly,
+DNK,2013,141.9,60.3,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,472.41,Ember API carbon-intensity/yearly,
+DNK,2014,150.5,75.0,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,400.75,Ember API carbon-intensity/yearly,
+DNK,2015,161.8,82.1,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,313.76,Ember API carbon-intensity/yearly,
+DNK,2016,160.7,82.2,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,360.86,Ember API carbon-intensity/yearly,
+DNK,2017,172.8,87.0,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,282.85,Ember API carbon-intensity/yearly,
+DNK,2018,184.6,89.1,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,296.92,Ember API carbon-intensity/yearly,
+DNK,2019,190.2,90.6,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,204.29,Ember API carbon-intensity/yearly,
+DNK,2020,191.7,88.1,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,188.94,Ember API carbon-intensity/yearly,
+DNK,2021,202.3,95.2,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,222.97,Ember API carbon-intensity/yearly,
+ESP,2012,90.6,64.7,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,351.11,Ember API carbon-intensity/yearly,
+ESP,2013,96.2,69.9,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,286.86,Ember API carbon-intensity/yearly,
+ESP,2014,101.4,77.4,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,288.99,Ember API carbon-intensity/yearly,
+ESP,2015,104.5,78.3,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,328.5,Ember API carbon-intensity/yearly,
+ESP,2016,109.7,83.2,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,282.93,Ember API carbon-intensity/yearly,
+ESP,2017,115.0,88.6,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,329.17,Ember API carbon-intensity/yearly,
+ESP,2018,118.1,92.4,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,290.86,Ember API carbon-intensity/yearly,
+ESP,2019,124.4,99.1,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,246.67,Ember API carbon-intensity/yearly,
+ESP,2020,113.4,84.8,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,199.1,Ember API carbon-intensity/yearly,
+ESP,2021,133.9,109.7,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,193.54,Ember API carbon-intensity/yearly,
+FIN,2012,30.6,28.2,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,215.17,Ember API carbon-intensity/yearly,
+FIN,2013,33.4,30.7,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,257.65,Ember API carbon-intensity/yearly,
+FIN,2014,33.1,32.5,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,226.43,Ember API carbon-intensity/yearly,
+FIN,2015,35.7,39.3,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,182.04,Ember API carbon-intensity/yearly,
+FIN,2016,38.6,39.0,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,199.56,Ember API carbon-intensity/yearly,
+FIN,2017,45.8,42.9,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,186.17,Ember API carbon-intensity/yearly,
+FIN,2018,49.5,44.9,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,193.37,Ember API carbon-intensity/yearly,
+FIN,2019,33.7,37.1,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,171.55,Ember API carbon-intensity/yearly,
+FIN,2020,33.7,36.6,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,130.27,Ember API carbon-intensity/yearly,
+FIN,2021,37.8,39.4,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,135.63,Ember API carbon-intensity/yearly,
+FRA,2012,172.1,82.0,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,77.61,Ember API carbon-intensity/yearly,
+FRA,2013,183.4,88.9,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,76.29,Ember API carbon-intensity/yearly,
+FRA,2014,178.2,93.6,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,52.22,Ember API carbon-intensity/yearly,
+FRA,2015,187.5,101.8,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,59.18,Ember API carbon-intensity/yearly,
+FRA,2016,190.7,109.1,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,68.62,Ember API carbon-intensity/yearly,
+FRA,2017,188.0,112.6,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,78.31,Ember API carbon-intensity/yearly,
+FRA,2018,193.6,118.1,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,59.92,Ember API carbon-intensity/yearly,
+FRA,2019,199.6,123.1,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,59.79,Ember API carbon-intensity/yearly,
+FRA,2020,197.6,117.0,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,59.08,Ember API carbon-intensity/yearly,
+FRA,2021,218.1,136.3,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,59.8,Ember API carbon-intensity/yearly,
+GBR,2012,62.6,43.9,False,False,observed,2012,2012,observed,2012,2012,Hospitals,OECD Health Statistics,537.23,Ember API carbon-intensity/yearly,
+GBR,2013,70.1,48.5,False,False,observed,2013,2013,observed,2013,2013,Hospitals,OECD Health Statistics,506.92,Ember API carbon-intensity/yearly,
+GBR,2014,77.3,53.2,False,False,observed,2014,2014,observed,2014,2014,Hospitals,OECD Health Statistics,462.88,Ember API carbon-intensity/yearly,
+GBR,2015,81.5,56.3,False,False,observed,2015,2015,observed,2015,2015,Hospitals,OECD Health Statistics,397.79,Ember API carbon-intensity/yearly,
+GBR,2016,87.2,60.8,False,False,observed,2016,2016,observed,2016,2016,Hospitals,OECD Health Statistics,333.45,Ember API carbon-intensity/yearly,
+GBR,2017,92.6,62.4,False,False,observed,2017,2017,observed,2017,2017,Hospitals,OECD Health Statistics,302.2,Ember API carbon-intensity/yearly,
+GBR,2018,101.4,67.0,False,False,observed,2018,2018,observed,2018,2018,Hospitals,OECD Health Statistics,285.65,Ember API carbon-intensity/yearly,
+GBR,2019,103.5,67.9,False,False,observed,2019,2019,observed,2019,2019,Hospitals,OECD Health Statistics,268.41,Ember API carbon-intensity/yearly,
+GBR,2020,94.9,50.9,False,False,observed,2020,2020,observed,2020,2020,Hospitals,OECD Health Statistics,242.54,Ember API carbon-intensity/yearly,
+GBR,2021,100.4,55.8,True,True,linear_interpolation,2020,2022,linear_interpolation,2020,2022,Hospitals,OECD Health Statistics,267.1,Ember API carbon-intensity/yearly,
+GRC,2012,181.1,67.9,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,704.06,Ember API carbon-intensity/yearly,
+GRC,2013,140.4,53.8,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,636.69,Ember API carbon-intensity/yearly,
+GRC,2014,168.0,58.3,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,667.88,Ember API carbon-intensity/yearly,
+GRC,2015,146.0,60.5,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,603.53,Ember API carbon-intensity/yearly,
+GRC,2016,150.3,64.0,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,571.51,Ember API carbon-intensity/yearly,
+GRC,2017,194.5,73.2,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,579.75,Ember API carbon-intensity/yearly,
+GRC,2018,213.9,83.4,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,545.14,Ember API carbon-intensity/yearly,
+GRC,2019,195.4,87.4,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,496.98,Ember API carbon-intensity/yearly,
+GRC,2020,121.9,46.5,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,423.07,Ember API carbon-intensity/yearly,
+GRC,2021,150.4,106.6,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,383.11,Ember API carbon-intensity/yearly,
+HUN,2012,84.9,34.0,False,False,observed,2012,2012,observed,2012,2012,Providers of ambulatory healthcare,OECD Health Statistics,332.76,Ember API carbon-intensity/yearly,
+HUN,2013,88.1,34.0,False,False,observed,2013,2013,observed,2013,2013,Providers of ambulatory healthcare,OECD Health Statistics,317.48,Ember API carbon-intensity/yearly,
+HUN,2014,97.0,35.7,False,False,observed,2014,2014,observed,2014,2014,Providers of ambulatory healthcare,OECD Health Statistics,300.1,Ember API carbon-intensity/yearly,
+HUN,2015,104.9,37.9,False,False,observed,2015,2015,observed,2015,2015,Providers of ambulatory healthcare,OECD Health Statistics,299.04,Ember API carbon-intensity/yearly,
+HUN,2016,116.8,42.5,False,False,observed,2016,2016,observed,2016,2016,Providers of ambulatory healthcare,OECD Health Statistics,300.19,Ember API carbon-intensity/yearly,
+HUN,2017,123.3,44.5,False,False,observed,2017,2017,observed,2017,2017,Providers of ambulatory healthcare,OECD Health Statistics,290.71,Ember API carbon-intensity/yearly,
+HUN,2018,137.9,47.4,False,False,observed,2018,2018,observed,2018,2018,Providers of ambulatory healthcare,OECD Health Statistics,284.56,Ember API carbon-intensity/yearly,
+HUN,2019,145.7,50.0,False,False,observed,2019,2019,observed,2019,2019,Providers of ambulatory healthcare,OECD Health Statistics,266.04,Ember API carbon-intensity/yearly,
+HUN,2020,132.9,40.8,False,False,observed,2020,2020,observed,2020,2020,Providers of ambulatory healthcare,OECD Health Statistics,257.45,Ember API carbon-intensity/yearly,
+HUN,2021,151.5,45.3,False,False,observed,2021,2021,observed,2021,2021,Providers of ambulatory healthcare,OECD Health Statistics,238.5,Ember API carbon-intensity/yearly,
+ISL,2012,175.7,80.6,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,27.76,Ember API carbon-intensity/yearly,
+ISL,2013,173.1,74.5,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,27.79,Ember API carbon-intensity/yearly,
+ISL,2014,179.9,81.1,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,28.09,Ember API carbon-intensity/yearly,
+ISL,2015,190.9,81.9,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,27.49,Ember API carbon-intensity/yearly,
+ISL,2016,204.8,92.9,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,27.52,Ember API carbon-intensity/yearly,
+ISL,2017,213.7,90.9,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,27.27,Ember API carbon-intensity/yearly,
+ISL,2018,227.3,102.8,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,28.44,Ember API carbon-intensity/yearly,
+ISL,2019,232.1,108.3,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,28.41,Ember API carbon-intensity/yearly,
+ISL,2020,215.4,103.9,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,28.06,Ember API carbon-intensity/yearly,
+ISL,2021,215.4,103.9,True,True,carry_forward,2020,2020,carry_forward,2020,2020,Total,OECD Health Statistics,27.85,Ember API carbon-intensity/yearly,
+ISR,2012,139.1,28.0,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,761.78,Ember API carbon-intensity/yearly,
+ISR,2013,141.3,30.5,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,719.83,Ember API carbon-intensity/yearly,
+ISR,2014,140.6,32.1,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,705.39,Ember API carbon-intensity/yearly,
+ISR,2015,131.3,34.8,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,692.67,Ember API carbon-intensity/yearly,
+ISR,2016,136.3,36.4,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,662.14,Ember API carbon-intensity/yearly,
+ISR,2017,145.2,38.4,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,653.17,Ember API carbon-intensity/yearly,
+ISR,2018,146.6,46.6,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,643.58,Ember API carbon-intensity/yearly,
+ISR,2019,158.9,47.5,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,634.03,Ember API carbon-intensity/yearly,
+ISR,2020,149.9,46.6,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,615.21,Ember API carbon-intensity/yearly,
+ISR,2021,156.8,47.0,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,596.33,Ember API carbon-intensity/yearly,
+ITA,2012,86.1,78.2,True,True,carry_backward,2013,2013,carry_backward,2013,2013,Total,OECD Health Statistics,438.17,Ember API carbon-intensity/yearly,
+ITA,2013,86.1,78.2,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,398.96,Ember API carbon-intensity/yearly,
+ITA,2014,88.2,80.1,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,379.31,Ember API carbon-intensity/yearly,
+ITA,2015,89.2,78.6,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,398.68,Ember API carbon-intensity/yearly,
+ITA,2016,86.5,68.0,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,389.58,Ember API carbon-intensity/yearly,
+ITA,2017,90.7,72.0,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,392.82,Ember API carbon-intensity/yearly,
+ITA,2018,94.0,74.0,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,366.88,Ember API carbon-intensity/yearly,
+ITA,2019,97.3,75.4,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,351.32,Ember API carbon-intensity/yearly,
+ITA,2020,87.5,64.7,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,334.2,Ember API carbon-intensity/yearly,
+ITA,2021,101.9,77.2,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,339.1,Ember API carbon-intensity/yearly,
+KOR,2012,142.9,24.2,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,501.89,Ember API carbon-intensity/yearly,
+KOR,2013,150.6,26.2,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,511.75,Ember API carbon-intensity/yearly,
+KOR,2014,163.9,29.9,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,493.39,Ember API carbon-intensity/yearly,
+KOR,2015,174.8,31.2,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,487.64,Ember API carbon-intensity/yearly,
+KOR,2016,191.3,33.8,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,489.38,Ember API carbon-intensity/yearly,
+KOR,2017,205.0,36.3,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,511.48,Ember API carbon-intensity/yearly,
+KOR,2018,228.4,49.1,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,518.81,Ember API carbon-intensity/yearly,
+KOR,2019,248.5,73.8,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,496.97,Ember API carbon-intensity/yearly,
+KOR,2020,250.0,71.7,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,457.63,Ember API carbon-intensity/yearly,
+KOR,2021,281.4,80.1,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,459.46,Ember API carbon-intensity/yearly,
+LTU,2012,77.3,27.7,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,322.22,Ember API carbon-intensity/yearly,
+LTU,2013,87.1,33.5,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,293.56,Ember API carbon-intensity/yearly,
+LTU,2014,88.5,36.5,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,284.55,Ember API carbon-intensity/yearly,
+LTU,2015,94.6,40.7,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,295.51,Ember API carbon-intensity/yearly,
+LTU,2016,102.9,44.9,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,234.16,Ember API carbon-intensity/yearly,
+LTU,2017,105.8,49.8,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,182.58,Ember API carbon-intensity/yearly,
+LTU,2018,120.1,57.1,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,178.08,Ember API carbon-intensity/yearly,
+LTU,2019,131.7,66.6,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,170.66,Ember API carbon-intensity/yearly,
+LTU,2020,110.1,53.9,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,231.92,Ember API carbon-intensity/yearly,
+LTU,2021,148.3,79.2,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,220.93,Ember API carbon-intensity/yearly,
+LUX,2012,216.6,84.4,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,304.35,Ember API carbon-intensity/yearly,
+LUX,2013,214.8,87.2,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,288.04,Ember API carbon-intensity/yearly,
+LUX,2014,216.0,87.2,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,287.96,Ember API carbon-intensity/yearly,
+LUX,2015,216.4,87.0,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,268.66,Ember API carbon-intensity/yearly,
+LUX,2016,222.6,89.3,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,215.19,Ember API carbon-intensity/yearly,
+LUX,2017,224.4,87.0,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,188.89,Ember API carbon-intensity/yearly,
+LUX,2018,232.7,89.3,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,187.5,Ember API carbon-intensity/yearly,
+LUX,2019,239.1,97.6,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,168.22,Ember API carbon-intensity/yearly,
+LUX,2020,226.1,101.3,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,163.93,Ember API carbon-intensity/yearly,
+LUX,2021,263.2,127.4,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,162.6,Ember API carbon-intensity/yearly,
+LVA,2012,154.0,28.4,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,145.87,Ember API carbon-intensity/yearly,
+LVA,2013,158.5,32.1,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,187.1,Ember API carbon-intensity/yearly,
+LVA,2014,159.5,37.9,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,202.34,Ember API carbon-intensity/yearly,
+LVA,2015,168.5,42.6,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,220.22,Ember API carbon-intensity/yearly,
+LVA,2016,178.4,47.7,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,204.05,Ember API carbon-intensity/yearly,
+LVA,2017,171.9,55.3,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,140.77,Ember API carbon-intensity/yearly,
+LVA,2018,180.8,64.6,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,215.77,Ember API carbon-intensity/yearly,
+LVA,2019,184.2,69.2,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,223.6,Ember API carbon-intensity/yearly,
+LVA,2020,191.5,71.5,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,176.57,Ember API carbon-intensity/yearly,
+LVA,2021,217.8,82.5,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,176.07,Ember API carbon-intensity/yearly,
+NLD,2012,73.7,50.4,True,True,linear_interpolation,2011,2014,linear_interpolation,2011,2014,Total,OECD Health Statistics,494.48,Ember API carbon-intensity/yearly,
+NLD,2013,76.6,50.8,True,True,linear_interpolation,2011,2014,linear_interpolation,2011,2014,Total,OECD Health Statistics,500.6,Ember API carbon-intensity/yearly,
+NLD,2014,79.5,51.2,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,521.25,Ember API carbon-intensity/yearly,
+NLD,2015,80.8,51.8,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,551.43,Ember API carbon-intensity/yearly,
+NLD,2016,88.7,48.8,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,524.57,Ember API carbon-intensity/yearly,
+NLD,2017,96.4,51.1,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,489.66,Ember API carbon-intensity/yearly,
+NLD,2018,105.3,52.2,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,467.11,Ember API carbon-intensity/yearly,
+NLD,2019,110.9,59.5,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,410.0,Ember API carbon-intensity/yearly,
+NLD,2020,113.9,58.6,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,342.9,Ember API carbon-intensity/yearly,
+NLD,2021,133.5,58.0,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,351.97,Ember API carbon-intensity/yearly,
+NOR,2012,64.4,92.0,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,32.15,Ember API carbon-intensity/yearly,
+NOR,2013,67.0,92.3,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,33.95,Ember API carbon-intensity/yearly,
+NOR,2014,70.8,99.7,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,33.93,Ember API carbon-intensity/yearly,
+NOR,2015,74.1,105.7,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,33.64,Ember API carbon-intensity/yearly,
+NOR,2016,77.3,106.2,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,33.1,Ember API carbon-intensity/yearly,
+NOR,2017,80.4,112.4,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,32.98,Ember API carbon-intensity/yearly,
+NOR,2018,83.1,115.9,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,33.1,Ember API carbon-intensity/yearly,
+NOR,2019,85.9,116.6,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,33.48,Ember API carbon-intensity/yearly,
+NOR,2020,84.7,117.5,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,30.39,Ember API carbon-intensity/yearly,
+NOR,2021,90.5,132.8,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,26.92,Ember API carbon-intensity/yearly,
+PRT,2012,132.9,26.6,False,False,observed,2012,2012,observed,2012,2012,Hospitals,OECD Health Statistics,441.24,Ember API carbon-intensity/yearly,
+PRT,2013,140.6,29.6,False,False,observed,2013,2013,observed,2013,2013,Hospitals,OECD Health Statistics,340.42,Ember API carbon-intensity/yearly,
+PRT,2014,153.6,33.5,False,False,observed,2014,2014,observed,2014,2014,Hospitals,OECD Health Statistics,325.68,Ember API carbon-intensity/yearly,
+PRT,2015,164.9,36.2,False,False,observed,2015,2015,observed,2015,2015,Hospitals,OECD Health Statistics,413.96,Ember API carbon-intensity/yearly,
+PRT,2016,178.5,38.7,False,False,observed,2016,2016,observed,2016,2016,Hospitals,OECD Health Statistics,343.61,Ember API carbon-intensity/yearly,
+PRT,2017,188.2,43.6,False,False,observed,2017,2017,observed,2017,2017,Hospitals,OECD Health Statistics,433.76,Ember API carbon-intensity/yearly,
+PRT,2018,204.0,47.9,False,False,observed,2018,2018,observed,2018,2018,Hospitals,OECD Health Statistics,358.7,Ember API carbon-intensity/yearly,
+PRT,2019,214.6,56.1,False,False,observed,2019,2019,observed,2019,2019,Hospitals,OECD Health Statistics,300.97,Ember API carbon-intensity/yearly,
+PRT,2020,204.3,50.6,False,False,observed,2020,2020,observed,2020,2020,Hospitals,OECD Health Statistics,248.3,Ember API carbon-intensity/yearly,
+PRT,2021,261.6,67.7,False,False,observed,2021,2021,observed,2021,2021,Hospitals,OECD Health Statistics,210.48,Ember API carbon-intensity/yearly,
+SVK,2012,107.6,40.9,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,203.53,Ember API carbon-intensity/yearly,
+SVK,2013,122.8,46.3,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,181.75,Ember API carbon-intensity/yearly,
+SVK,2014,134.8,51.6,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,172.87,Ember API carbon-intensity/yearly,
+SVK,2015,156.2,56.8,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,177.31,Ember API carbon-intensity/yearly,
+SVK,2016,162.3,61.4,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,177.24,Ember API carbon-intensity/yearly,
+SVK,2017,153.9,63.0,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,183.08,Ember API carbon-intensity/yearly,
+SVK,2018,155.2,69.5,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,191.67,Ember API carbon-intensity/yearly,
+SVK,2019,160.1,73.7,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,171.22,Ember API carbon-intensity/yearly,
+SVK,2020,143.7,68.4,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,158.54,Ember API carbon-intensity/yearly,
+SVK,2021,167.1,76.1,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,167.34,Ember API carbon-intensity/yearly,
+SVN,2012,52.6,33.2,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,359.49,Ember API carbon-intensity/yearly,
+SVN,2013,55.1,36.2,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,336.71,Ember API carbon-intensity/yearly,
+SVN,2014,57.2,36.9,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,244.32,Ember API carbon-intensity/yearly,
+SVN,2015,61.8,42.4,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,316.89,Ember API carbon-intensity/yearly,
+SVN,2016,65.1,51.9,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,325.94,Ember API carbon-intensity/yearly,
+SVN,2017,70.9,61.8,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,318.38,Ember API carbon-intensity/yearly,
+SVN,2018,76.0,69.7,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,304.59,Ember API carbon-intensity/yearly,
+SVN,2019,84.0,80.1,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,298.93,Ember API carbon-intensity/yearly,
+SVN,2020,84.3,79.5,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,277.09,Ember API carbon-intensity/yearly,
+SVN,2021,99.9,97.1,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,269.4,Ember API carbon-intensity/yearly,
+USA,2012,256.8,104.8,False,False,observed,2012,2012,observed,2012,2012,Total,OECD Health Statistics,532.77,Ember API carbon-intensity/yearly,
+USA,2013,240.5,106.9,False,False,observed,2013,2013,observed,2013,2013,Total,OECD Health Statistics,533.43,Ember API carbon-intensity/yearly,
+USA,2014,255.0,109.6,False,False,observed,2014,2014,observed,2014,2014,Total,OECD Health Statistics,529.41,Ember API carbon-intensity/yearly,
+USA,2015,245.4,117.9,False,False,observed,2015,2015,observed,2015,2015,Total,OECD Health Statistics,504.9,Ember API carbon-intensity/yearly,
+USA,2016,253.8,120.7,False,False,observed,2016,2016,observed,2016,2016,Total,OECD Health Statistics,483.35,Ember API carbon-intensity/yearly,
+USA,2017,256.2,111.0,False,False,observed,2017,2017,observed,2017,2017,Total,OECD Health Statistics,469.02,Ember API carbon-intensity/yearly,
+USA,2018,271.4,119.3,False,False,observed,2018,2018,observed,2018,2018,Total,OECD Health Statistics,462.61,Ember API carbon-intensity/yearly,
+USA,2019,278.4,127.9,False,False,observed,2019,2019,observed,2019,2019,Total,OECD Health Statistics,439.45,Ember API carbon-intensity/yearly,
+USA,2020,220.2,82.6,False,False,observed,2020,2020,observed,2020,2020,Total,OECD Health Statistics,411.73,Ember API carbon-intensity/yearly,
+USA,2021,254.5,107.5,False,False,observed,2021,2021,observed,2021,2021,Total,OECD Health Statistics,423.78,Ember API carbon-intensity/yearly,
+JPN,2012,215.7,104.2,True,True,linear_interpolation,2011,2014,linear_interpolation,2011,2014,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,594.53,Ember API carbon-intensity/yearly,
+JPN,2013,223.3,108.3,True,True,linear_interpolation,2011,2014,linear_interpolation,2011,2014,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,595.9,Ember API carbon-intensity/yearly,
+JPN,2014,230.8,112.3,False,False,observed,2014,2014,observed,2014,2014,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,591.53,Ember API carbon-intensity/yearly,
+JPN,2015,239.3,116.0,False,False,observed,2015,2015,observed,2015,2015,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,578.05,Ember API carbon-intensity/yearly,
+JPN,2016,243.7,117.0,False,False,observed,2016,2016,observed,2016,2016,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,567.04,Ember API carbon-intensity/yearly,
+JPN,2017,249.5,120.5,False,False,observed,2017,2017,observed,2017,2017,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,558.03,Ember API carbon-intensity/yearly,
+JPN,2018,255.0,122.9,False,False,observed,2018,2018,observed,2018,2018,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,541.47,Ember API carbon-intensity/yearly,
+JPN,2019,258.8,124.7,False,False,observed,2019,2019,observed,2019,2019,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,528.49,Ember API carbon-intensity/yearly,
+JPN,2020,253.0,119.0,False,False,observed,2020,2020,observed,2020,2020,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,527.75,Ember API carbon-intensity/yearly,
+JPN,2021,263.2,127.3,False,False,observed,2021,2021,observed,2021,2021,"National (NDB, survey-anchored)",Japan NDB Open Data; Static Survey; OECD 2014 bridge,514.49,Ember API carbon-intensity/yearly,
+TUR,2012,130.7,114.3,False,False,observed,2012,2012,observed,2012,2012,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,527.79,Ember API carbon-intensity/yearly,
+TUR,2013,144.5,118.8,False,False,observed,2013,2013,observed,2013,2013,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,509.97,Ember API carbon-intensity/yearly,
+TUR,2014,159.0,131.5,False,False,observed,2014,2014,observed,2014,2014,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,567.26,Ember API carbon-intensity/yearly,
+TUR,2015,170.9,141.1,False,False,observed,2015,2015,observed,2015,2015,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,504.64,Ember API carbon-intensity/yearly,
+TUR,2016,183.3,153.5,False,False,observed,2016,2016,observed,2016,2016,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,522.78,Ember API carbon-intensity/yearly,
+TUR,2017,199.8,169.1,False,False,observed,2017,2017,observed,2017,2017,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,534.26,Ember API carbon-intensity/yearly,
+TUR,2018,217.0,181.1,False,False,observed,2018,2018,observed,2018,2018,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,541.83,Ember API carbon-intensity/yearly,
+TUR,2019,227.3,189.7,False,False,observed,2019,2019,observed,2019,2019,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,488.44,Ember API carbon-intensity/yearly,
+TUR,2020,262.6,135.9,False,False,observed,2020,2020,observed,2020,2020,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,482.45,Ember API carbon-intensity/yearly,
+TUR,2021,284.8,175.8,False,False,observed,2021,2021,observed,2021,2021,"National (MoH yearbook, hospitals)",Türkiye Ministry of Health yearbooks,500.61,Ember API carbon-intensity/yearly,

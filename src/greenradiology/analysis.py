@@ -5,11 +5,11 @@ The Radiology Carbon Divide
 Carbon-aware imaging across OECD health systems.
 
 Data sources:
-  - OECD Health Statistics 2023: CT/MRI exams per 1,000 population
-  - World Bank WDI: GDP, demographics, health expenditure, fossil electricity, CO2
-  - WHO GHO: CT scanners per million population
-  - ERA5 (Copernicus CDS): daily maximum temperature 2012-2021
-  - Ember: country-year electricity carbon intensity
+  - OECD Health Statistics: CT/MRI exams per 1,000 population (national
+    sources for Japan and Turkey; see data/external/ and Supp Table 1)
+  - Ember: country-year electricity carbon intensity (OWID mirror for Chile)
+  - OECD medical technology: CT/MRI scanner density (utilisation sensitivity)
+  - OWID grapher population (UN World Population Prospects compilation)
 
 Output: analysis data, manuscript figures and tables, supplemental displays, and an analysis report.
 """
@@ -120,8 +120,8 @@ GRID_CMAP = LinearSegmentedColormap.from_list(
 CLEAN_GRID_FLOOR = 20.0
 OWID_GRID_FILE = EXTERNAL_DATA / "owid_carbon_intensity_electricity.csv"
 EMBER_GRID_FILE = EXTERNAL_DATA / "ember_carbon_intensity_yearly.csv"
-WORLDBANK_POP_FILE = EXTERNAL_DATA / "worldbank_population.csv"
-FACTORY_ENV = Path("/srv/projects/factory_gh/.env")
+POPULATION_FILE = EXTERNAL_DATA / "population.csv"
+LOCAL_ENV = ROOT / ".env"
 
 # Per-examination electricity anchors. The 2021 anchors are the
 # best-measured values (Heye et al., Radiology 2020, University Hospital
@@ -341,13 +341,13 @@ def save_figure(fig, filename, supplemental=False):
 
 
 def load_ember_api_key():
-    """Load an Ember API key from the environment or the local factory .env."""
+    """Load an Ember API key from the environment or a repo-local .env."""
     key = os.environ.get("EMBER_API_KEY")
     if key:
         return key
-    if not FACTORY_ENV.exists():
+    if not LOCAL_ENV.exists():
         return None
-    for line in FACTORY_ENV.read_text().splitlines():
+    for line in LOCAL_ENV.read_text().splitlines():
         if not line.startswith("EMBER_API_KEY="):
             continue
         return line.split("=", 1)[1].strip().strip("'\"")
@@ -391,67 +391,73 @@ def fetch_ember_grid_intensity(country_codes, start_year=2012, end_year=2021):
     return grid[["country_code", "year", "grid_gco2_measured", "grid_source"]]
 
 
-def load_population(country_codes, start_year=2012, end_year=2021):
-    """Load country-year total population (World Bank SP.POP.TOTL).
+def load_population(country_codes, start_year=2011, end_year=2021):
+    """Load country-year total population.
 
-    Cache-first from data/external/worldbank_population.csv; otherwise a
-    single World Bank API request is made and the cache is written. Returns
-    a tidy DataFrame (country_code, year, population) or None.
+    Cache-first from data/external/population.csv — the committed cache is
+    the OWID grapher population series (United Nations World Population
+    Prospects compilation), with the Japan 2011 anchor from World Bank
+    SP.POP.TOTL (per-row provenance in the source column). If the cache is
+    absent, the OWID grapher series is tried first (this is the documented
+    denominator source in the manuscript), then World Bank SP.POP.TOTL as a
+    fallback. The fetch starts at 2011 so that build_panel.py's Japan 2011
+    anchor survives a cache rebuild. Returns a tidy DataFrame
+    (country_code, year, population) or None.
     """
-    if WORLDBANK_POP_FILE.exists():
-        pop = pd.read_csv(WORLDBANK_POP_FILE)
+    if POPULATION_FILE.exists():
+        pop = pd.read_csv(POPULATION_FILE)
         if {"country_code", "year", "population"}.issubset(pop.columns):
             return pop[["country_code", "year", "population"]]
     rows = []
     source = None
-    codes = ";".join(sorted(country_codes))
     url = (
-        f"https://api.worldbank.org/v2/country/{codes}/indicator/SP.POP.TOTL"
-        f"?date={start_year}:{end_year}&format=json&per_page=1000"
+        "https://ourworldindata.org/grapher/population.csv"
+        "?csvType=filtered&useColumnShortNames=true"
+        f"&country={'~'.join(sorted(country_codes))}"
+        f"&time={start_year}..{end_year}"
     )
     try:
-        with urllib.request.urlopen(url, timeout=60) as response:
-            payload = json.loads(response.read())
-        if isinstance(payload, list) and len(payload) >= 2 and payload[1]:
-            rows = [
-                {"country_code": item["countryiso3code"],
-                 "year": int(item["date"]),
-                 "population": float(item["value"])}
-                for item in payload[1] if item.get("value") is not None
-            ]
-            source = "World Bank SP.POP.TOTL"
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "greenradiology-analysis/1.0"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            import io as _io
+            owid = pd.read_csv(_io.BytesIO(response.read()))
+        value_col = [c for c in owid.columns if c.startswith("population")][0]
+        rows = [
+            {"country_code": r["code"], "year": int(r["year"]),
+             "population": float(r[value_col])}
+            for _, r in owid.dropna(subset=[value_col]).iterrows()
+        ]
+        source = "OWID grapher population"
     except Exception as exc:
-        print(f"  World Bank population fetch failed: {exc}")
+        print(f"  OWID population fetch failed: {exc}")
     if not rows:
-        # Fallback: OWID grapher mirror of the same UN/World Bank series.
+        # Fallback: World Bank mirror of the same UN-compiled series.
+        codes = ";".join(sorted(country_codes))
         url = (
-            "https://ourworldindata.org/grapher/population.csv"
-            "?csvType=filtered&useColumnShortNames=true"
-            f"&country={'~'.join(sorted(country_codes))}"
-            f"&time={start_year}..{end_year}"
+            f"https://api.worldbank.org/v2/country/{codes}/indicator/SP.POP.TOTL"
+            f"?date={start_year}:{end_year}&format=json&per_page=1000"
         )
         try:
-            request = urllib.request.Request(
-                url, headers={"User-Agent": "greenradiology-analysis/1.0"})
-            with urllib.request.urlopen(request, timeout=60) as response:
-                import io as _io
-                owid = pd.read_csv(_io.BytesIO(response.read()))
-            value_col = [c for c in owid.columns if c.startswith("population")][0]
-            rows = [
-                {"country_code": r["code"], "year": int(r["year"]),
-                 "population": float(r[value_col])}
-                for _, r in owid.dropna(subset=[value_col]).iterrows()
-            ]
-            source = "OWID grapher population"
+            with urllib.request.urlopen(url, timeout=60) as response:
+                payload = json.loads(response.read())
+            if isinstance(payload, list) and len(payload) >= 2 and payload[1]:
+                rows = [
+                    {"country_code": item["countryiso3code"],
+                     "year": int(item["date"]),
+                     "population": float(item["value"])}
+                    for item in payload[1] if item.get("value") is not None
+                ]
+                source = "World Bank SP.POP.TOTL"
         except Exception as exc:
-            print(f"  OWID population fetch failed: {exc}")
+            print(f"  World Bank population fetch failed: {exc}")
             return None
     if not rows:
         return None
     pop = pd.DataFrame(rows).sort_values(["country_code", "year"])
     pop["source"] = source
-    pop.to_csv(WORLDBANK_POP_FILE, index=False)
-    print(f"  cached {WORLDBANK_POP_FILE.name}: {len(pop)} rows ({source})")
+    pop.to_csv(POPULATION_FILE, index=False)
+    print(f"  cached {POPULATION_FILE.name}: {len(pop)} rows ({source})")
     return pop[["country_code", "year", "population"]]
 
 
@@ -579,7 +585,6 @@ def load_panel():
     # COVID dummy
     panel["covid"] = (panel["year"] == 2020).astype(int)
 
-    panel.to_csv(PROCESSED_DATA / "panel_carbon_divide.csv", index=False)
     print(f"Panel ready: {len(panel)} obs, columns: {list(panel.columns)}")
     return panel
 
@@ -614,7 +619,9 @@ def descriptive(panel):
              f"range=[{gdf['ct_cagr'].min()*100:.1f}%, {gdf['ct_cagr'].max()*100:.1f}%]")
     L.append(f"  MRI CAGR: median={gdf['mri_cagr'].median()*100:.1f}%, "
              f"range=[{gdf['mri_cagr'].min()*100:.1f}%, {gdf['mri_cagr'].max()*100:.1f}%]")
-    L.append(f"  Countries with CT growth: {(gdf['ct_cagr']>0).sum()}/34")
+    L.append(
+        f"  Countries with CT growth: {(gdf['ct_cagr'] > 0).sum()}/"
+        f"{len(gdf)}")
 
     # Carbon disparity
     L.append("\n--- Carbon Cost Disparity (2021) ---")
@@ -636,15 +643,26 @@ def descriptive(panel):
 # ==================================================================
 
 def demand_drivers(panel):
-    """Panel FE regression: what drives imaging volume?"""
+    """Exploratory panel FE regression when substantive covariates exist."""
     print("\n" + "=" * 70)
     print("PANEL REGRESSION: Drivers of Imaging Demand")
     print("=" * 70)
 
     results = {}
-    base_x = ["gdp_pc_ppp", "pop65_pct", "urban_pct", "health_exp_gdp",
-              "ct_per_million", "covid"]
-    base_x = [v for v in base_x if v in panel.columns]
+    substantive_x = [
+        "gdp_pc_ppp", "pop65_pct", "urban_pct", "health_exp_gdp",
+        "ct_per_million",
+    ]
+    available_substantive_x = [v for v in substantive_x if v in panel.columns]
+    if not available_substantive_x:
+        print(
+            "  Skipped: the released panel contains no prespecified "
+            "socioeconomic or capacity covariates. A COVID-only fixed-effects "
+            "model would not identify demand drivers."
+        )
+        return {}
+    base_x = available_substantive_x + (
+        ["covid"] if "covid" in panel.columns else [])
 
     for outcome, label in [("ct_exams_per_1000", "CT"), ("mri_exams_per_1000", "MRI")]:
         cols = [outcome, "country_code", "year"] + base_x
@@ -816,13 +834,19 @@ def decoupling_statistics(panel, bootstrap_cis=None, within=None):
     for term in ["Q2", "Q3", "Q4 (Dirtiest)"]:
         if term not in model.params:
             continue
+        # Quartile membership is defined by ranking the same grid intensity
+        # that enters the footprint identity, so these contrasts differ from
+        # zero by construction; a hypothesis test carries no inferential
+        # content and the p value is dashed (as for the footprint-grid
+        # correlation above). HC3 CIs are kept as descriptive
+        # country-sampling uncertainty.
         rows.append({
             "Analysis": "Same-activity grid quartile contrast",
             "Outcome": f"{term} versus Q1 clean grid",
             "Estimate": round(float(np.exp(model.params[term])), 2),
             "Lower 95% CI": round(float(np.exp(conf.loc[term, 0])), 2),
             "Upper 95% CI": round(float(np.exp(conf.loc[term, 1])), 2),
-            "P value": format_p_value(model.pvalues[term]),
+            "P value": "—",
         })
     if within is not None:
         for _, wrow in within["table"].iterrows():
@@ -1035,10 +1059,11 @@ def within_country_decoupling(panel):
 def bootstrap_headline_cis(panel, lmdi_df, n_iter=2000, seed=20260520):
     """Country-level cluster bootstrap for headline numbers.
 
-    Resamples the 34-country set with replacement n_iter times and returns
-    median and 95% percentile bounds for each tracked statistic. Captures the
-    country-sampling uncertainty that complements the kWh/grid sensitivity in
-    monte_carlo_sensitivity.
+    Resamples the included countries with replacement n_iter times and returns
+    median and 95% percentile bounds for each tracked statistic. These
+    descriptive intervals quantify sensitivity to the composition of the
+    included country set; they are not measurement-error intervals and do not
+    turn this finite-country accounting analysis into a superpopulation study.
     """
     rng = np.random.default_rng(seed)
 
@@ -1091,7 +1116,7 @@ def bootstrap_headline_cis(panel, lmdi_df, n_iter=2000, seed=20260520):
         "rho_dactivity_dgrid", "q1_clean_reduction_pct",
         "ct_cagr_median_pct", "mri_cagr_median_pct",
         "lmdi_total_activity_kg", "lmdi_total_intensity_kg",
-        "lmdi_total_grid_kg", "lmdi_total_net_kg",
+        "lmdi_total_grid_kg", "lmdi_total_net_kg", "lmdi_total_net_pct",
         "var_share_grid_pct", "var_share_activity_pct", "var_share_cov_pct",
     ]}
 
@@ -1153,6 +1178,10 @@ def bootstrap_headline_cis(panel, lmdi_df, n_iter=2000, seed=20260520):
             metrics["lmdi_total_intensity_kg"].append(float(l["delta_intensity_kg"].sum()))
             metrics["lmdi_total_grid_kg"].append(float(l["delta_grid_kg"].sum()))
             metrics["lmdi_total_net_kg"].append(float(l["delta_total_kg"].sum()))
+            baseline = float(l["carbon_2012_kg"].sum())
+            if baseline > 0:
+                metrics["lmdi_total_net_pct"].append(
+                    float(l["delta_total_kg"].sum() / baseline * 100))
 
     # Full-sample point estimates: the manuscript pairs these with the
     # bootstrap percentile intervals (rather than bootstrap medians).
@@ -1181,6 +1210,9 @@ def bootstrap_headline_cis(panel, lmdi_df, n_iter=2000, seed=20260520):
         "lmdi_total_intensity_kg": float(lmdi_df["delta_intensity_kg"].sum()),
         "lmdi_total_grid_kg": float(lmdi_df["delta_grid_kg"].sum()),
         "lmdi_total_net_kg": float(lmdi_df["delta_total_kg"].sum()),
+        "lmdi_total_net_pct": float(
+            lmdi_df["delta_total_kg"].sum()
+            / lmdi_df["carbon_2012_kg"].sum() * 100),
     }
     la_full = np.log(ewa_full)
     lg_full = np.log(grid_full)
@@ -1238,6 +1270,16 @@ def bootstrap_headline_cis(panel, lmdi_df, n_iter=2000, seed=20260520):
             formatted=f"{ci['est']:+.0f}",
             patterns=[f"{ci['lo']:+.0f}", f"{ci['hi']:+.0f}",
                       f"{round(ci['est']):+,}"],
+            source="bootstrap_headline_cis")
+    ci = cis.get("lmdi_total_net_pct")
+    if ci and ci["est"] is not None:
+        record_key_number(
+            "lmdi_total_net_pct", ci["est"], ci["lo"], ci["hi"], unit="%",
+            formatted=f"{ci['est']:+.1f}",
+            patterns=[
+                f"{ci['lo']:+.1f}", f"{ci['hi']:+.1f}",
+                f"{ci['lo']:.1f}", f"{ci['hi']:.1f}",
+            ],
             source="bootstrap_headline_cis")
 
     return cis
@@ -1403,10 +1445,144 @@ def energy_intensity_scenario_sensitivity(panel):
     return sensitivity, reference_lmdi
 
 
+# CT:MRI ratios for the anchor-ratio sweep (Supplementary Table 7). Constant
+# per-examination electricity enters the footprint as a uniform multiplier,
+# so every relative statistic depends on the anchors only through the CT:MRI
+# energy ratio (absolute index values scale proportionally with the level).
+# The endpoints bracket all boundary-consistent anchor combinations from the
+# cited sources: 1:2 lies below the literature-mean ratio (15.6/5.5 = 1:2.8,
+# Kouropoulos) and 1:17 above the active-state-consistent ratio from the
+# primary source (19.9/1.2 = 1:16.6, Heye productive CT vs room-time MRI).
+ANCHOR_RATIO_SWEEP = [2.0, 2.8, 4.0, MRI_KWH_2021 / CT_KWH_2021,
+                      8.0, 10.0, 12.0, 14.0, 17.0]
+
+
+def anchor_ratio_sweep(panel, n_iter=2000, seed=20260520):
+    """Robustness of headline contrasts to the CT:MRI energy ratio."""
+    print("\n" + "=" * 70)
+    print("ANCHOR-RATIO SWEEP (Supplementary Table 7)")
+    print("=" * 70)
+
+    primary_ratio = MRI_KWH_2021 / CT_KWH_2021
+    rows = []
+    for ratio in ANCHOR_RATIO_SWEEP:
+        p = panel.copy()
+        p["kwh_ct"] = CT_KWH_2021
+        p["kwh_mri"] = CT_KWH_2021 * ratio
+        p["demand"] = (p["ct_exams_per_1000"] * p["kwh_ct"]
+                       + p["mri_exams_per_1000"] * p["kwh_mri"])
+        p["carbon"] = p["demand"] * p["grid_gco2"] / 1000.0
+
+        c = p[p["year"] == 2021].copy()
+        c["grid_q"] = pd.qcut(c["grid_gco2"], 4,
+                              labels=["Q1", "Q2", "Q3", "Q4"])
+        qmeans = c.groupby("grid_q", observed=True)["carbon"].mean()
+
+        la = np.log(c["demand"])
+        lg = np.log(c["grid_gco2"])
+        vf = float(np.var(la + lg, ddof=1))
+        rho = float(stats.spearmanr(c["grid_gco2"], c["demand"])[0])
+
+        dummies = pd.get_dummies(c["grid_q"], drop_first=True, dtype=float)
+        X = sm.add_constant(pd.concat(
+            [la.rename("log_demand").reset_index(drop=True),
+             dummies.reset_index(drop=True)], axis=1))
+        model = sm.OLS(np.log(c["carbon"]).reset_index(drop=True), X).fit(
+            cov_type="HC3")
+
+        q1_grid = c.loc[c["grid_q"] == "Q1", "grid_gco2"].mean()
+        clean = c["demand"] * q1_grid / 1000.0
+        clean_reduction = float(
+            (c["carbon"].sum() - clean.sum()) / c["carbon"].sum() * 100)
+
+        p0 = p[p["year"] == p["year"].min()].set_index("country_code")
+        p1 = p[p["year"] == p["year"].max()].set_index("country_code")
+        c2012 = p0["carbon"]
+        c2021_by_country = p1["carbon"]
+        net_pct = float(
+            (c2021_by_country.sum() - c2012.sum()) / c2012.sum() * 100)
+
+        # Recompute the percentage change within every resample so numerator
+        # and 2012 denominator correspond to the same sampled countries.
+        rng = np.random.default_rng(seed)
+        countries = c2012.index.to_numpy()
+        boots = []
+        for _ in range(n_iter):
+            sample = rng.choice(countries, size=len(countries), replace=True)
+            sampled_2012 = float(c2012.loc[sample].sum())
+            sampled_2021 = float(c2021_by_country.loc[sample].sum())
+            boots.append((sampled_2021 / sampled_2012 - 1) * 100)
+        lo, hi = np.percentile(boots, [2.5, 97.5])
+
+        label = f"1:{ratio:.1f}"
+        if np.isclose(ratio, primary_ratio):
+            label += " (primary, 3.3:19.9)"
+        elif np.isclose(ratio, 2.8):
+            label += " (literature-mean ratio)"
+        elif np.isclose(ratio, 17.0):
+            label += " (above active-state-consistent 1:16.6)"
+        rows.append({
+            "CT:MRI energy ratio": label,
+            "Q4 vs Q1 mean footprint (fold)": round(qmeans["Q4"] / qmeans["Q1"], 2),
+            "Variance share: grid intensity (%)": round(
+                float(np.var(lg, ddof=1) / vf * 100), 1),
+            "Variance share: kWh demand (%)": round(
+                float(np.var(la, ddof=1) / vf * 100), 1),
+            "Variance share: covariance x2 (%)": round(
+                float(2 * np.cov(la, lg, ddof=1)[0, 1] / vf * 100), 1),
+            "Spearman rho: kWh demand vs grid": round(rho, 2),
+            "Same-activity Q4 contrast (fold)": round(
+                float(np.exp(model.params["Q4"])), 2),
+            "Clean-quartile reduction (%)": round(clean_reduction, 1),
+            "Net change 2012-2021 (%)": round(net_pct, 1),
+            "Net change country-resampling 95% interval": (
+                f"{lo:.1f} to {hi:.1f}"),
+        })
+        print(f"  {label}: Q4/Q1 {rows[-1]['Q4 vs Q1 mean footprint (fold)']}, "
+              f"grid var {rows[-1]['Variance share: grid intensity (%)']}%, "
+              f"clean reduction {rows[-1]['Clean-quartile reduction (%)']}%, "
+              f"net {rows[-1]['Net change 2012-2021 (%)']}% "
+              f"({rows[-1]['Net change country-resampling 95% interval']})")
+
+    sweep = pd.DataFrame(rows)
+    sweep.to_csv(
+        SUPPLEMENT_TABLES / "supplementary_table7_anchor_ratio_sweep.csv",
+        index=False)
+    lines = [
+        "# Supplementary Table 7. Robustness of Headline Contrasts to the "
+        "CT:MRI Per-Examination Energy Ratio",
+        "",
+        render_markdown_table(sweep),
+        "",
+        "Because constant per-examination electricity use enters the "
+        "footprint as a uniform multiplier, every relative statistic depends "
+        "on the CT and MRI anchors only through their ratio; absolute index "
+        "values scale proportionally with the anchor level. Each row "
+        "re-computes the headline contrasts with the CT anchor fixed and the "
+        "MRI anchor set to the stated ratio. The swept range brackets all "
+        "boundary-consistent anchor combinations from the cited "
+        "measurements: 1:2 lies below the literature-mean ratio "
+        "(5.5:15.6 = 1:2.8) and 1:17 above the active-state-consistent "
+        "ratio from the primary source (1.2:19.9 = 1:16.6, productive CT "
+        "versus room-time MRI). Confidence intervals use the same estimand "
+        "as the headline interval: in each country-level cluster-bootstrap "
+        "resample (2000 iterations), the percentage change is recomputed from "
+        "that resample's 2012 and 2021 country-sum indices. A dedicated "
+        "bootstrap stream is used, so the primary-ratio row can differ "
+        "slightly from the headline interval in the Results.",
+        "",
+    ]
+    (SUPPLEMENT_TABLES / "supplementary_table7_anchor_ratio_sweep.md"
+     ).write_text("\n".join(lines) + "\n")
+    print("  supplementary_table7_anchor_ratio_sweep.csv")
+    print("  supplementary_table7_anchor_ratio_sweep.md")
+    return sweep
+
+
 def aggregation_weighting_sensitivity(panel, pop, n_iter=2000, seed=20260704):
     """Population-weighted aggregation sensitivity for the headline index.
 
-    The primary country-sum footprint index weights all 34 countries
+    The primary country-sum footprint index weights all 29 countries
     equally. This sensitivity recomputes the 2012-2021 net change and the
     2021 cleanest-quartile counterfactual reduction with country-year
     population weights (an OECD-wide per-capita rate, scaled per 1000
@@ -1480,7 +1656,7 @@ def aggregation_weighting_sensitivity(panel, pop, n_iter=2000, seed=20260704):
             "Metric": "Net change in footprint index, 2012-2021 (%)",
             "Unweighted (primary)": round(results["net_change_unweighted_pct"], 1),
             "Population-weighted": round(results["net_change_weighted_pct"], 1),
-            "Population-weighted 95% CI": (
+            "Population-weighted country-resampling 95% interval": (
                 f"{cis['net_change_weighted_pct'][0]:.1f} to "
                 f"{cis['net_change_weighted_pct'][1]:.1f}"),
         },
@@ -1488,7 +1664,7 @@ def aggregation_weighting_sensitivity(panel, pop, n_iter=2000, seed=20260704):
             "Metric": "Q1 clean-grid counterfactual reduction, 2021 (%)",
             "Unweighted (primary)": round(results["q1_reduction_unweighted_pct"], 1),
             "Population-weighted": round(results["q1_reduction_weighted_pct"], 1),
-            "Population-weighted 95% CI": (
+            "Population-weighted country-resampling 95% interval": (
                 f"{cis['q1_reduction_weighted_pct'][0]:.1f} to "
                 f"{cis['q1_reduction_weighted_pct'][1]:.1f}"),
         },
@@ -1817,7 +1993,7 @@ def two_part_energy_model(panel, density, params=None, ratio_clip=(0.25, 4.0)):
         "f_sensitivity": f_sensitivity,
         "ratio_clip": ratio_clip,
     }
-    print(f"  countries included: {len(d)}/34 "
+    print(f"  countries included: {len(d)}/{len(countries)} "
           f"(excluded: {', '.join(excluded) if excluded else 'none'})")
     print(f"  rank agreement (base vs adjusted): rho={rho_rank:.3f}")
     print(f"  Q4/Q1 carbon ratio: base {q4_q1_base:.2f} -> adjusted {q4_q1_adj:.2f}")
@@ -1947,7 +2123,11 @@ def write_markdown_table(path, title, panel_a, panel_b, panel_c):
     lines.extend([
         "— indicates that no p value is reported: the footprint-grid "
         "correlation in Panel B is partly definitional because grid intensity "
-        "enters the carbon accounting formula; the variance-decomposition "
+        "enters the carbon accounting formula; the same-activity quartile "
+        "contrasts in Panel C compare groups defined by ranking that same "
+        "grid intensity, so they differ from zero by construction and their "
+        "HC3 intervals are reported as descriptive country-sampling "
+        "uncertainty rather than hypothesis tests; the variance-decomposition "
         "rows are exact accounting shares of the multiplicative identity "
         "(log footprint = log kWh-demand + log grid intensity) with "
         "country-resampling bootstrap intervals; and the Monte Carlo rows in "
@@ -1961,65 +2141,141 @@ def write_markdown_table(path, title, panel_a, panel_b, panel_c):
 # 5. SCENARIO PROJECTIONS TO 2030
 # ==================================================================
 
+def _activity_growth_rate(cdf, column, method):
+    """Estimate annual activity growth under a named projection method."""
+    cdf = cdf.sort_values("year")
+    series = cdf.set_index("year")[column].astype(float)
+    if method == "endpoint_2012_2021":
+        start, end = 2012, 2021
+        return (series.loc[end] / series.loc[start]) ** (1 / (end - start)) - 1
+    if method == "log_linear_2012_2021":
+        if (series <= 0).any():
+            return np.nan
+        slope = np.polyfit(
+            series.index.to_numpy(), np.log(series.to_numpy()), 1)[0]
+        return np.exp(slope) - 1
+    if method == "endpoint_2012_2019":
+        start, end = 2012, 2019
+        return (series.loc[end] / series.loc[start]) ** (1 / (end - start)) - 1
+    raise ValueError(f"Unknown activity projection method: {method}")
+
+
 def scenario_2030(panel):
-    """Project imaging demand and carbon under 3 grid scenarios."""
+    """Project imaging demand and carbon under four grid scenarios.
+
+    The country-level output retains the primary endpoint-CAGR method. A
+    separate sensitivity table compares it with a full-period log-linear
+    trend and a pre-COVID endpoint CAGR.
+    """
     print("\n" + "=" * 70)
     print("2030 SCENARIO PROJECTIONS")
     print("=" * 70)
 
     scenarios = {
-        "BAU": 0.0,            # No grid change
-        "Moderate (-30%)": 0.3, # 30% fossil reduction
-        "Illustrative -50%": 0.5,
-        "Deep -90%": 0.9,
+        "BAU": 0.0,
+        "NDC-range -30%": 0.3,
+        "2°C benchmark -50%": 0.5,
+        "Near-zero stress test -90%": 0.9,
     }
 
-    country_proj = []
-    for iso3, cdf in panel.groupby("country_code"):
-        cdf = cdf.sort_values("year")
-        ct0, ct1 = cdf["ct_exams_per_1000"].iloc[0], cdf["ct_exams_per_1000"].iloc[-1]
-        mri0, mri1 = cdf["mri_exams_per_1000"].iloc[0], cdf["mri_exams_per_1000"].iloc[-1]
-        ct_cagr = (ct1/ct0)**(1/9) - 1 if ct0 > 0 else 0
-        mri_cagr = (mri1/mri0)**(1/9) - 1 if mri0 > 0 else 0
-        fossil_2021 = cdf["fossil_elec_pct"].iloc[-1]
-        grid_2021 = cdf["grid_gco2"].iloc[-1]
+    methods = {
+        "endpoint_2012_2021": "Endpoint CAGR, 2012-2021 (primary)",
+        "log_linear_2012_2021": "Log-linear trend, 2012-2021",
+        "endpoint_2012_2019": "Endpoint CAGR, 2012-2019 (pre-COVID)",
+    }
 
-        ct_2030 = ct1 * (1 + ct_cagr) ** 9
-        mri_2030 = mri1 * (1 + mri_cagr) ** 9
-        # Hold per-exam electricity use at the 2021 analytic anchor.
-        # This avoids adding unsupported future energy-intensity assumptions
-        # to the 2030 grid decarbonisation scenarios.
-        kwh_ct_2030 = CT_KWH_2021
-        kwh_mri_2030 = MRI_KWH_2021
+    all_projections = []
+    for method, method_label in methods.items():
+        for iso3, cdf in panel.groupby("country_code"):
+            cdf = cdf.sort_values("year")
+            ct1 = float(cdf.loc[cdf["year"] == 2021,
+                                "ct_exams_per_1000"].iloc[0])
+            mri1 = float(cdf.loc[cdf["year"] == 2021,
+                                 "mri_exams_per_1000"].iloc[0])
+            ct_growth = _activity_growth_rate(
+                cdf, "ct_exams_per_1000", method)
+            mri_growth = _activity_growth_rate(
+                cdf, "mri_exams_per_1000", method)
+            fossil_2021 = cdf["fossil_elec_pct"].iloc[-1]
+            grid_2021 = cdf["grid_gco2"].iloc[-1]
 
-        for scen, reduction in scenarios.items():
-            fossil_2030 = fossil_2021 * (1 - reduction)
-            grid_2030 = CLEAN_GRID_FLOOR + (grid_2021 - CLEAN_GRID_FLOOR) * (1 - reduction)
-            carbon = (ct_2030 * kwh_ct_2030 + mri_2030 * kwh_mri_2030) * grid_2030 / 1000
-            country_proj.append({
-                "country_code": iso3,
-                "country_name": COUNTRY_NAMES.get(iso3, iso3),
-                "scenario": scen,
-                "ct_2030": round(ct_2030),
-                "mri_2030": round(mri_2030),
-                "fossil_2030": round(fossil_2030, 1),
-                "grid_gco2_2030": round(grid_2030),
-                "carbon_2030_kg": round(carbon, 1),
-                "ct_2021": ct1,
-                "fossil_2021": fossil_2021,
-                "grid_gco2_2021": grid_2021,
-            })
+            ct_2030 = ct1 * (1 + ct_growth) ** 9
+            mri_2030 = mri1 * (1 + mri_growth) ** 9
+            # Hold per-exam electricity use at the 2021 analytic anchor.
+            for scen, reduction in scenarios.items():
+                fossil_2030 = fossil_2021 * (1 - reduction)
+                grid_2030 = (
+                    CLEAN_GRID_FLOOR
+                    + (grid_2021 - CLEAN_GRID_FLOOR) * (1 - reduction)
+                )
+                carbon = (
+                    ct_2030 * CT_KWH_2021 + mri_2030 * MRI_KWH_2021
+                ) * grid_2030 / 1000
+                all_projections.append({
+                    "activity_projection_method": method,
+                    "activity_projection_label": method_label,
+                    "country_code": iso3,
+                    "country_name": COUNTRY_NAMES.get(iso3, iso3),
+                    "scenario": scen,
+                    "ct_growth_annual_pct": ct_growth * 100,
+                    "mri_growth_annual_pct": mri_growth * 100,
+                    "ct_2030": round(ct_2030),
+                    "mri_2030": round(mri_2030),
+                    "fossil_2030": round(fossil_2030, 1),
+                    "grid_gco2_2030": round(grid_2030),
+                    "carbon_2030_kg": round(carbon, 1),
+                    "ct_2021": ct1,
+                    "fossil_2021": fossil_2021,
+                    "grid_gco2_2021": grid_2021,
+                })
 
-    proj = pd.DataFrame(country_proj)
+    all_proj = pd.DataFrame(all_projections)
+    proj = (all_proj[
+        all_proj["activity_projection_method"] == "endpoint_2012_2021"
+    ].drop(columns=[
+        "activity_projection_method", "activity_projection_label",
+        "ct_growth_annual_pct", "mri_growth_annual_pct",
+    ]))
     proj.to_csv(OUTPUT_DATA / "scenario_2030.csv", index=False)
 
-    # Summary
-    for scen in scenarios:
-        s = proj[proj["scenario"] == scen]
-        total = s["carbon_2030_kg"].sum()
-        bau_total = proj[proj["scenario"] == "BAU"]["carbon_2030_kg"].sum()
-        pct = total / bau_total * 100
-        print(f"  {scen:25s}: {total:8.0f} kg CO2/1000pop total  ({pct:.0f}% of BAU)")
+    sensitivity_rows = []
+    for method, method_label in methods.items():
+        method_proj = all_proj[
+            all_proj["activity_projection_method"] == method]
+        bau_total = method_proj.loc[
+            method_proj["scenario"] == "BAU", "carbon_2030_kg"].sum()
+        for scen in scenarios:
+            total = method_proj.loc[
+                method_proj["scenario"] == scen, "carbon_2030_kg"].sum()
+            sensitivity_rows.append({
+                "Activity projection": method_label,
+                "Grid scenario": scen,
+                "Country-sum footprint index, 2030 "
+                "(kg CO2 per 1000 population)": round(total, 1),
+                "Percent of method-specific BAU": round(
+                    total / bau_total * 100, 1),
+            })
+            if method == "endpoint_2012_2021":
+                print(
+                    f"  {scen:25s}: {total:8.0f} kg CO2/1000pop total  "
+                    f"({total / bau_total * 100:.0f}% of BAU)")
+
+    sensitivity = pd.DataFrame(sensitivity_rows)
+    sensitivity.to_csv(
+        OUTPUT_DATA / "scenario_2030_growth_sensitivity.csv", index=False)
+    bau_sensitivity = sensitivity.loc[
+        sensitivity["Grid scenario"] == "BAU",
+        "Country-sum footprint index, 2030 (kg CO2 per 1000 population)",
+    ]
+    record_key_number(
+        "bau_2030_growth_sensitivity_low", bau_sensitivity.min(),
+        unit="kg CO2 / 1000 pop", formatted=f"{bau_sensitivity.min():,.1f}",
+        source="scenario_2030_growth_sensitivity")
+    record_key_number(
+        "bau_2030_growth_sensitivity_high", bau_sensitivity.max(),
+        unit="kg CO2 / 1000 pop", formatted=f"{bau_sensitivity.max():,.1f}",
+        source="scenario_2030_growth_sensitivity")
+    print("  scenario_2030_growth_sensitivity.csv")
 
     return proj
 
@@ -2349,7 +2605,7 @@ def fig4_catch_up_trap(panel):
     style_axis(ax, grid_axis="both")
 
     fig.tight_layout()
-    save_figure(fig, "figure3_catchup_trap.png")
+    save_figure(fig, "figure3_planning_quadrants.png")
 
 
 def fig7_world_map(panel):
@@ -2450,29 +2706,29 @@ def fig5_scenarios(proj, panel):
     ax_levers = fig.add_subplot(gs[1, 1])
 
     bau = proj[proj["scenario"] == "BAU"].set_index("country_code")["carbon_2030_kg"]
-    paris = proj[proj["scenario"] == "Illustrative -50%"].set_index("country_code")["carbon_2030_kg"]
+    benchmark50 = proj[proj["scenario"] == "2°C benchmark -50%"].set_index("country_code")["carbon_2030_kg"]
     top_countries = bau.sort_values(ascending=True).tail(10)
     y_pos = range(len(top_countries))
     ax = ax_country
     panel_label(ax, "A")
     bau_vals = np.array([bau[c] for c in top_countries.index])
-    paris_vals = np.array([paris[c] for c in top_countries.index])
-    for y, x0, x1 in zip(y_pos, bau_vals, paris_vals):
+    benchmark50_vals = np.array([benchmark50[c] for c in top_countries.index])
+    for y, x0, x1 in zip(y_pos, bau_vals, benchmark50_vals):
         ax.annotate(
             "", xy=(x1, y), xytext=(x0, y),
             arrowprops=dict(arrowstyle="->", color=LIGHT_LINE_COL, lw=1.2, shrinkA=4, shrinkB=4)
         )
     ax.scatter(bau_vals, y_pos, s=28, color=NEUTRAL_COL, edgecolor="white",
                linewidth=0.45, zorder=3, label="BAU")
-    ax.scatter(paris_vals, y_pos, s=32, color=GRID_CLEAN_COL, edgecolor=NEUTRAL_COL,
-               linewidth=0.45, zorder=4, label="Illustrative -50%")
-    for y, x0, x1 in zip(y_pos, bau_vals, paris_vals):
+    ax.scatter(benchmark50_vals, y_pos, s=32, color=GRID_CLEAN_COL, edgecolor=NEUTRAL_COL,
+               linewidth=0.45, zorder=4, label="2°C benchmark (-50%)")
+    for y, x0, x1 in zip(y_pos, bau_vals, benchmark50_vals):
         ax.text(x0 + max(bau_vals) * 0.018, y, f"-{(1 - x1 / x0) * 100:.0f}%",
                 va="center", ha="left", fontsize=6.7, color=NEUTRAL_COL)
     ax.set_yticks(y_pos)
     ax.set_yticklabels(top_countries.index, fontsize=7.6)
     ax.set_xlabel("kg CO₂ per 1000 population (2030)")
-    ax.set_title("2030 footprint, BAU versus -50% grid", pad=8)
+    ax.set_title("2030 footprint, BAU versus 2°C benchmark", loc="left", pad=8)
     ax.set_xlim(0, max(bau_vals) * 1.22)
     ax.legend(
         loc="upper left", bbox_to_anchor=(0.36, -0.13),
@@ -2484,9 +2740,9 @@ def fig5_scenarios(proj, panel):
     # Panel B: total OECD scenario envelope
     ax = ax_total
     panel_label(ax, "B")
-    order = ["BAU", "Moderate (-30%)", "Illustrative -50%", "Deep -90%"]
+    order = ["BAU", "NDC-range -30%", "2°C benchmark -50%", "Near-zero stress test -90%"]
     totals = proj.groupby("scenario")["carbon_2030_kg"].sum().reindex(order)
-    labels = ["BAU", "-30%", "-50%", "-90%"]
+    labels = ["BAU", "NDC\n-30%", "2°C\n-50%", "Stress test\n-90%"]
     colors = [LIGHT_LINE_COL, GRID_MID_COL, GRID_CLEAN_COL, ALT_BLUE_COL]
     y_values = totals.values / 1000
     ax.plot(range(len(totals)), y_values, color=LIGHT_LINE_COL, lw=1.2, zorder=1)
@@ -2495,7 +2751,7 @@ def fig5_scenarios(proj, panel):
         edgecolor=NEUTRAL_COL, linewidth=0.45, zorder=2
     )
     ax.set_xticks(range(len(totals)))
-    ax.set_xticklabels(labels)
+    ax.set_xticklabels(labels, fontsize=6.5)
     ax.set_ylabel("Operational CT/MRI footprint\n(thousand kg CO₂ per 1000)")
     ax.set_title("Scenario envelope", pad=8)
     for x, value in enumerate(y_values):
@@ -2562,19 +2818,22 @@ def write_report(panel, gdf, reg_results, c2021, proj, desc_report,
 
     L.append(f"\nData: {panel['country_code'].nunique()} OECD countries, "
              f"{int(panel['year'].min())}-{int(panel['year'].max())}, N={len(panel)}")
-    L.append("Sources: OECD Health Stats, World Bank WDI, WHO GHO, ERA5 Copernicus, Ember")
+    L.append("Sources: OECD Health Statistics (national sources for JPN/TUR), "
+             "Ember, OECD medical technology, OWID population (UN WPP)")
 
     L.append("\n\n" + desc_report)
 
     # Regression
-    L.append("\n\nDEMAND DRIVERS (Country + Year FE, Cluster-Robust SE)")
-    L.append("-" * 50)
-    for mod, res in reg_results.items():
-        m = res["model"]
-        L.append(f"\n{mod}:  N={res['n']}, R²={res['r2']:.4f}")
-        for v in res["xvars"]:
-            sig = "***" if m.pvalues[v]<.001 else "**" if m.pvalues[v]<.01 else "*" if m.pvalues[v]<.05 else "." if m.pvalues[v]<.1 else ""
-            L.append(f"  {v:22s} β={m.params[v]:7.3f} (p={m.pvalues[v]:.4f}) {sig}")
+    if reg_results:
+        L.append("\n\nEXPLORATORY DEMAND COVARIATES "
+                 "(Country + Year FE, Cluster-Robust SE)")
+        L.append("-" * 50)
+        for mod, res in reg_results.items():
+            m = res["model"]
+            L.append(f"\n{mod}:  N={res['n']}, R²={res['r2']:.4f}")
+            for v in res["xvars"]:
+                sig = "***" if m.pvalues[v]<.001 else "**" if m.pvalues[v]<.01 else "*" if m.pvalues[v]<.05 else "." if m.pvalues[v]<.1 else ""
+                L.append(f"  {v:22s} β={m.params[v]:7.3f} (p={m.pvalues[v]:.4f}) {sig}")
 
     if lmdi_df is not None and len(lmdi_df):
         totals = lmdi_df[
@@ -2588,7 +2847,9 @@ def write_report(panel, gdf, reg_results, c2021, proj, desc_report,
             ci = (bootstrap_cis or {}).get(key)
             if not ci:
                 return ""
-            return f" [95% CI {ci['lo']:+.0f} to {ci['hi']:+.0f}]"
+            return (
+                f" [country-resampling 95% interval "
+                f"{ci['lo']:+.0f} to {ci['hi']:+.0f}]")
 
         L.append(f"  Total observed Δ:  {totals['delta_total_kg']:+9.0f} kg CO2 / 1000 pop"
                  f"{boot_str('lmdi_total_net_kg')}")
@@ -2614,7 +2875,9 @@ def write_report(panel, gdf, reg_results, c2021, proj, desc_report,
             )
 
     if bootstrap_cis:
-        L.append("\n\nBOOTSTRAP 95% CIs (2000 country-level resamples)")
+        L.append("\n\nCOUNTRY-RESAMPLING 95% INTERVALS "
+                 "(bootstrap medians [2.5th to 97.5th percentiles], "
+                 "2000 resamples)")
         L.append("-" * 50)
         for key, label in [
             ("rho_grid_ct", "Spearman rho, grid vs CT exams"),
@@ -2630,13 +2893,13 @@ def write_report(panel, gdf, reg_results, c2021, proj, desc_report,
                 continue
             L.append(
                 f"  {label:55s} {ci['median']:7.3f}  "
-                f"[95% CI {ci['lo']:7.3f} to {ci['hi']:7.3f}]"
+                f"[{ci['lo']:7.3f} to {ci['hi']:7.3f}]"
             )
 
     # Scenarios
     L.append("\n\n2030 SCENARIO PROJECTIONS")
     L.append("-" * 50)
-    for scen in ["BAU", "Moderate (-30%)", "Illustrative -50%", "Deep -90%"]:
+    for scen in ["BAU", "NDC-range -30%", "2°C benchmark -50%", "Near-zero stress test -90%"]:
         s = proj[proj["scenario"] == scen]
         total = s["carbon_2030_kg"].sum()
         bau_total = proj[proj["scenario"] == "BAU"]["carbon_2030_kg"].sum()
@@ -2645,16 +2908,27 @@ def write_report(panel, gdf, reg_results, c2021, proj, desc_report,
     # Key messages
     L.append("\n\nKEY MESSAGES")
     L.append("-" * 50)
-    L.append("1. Diagnostic imaging is growing across all OECD countries (33/34)")
-    L.append("   driven by ageing, equipment density, health expenditure, and GDP.")
+    n_countries = panel["country_code"].nunique()
+    ct_growing = int((gdf["ct_cagr"] > 0).sum())
+    mri_growing = int((gdf["mri_cagr"] > 0).sum())
+    L.append(
+        f"1. CT activity increased in {ct_growing}/{n_countries} included "
+        f"countries and MRI activity in {mri_growing}/{n_countries}.")
     L.append("2. Electricity carbon intensity was not materially associated with")
     L.append("   CT/MRI kWh-demand estimate, but strongly modified the carbon")
     L.append("   consequence of that activity.")
-    L.append("3. Countries expanding imaging fastest can still be on carbon-intensive")
-    L.append("   grids, creating an access-decarbonisation planning problem.")
+    L.append("3. High activity growth and carbon-intensive grids coexist in some")
+    L.append("   countries; examination rates alone do not measure clinical need,")
+    L.append("   access, appropriateness, or equity.")
     L.append("4. Holding observed 2021 CT/MRI activity fixed, assigning all countries")
     L.append("   the Q1 clean-grid mean would reduce estimated operational carbon by")
-    L.append("   about 71% in the base case and 69-74% in Monte Carlo sensitivity.")
+    q1_reduction = (
+        (c2021["carbon_total_kg"].sum()
+         - c2021["carbon_counterfactual"].sum())
+        / c2021["carbon_total_kg"].sum() * 100
+    )
+    L.append(
+        f"   {q1_reduction:.1f}% in the primary accounting contrast.")
     L.append("5. Green radiology therefore needs appropriate use, scanner efficiency,")
     L.append("   and carbon-aware capacity planning alongside low-carbon electricity.")
 
@@ -2662,11 +2936,8 @@ def write_report(panel, gdf, reg_results, c2021, proj, desc_report,
     L.append("-" * 50)
     L.append("- Health ministries and radiology leaders should treat grid carbon")
     L.append("  intensity as a system-level multiplier of imaging emissions.")
-    L.append("- UHC expansion and climate goals are more compatible when scanner")
-    L.append("  deployment, utilisation, efficiency, and grid decarbonisation are")
-    L.append("  planned together.")
-    L.append("- International health agencies (WHO, IAEA) planning equipment deployment")
-    L.append("  should coordinate with national energy transition timelines.")
+    L.append("- Capacity-planning applications should pair footprint estimates with")
+    L.append("  independent measures of need, access, appropriateness, and equity.")
 
     L.append("\n" + "=" * 70)
 
@@ -2717,17 +2988,35 @@ def generate_tables(
     t1.to_csv(TABLES / "table1_country_characteristics.csv", index=False)
     print("  table1_country_characteristics.csv")
 
-    # Summary row
+    # Summary row: 2021 rate medians/IQRs from unrounded panel values, not
+    # the integer display columns, so prose keeps full precision
+    y21 = panel[panel["year"] == panel["year"].max()]
+    ct_med, ct_lo, ct_hi = (y21["ct_exams_per_1000"].median(),
+                            y21["ct_exams_per_1000"].quantile(.25),
+                            y21["ct_exams_per_1000"].quantile(.75))
+    mri_med, mri_lo, mri_hi = (y21["mri_exams_per_1000"].median(),
+                               y21["mri_exams_per_1000"].quantile(.25),
+                               y21["mri_exams_per_1000"].quantile(.75))
     summary = {
         "Country": "OECD median (IQR)",
-        "CT/1000 (2021)": f"{t1['CT/1000 (2021)'].median():.0f} ({t1['CT/1000 (2021)'].quantile(.25):.0f}-{t1['CT/1000 (2021)'].quantile(.75):.0f})",
+        "CT/1000 (2021)": f"{ct_med:.1f} ({ct_lo:.1f}-{ct_hi:.1f})",
         "CT CAGR (%)": f"{t1['CT CAGR (%)'].median():.1f} ({t1['CT CAGR (%)'].quantile(.25):.1f}-{t1['CT CAGR (%)'].quantile(.75):.1f})",
-        "MRI/1000 (2021)": f"{t1['MRI/1000 (2021)'].median():.0f} ({t1['MRI/1000 (2021)'].quantile(.25):.0f}-{t1['MRI/1000 (2021)'].quantile(.75):.0f})",
+        "MRI/1000 (2021)": f"{mri_med:.1f} ({mri_lo:.1f}-{mri_hi:.1f})",
         "MRI CAGR (%)": f"{t1['MRI CAGR (%)'].median():.1f} ({t1['MRI CAGR (%)'].quantile(.25):.1f}-{t1['MRI CAGR (%)'].quantile(.75):.1f})",
         "Grid (gCO2/kWh)": f"{t1['Grid (gCO2/kWh)'].median():.0f} ({t1['Grid (gCO2/kWh)'].quantile(.25):.0f}-{t1['Grid (gCO2/kWh)'].quantile(.75):.0f})",
         "Total carbon (kg)": f"{t1['Total carbon (kg)'].median():.0f} ({t1['Total carbon (kg)'].quantile(.25):.0f}-{t1['Total carbon (kg)'].quantile(.75):.0f})",
     }
     print(f"  Table 1 summary: {summary['Total carbon (kg)']}")
+    record_key_number(
+        "ct_rate_2021_median", ct_med, ct_lo, ct_hi,
+        unit="exams per 1000 population", formatted=f"{ct_med:.1f}",
+        patterns=[f"{ct_lo:.1f} to {ct_hi:.1f}"],
+        source="write_tables: Table 1 summary")
+    record_key_number(
+        "mri_rate_2021_median", mri_med, mri_lo, mri_hi,
+        unit="exams per 1000 population", formatted=f"{mri_med:.1f}",
+        patterns=[f"{mri_lo:.1f} to {mri_hi:.1f}"],
+        source="write_tables: Table 1 summary")
 
     # ------------------------------------------------------------------
     # Supplementary Table 4: energy-intensity scenario sensitivity
@@ -2764,8 +3053,9 @@ def generate_tables(
                 f"The primary country-sum footprint index weights the "
                 f"{panel['country_code'].nunique()} countries equally; the population-weighted variant is an "
                 "OECD-wide per-capita rate scaled per 1000 population, with "
-                "country-year population weights (World Bank series; OWID "
-                "mirror fallback) and the same Q1 "
+                "country-year population weights (OWID grapher population "
+                "series, UN World Population Prospects compilation) "
+                "and the same Q1 "
                 "reference grid intensity as the primary counterfactual. "
                 "Confidence intervals are from a dedicated country-level "
                 "bootstrap (2000 iterations).",
@@ -2846,7 +3136,14 @@ def generate_tables(
         "Outcome": "Outcome",
         "Estimate": "Spearman rho",
         "P value": "P value",
-    })[["Outcome", "Spearman rho", "P value"]]
+    })
+    panel_b["Spearman rho"] = panel_b["Spearman rho"].map(lambda v: f"{v:.3f}")
+    panel_b["Country-resampling 95% interval"] = panel_b.apply(
+        lambda r: (f"{r['Lower 95% CI']:.3f} to {r['Upper 95% CI']:.3f}"
+                   if r["Lower 95% CI"] != "" else "—"), axis=1)
+    panel_b = panel_b[
+        ["Outcome", "Spearman rho", "Country-resampling 95% interval",
+         "P value"]]
 
     contrasts = stats_support[
         stats_support["Analysis"] == "Same-activity grid quartile contrast"
@@ -2905,8 +3202,8 @@ def generate_tables(
     # Supplementary Table 6: 2030 scenario projections by country
     # ------------------------------------------------------------------
     bau = proj[proj["scenario"] == "BAU"].set_index("country_code")
-    paris = proj[proj["scenario"] == "Illustrative -50%"].set_index("country_code")
-    netzero = proj[proj["scenario"] == "Deep -90%"].set_index("country_code")
+    benchmark50 = proj[proj["scenario"] == "2°C benchmark -50%"].set_index("country_code")
+    stress90 = proj[proj["scenario"] == "Near-zero stress test -90%"].set_index("country_code")
     cf2021 = counterfactual_2021(panel)
     cf2021_country = cf2021[~cf2021["Country"].str.startswith("TOTAL")].set_index("Country")
 
@@ -2933,43 +3230,15 @@ def generate_tables(
             "Carbon 2021 at Q1 clean grid (kg)": cf_row["Carbon at Q1 clean grid (kg)"],
             "Change at Q1 clean grid (%)": cf_row["Change at Q1 clean grid (%)"],
             "Carbon BAU (kg)": round(bau.loc[iso3, "carbon_2030_kg"], 1),
-            "Carbon 50% grid cut (kg)": round(paris.loc[iso3, "carbon_2030_kg"], 1),
-            "Carbon 90% grid cut (kg)": round(netzero.loc[iso3, "carbon_2030_kg"], 1),
-            "Reduction 50% grid cut (%)": round((1 - paris.loc[iso3, "carbon_2030_kg"] / bau.loc[iso3, "carbon_2030_kg"]) * 100, 1),
-            "Reduction 90% grid cut (%)": round((1 - netzero.loc[iso3, "carbon_2030_kg"] / bau.loc[iso3, "carbon_2030_kg"]) * 100, 1),
+            "Carbon 50% grid cut (kg)": round(benchmark50.loc[iso3, "carbon_2030_kg"], 1),
+            "Carbon 90% grid cut (kg)": round(stress90.loc[iso3, "carbon_2030_kg"], 1),
+            "Reduction 50% grid cut (%)": round((1 - benchmark50.loc[iso3, "carbon_2030_kg"] / bau.loc[iso3, "carbon_2030_kg"]) * 100, 1),
+            "Reduction 90% grid cut (%)": round((1 - stress90.loc[iso3, "carbon_2030_kg"] / bau.loc[iso3, "carbon_2030_kg"]) * 100, 1),
             "Carbon BAU + efficiency sensitivity (kg)": round(bau_eff, 1),
             "Incremental efficiency reduction vs BAU (%)": round((1 - bau_eff / bau.loc[iso3, "carbon_2030_kg"]) * 100, 1),
         })
     t4 = pd.DataFrame(t4_rows).sort_values("Carbon BAU (kg)", ascending=False)
 
-    # Total row from unrounded sources so it matches the counterfactual and
-    # scenario totals reported elsewhere (per-country cells are rounded).
-    cf_total = cf2021[cf2021["Country"].str.startswith("TOTAL")].iloc[0]
-    bau_sum = float(bau["carbon_2030_kg"].sum())
-    paris_sum = float(paris["carbon_2030_kg"].sum())
-    netzero_sum = float(netzero["carbon_2030_kg"].sum())
-    bau_eff_sum = float((
-        (bau["ct_2030"] * kwh_ct_efficiency_sensitivity +
-         bau["mri_2030"] * kwh_mri_efficiency_sensitivity)
-        * bau["grid_gco2_2030"] / 1000
-    ).sum())
-    total_row = {
-        "Country": f"TOTAL ({c2021['country_code'].nunique()} OECD)",
-        "CT 2030 (proj)": "",
-        "MRI 2030 (proj)": "",
-        "Grid 2021 (gCO2/kWh)": "",
-        "Carbon 2021 observed (kg)": cf_total["Observed carbon (kg)"],
-        "Carbon 2021 at Q1 clean grid (kg)": cf_total["Carbon at Q1 clean grid (kg)"],
-        "Change at Q1 clean grid (%)": cf_total["Change at Q1 clean grid (%)"],
-        "Carbon BAU (kg)": round(bau_sum, 1),
-        "Carbon 50% grid cut (kg)": round(paris_sum, 1),
-        "Carbon 90% grid cut (kg)": round(netzero_sum, 1),
-        "Reduction 50% grid cut (%)": round((1 - paris_sum / bau_sum) * 100, 1),
-        "Reduction 90% grid cut (%)": round((1 - netzero_sum / bau_sum) * 100, 1),
-        "Carbon BAU + efficiency sensitivity (kg)": round(bau_eff_sum, 1),
-        "Incremental efficiency reduction vs BAU (%)": round((1 - bau_eff_sum / bau_sum) * 100, 1),
-    }
-    t4 = pd.concat([t4, pd.DataFrame([total_row])], ignore_index=True)
     t4.to_csv(SUPPLEMENT_TABLES / "supplementary_table6_scenario_2030.csv", index=False)
     print("  supplementary_table6_scenario_2030.csv")
 
@@ -3088,8 +3357,10 @@ def generate_tables(
             "Comparability notes": (
                 "Total-provider scope preferred; hospital scope used where "
                 "no total scope is reported ("
-                + (", ".join(sorted(panel.loc[panel.get('provider_scope', pd.Series(dtype=str)) == 'Hospitals', 'country_code'].unique())) or "none")
-                + "). Japan is built from national sources (annual NDB Open "
+                + (", ".join(sorted(set(panel.loc[panel.get('provider_scope', pd.Series(dtype=str)) == 'Hospitals', 'country_code'].unique()) - {'AUT'})) or "none")
+                + ") or where the total scope starts too late to cover the "
+                "analysis window (AUT, reported from 2015). "
+                "Japan is built from national sources (annual NDB Open "
                 "Data claims counts bridged per modality to the OECD 2014 "
                 "level, with a 2011 Static Survey anchor; "
                 "data/external/jpn_national_exams.csv). Turkey is built from "
@@ -3147,7 +3418,8 @@ def generate_tables(
                 "whole-facility heating or cooling, contrast media, "
                 "consumables, travel, image storage, and downstream care are "
                 "outside it. Country variation in scanner utilisation is "
-                "examined in Supplementary Table 4."),
+                "examined in the utilisation-adjusted analysis reported "
+                "in the Results."),
         },
     ]
     if twopart is not None and twopart.get("coverage") is not None:
@@ -3165,7 +3437,8 @@ def generate_tables(
                 ) + ("Interior gaps interpolated; edges filled from the "
                      "nearest observation up to 2 years. 2021 examinations "
                      "per scanner are derivable for both modalities in 24 "
-                     "countries (Supplementary Table 4)."),
+                     "countries (utilisation-adjusted analysis in the "
+                     "Results)."),
             })
     t_s7 = pd.DataFrame(provenance_rows)
     t_s7.to_csv(
@@ -3226,6 +3499,7 @@ def main():
     twopart = two_part_energy_model(panel, density)
     pop = load_population(panel["country_code"].dropna().unique())
     weighting = aggregation_weighting_sensitivity(panel, pop)
+    anchor_ratio_sweep(panel)
     proj = scenario_2030(panel)
 
     print("\n=== Generating Figures ===")
