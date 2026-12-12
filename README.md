@@ -33,7 +33,7 @@ tests/                  Tests of the scanner fleet and global estimate modules
 
 | File | Source | Content |
 | --- | --- | --- |
-| `data/external/iaea_imagine_ct_mri.csv` | IAEA IMAGINE database | CT and MRI scanner numbers by country |
+| `data/external/iaea_imagine_ct_mri.csv` | IAEA IMAGINE database (public dashboards, compiled on 6 December 2026) | CT and MRI scanner numbers by country |
 | `data/external/oecd_diagnostic_exams.csv` | OECD Health Statistics, diagnostic exams | CT and MRI examinations per 1000 population |
 | `data/external/oecd_scanner_density.csv`, `oecd_scanner_density_by_scope.csv` | OECD Health Statistics, medical technology | CT and MRI scanners per million population, by provider scope |
 | `data/external/jpn_national_exams.csv` | MHLW NDB Open Data; Static Survey of Medical Institutions | Examination numbers for Japan |
@@ -48,6 +48,18 @@ tests/                  Tests of the scanner fleet and global estimate modules
 
 SHA-256 checksums of the committed extracts are in
 `data/external/MANIFEST.sha256`.
+
+The scanner numbers in `iaea_imagine_ct_mri.csv` were compiled by the authors
+from the public dashboards of the IMAGINE database of the International
+Atomic Energy Agency (IAEA,
+https://humanhealth.iaea.org/HHW/DBStatistics/IMAGINE.html) as displayed on
+6 December 2026. The dashboards do not offer a data download and do not show
+survey years. The file holds the country, its region, and the two scanner
+numbers; an empty cell means that the dashboard showed no value. The IAEA is
+the source of these numbers. It has not reviewed or endorsed this compilation
+or the analysis, and the file is not an official IAEA data product. The
+general terms of use of the IAEA website apply
+(https://www.iaea.org/about/terms-of-use).
 
 ## Reproducing the analysis
 
