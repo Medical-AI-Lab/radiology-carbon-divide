@@ -1,0 +1,22 @@
+Analysis,Outcome,Estimate,Lower 95% CI,Upper 95% CI,P value
+Spearman correlation with grid carbon intensity,CT examinations per 1000 population,0.141,-0.308,0.52,0.465
+Spearman correlation with grid carbon intensity,MRI examinations per 1000 population,-0.16,-0.533,0.25,0.408
+Spearman correlation with grid carbon intensity,CT/MRI kWh-demand estimate,-0.106,-0.499,0.299,0.583
+Spearman correlation with grid carbon intensity,Estimated CT/MRI operational carbon footprint,0.867,0.702,0.942,—
+Variance decomposition of 2021 log footprint,Share of cross-national variance: grid intensity (%),94.0,62.6,126.0,—
+Variance decomposition of 2021 log footprint,Share of cross-national variance: kWh-demand estimate (%),19.2,9.7,35.1,—
+Variance decomposition of 2021 log footprint,Share of cross-national variance: activity-grid covariance (2x) (%),-13.2,-49.2,13.2,—
+Same-activity grid quartile contrast,Q2 versus Q1 clean grid,2.81,1.58,5.0,—
+Same-activity grid quartile contrast,Q3 versus Q1 clean grid,4.77,2.62,8.7,—
+Same-activity grid quartile contrast,Q4 (Dirtiest) versus Q1 clean grid,6.97,3.89,12.49,—
+Within-country panel elasticity: Country and year fixed effects,Elasticity of CT/MRI kWh-demand estimate to grid intensity,0.083,-0.12,0.287,0.409
+Within-country panel elasticity: First differences (robustness),"Elasticity, year-on-year changes",-0.04,-0.132,0.051,0.370
+Within-country panel elasticity: Country-level changes (robustness),"Spearman rho, kWh-demand CAGR vs change in log grid intensity",0.138,,,0.474
+Country-level bootstrap (2000 iterations),"Spearman rho, kWh-demand CAGR vs change in log grid intensity",0.14,-0.24,0.49,
+Country-level bootstrap (2000 iterations),"Reduction at Q1 clean-grid intensity (2021 counterfactual, %)",67.82,49.34,83.95,
+Country-level bootstrap (2000 iterations),"Median country-level CT CAGR, 2012-2021 (%)",3.93,2.29,5.18,
+Country-level bootstrap (2000 iterations),"Median country-level MRI CAGR, 2012-2021 (%)",4.68,3.79,5.92,
+Country-level bootstrap (2000 iterations),"LMDI activity effect, 2012-2021 (kg CO2 / 1000 pop, summed)",7058.01,4847.9,9394.86,
+Country-level bootstrap (2000 iterations),"LMDI energy-intensity effect (kg CO2 / 1000 pop, summed)",0.0,0.0,0.0,
+Country-level bootstrap (2000 iterations),"LMDI grid effect (kg CO2 / 1000 pop, summed)",-5366.16,-7297.28,-3585.44,
+Country-level bootstrap (2000 iterations),"LMDI net change (kg CO2 / 1000 pop, summed)",1691.83,-1038.84,4426.46,

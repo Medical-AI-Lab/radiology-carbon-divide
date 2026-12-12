@@ -225,3 +225,102 @@ def interpolate_density(density, country_codes, years):
     panel = pd.DataFrame(filled_rows)
     coverage = pd.DataFrame(coverage_rows)
     return panel, coverage
+
+
+# ---------------------------------------------------------------------------
+# Scanner density by provider scope (primary scanner fleet analysis)
+# ---------------------------------------------------------------------------
+# The primary analysis pairs each country's examination series with the
+# scanner series of the same provider scope: hospital examinations with
+# scanners in hospitals, all other series with all scanners. The extract
+# keeps the OECD observation status so that series breaks can be excluded in
+# a sensitivity analysis. It is separate from oecd_scanner_density.csv, which
+# is retained unchanged for the earlier utilisation-adjusted analysis.
+
+SCOPE_FILE = EXTERNAL_DATA / "oecd_scanner_density_by_scope.csv"
+MED_TECH_FLOW = "DSD_HEALTH_REAC_HOSP@DF_MED_TECH"
+SCOPE_LABELS = {"_T": "Total", "HP1": "Hospitals", "HP34": "Ambulatory"}
+TECH_CODES = {"CT_SCAN": "CT", "MRI": "MRI"}
+ANCHOR_YEARS = (2005, 2023)   # anchor window, as for examination rates
+MAX_SPAN = 3                  # widest bracket (years) for interpolation
+EDGE_LIMIT = 1                # longest carry at either end of the window
+
+
+def fetch_scanner_density_by_scope(start_year=ANCHOR_YEARS[0], end_year=ANCHOR_YEARS[1],
+                                   version="1.1"):
+    """Fetch CT and MRI units per million by provider scope from the OECD."""
+    url = (
+        f"{SDMX_BASE}/data/{SDMX_AGENCY},{MED_TECH_FLOW},{version}/all"
+        f"?startPeriod={start_year}&endPeriod={end_year}"
+        f"&dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
+    )
+    df = pd.read_csv(io.BytesIO(_http_get(url, timeout=240)), low_memory=False)
+    df = df[df["MEDICAL_TECH"].isin(TECH_CODES) & (df["UNIT_MEASURE"] == "10P6HB")
+            & df["HEALTH_CARE_PROVIDER"].isin(SCOPE_LABELS) & df["OBS_VALUE"].notna()]
+    out = pd.DataFrame({
+        "country_code": df["REF_AREA"],
+        "year": df["TIME_PERIOD"].astype(int),
+        "modality": df["MEDICAL_TECH"].map(TECH_CODES),
+        "provider_scope": df["HEALTH_CARE_PROVIDER"].map(SCOPE_LABELS),
+        "units_per_million": df["OBS_VALUE"].astype(float),
+        "obs_status": df["OBS_STATUS"].fillna("A"),
+        "source": f"OECD SDMX {MED_TECH_FLOW}",
+    })
+    return (out.sort_values(["country_code", "modality", "provider_scope", "year"])
+               .reset_index(drop=True))
+
+
+def load_scanner_density_by_scope(path=SCOPE_FILE):
+    """Load the committed scanner density extract by provider scope."""
+    if not Path(path).exists():
+        return None
+    return pd.read_csv(path, keep_default_na=False, na_values=[""])
+
+
+def scanner_scope(exam_scope):
+    """Scanner series that matches an examination series' provider scope."""
+    return "Hospitals" if str(exam_scope).strip() == "Hospitals" else "Total"
+
+
+def complete_density(scoped, exam_scope_by_country, years):
+    """Scanner density per country-year in the scope of the examination series.
+
+    The rules are those of the examination panel: observed values are used
+    as reported, gaps are linearly interpolated between observations at most
+    MAX_SPAN years apart (anchors may lie outside the analysis window), and a
+    single year is carried at either end. Zero values are treated as missing.
+    Returns one row per country, modality, and year with a value, with the
+    completion status and whether the OECD flags a series break after the
+    first analysis year.
+    """
+    years = list(years)
+    scoped = scoped[scoped["units_per_million"] > 0]
+    rows = []
+    for code, exam_scope in sorted(exam_scope_by_country.items()):
+        scope = scanner_scope(exam_scope)
+        for modality in ("CT", "MRI"):
+            sub = scoped[(scoped["country_code"] == code) & (scoped["modality"] == modality)
+                         & (scoped["provider_scope"] == scope)]
+            obs = sub.set_index("year")["units_per_million"].sort_index()
+            status = sub.set_index("year")["obs_status"]
+            breaks = [int(y) for y in status.index[status == "B"]
+                      if years[0] < y <= years[-1]]
+            for year in years:
+                prev = max((t for t in obs.index if t < year), default=None)
+                nxt = min((t for t in obs.index if t > year), default=None)
+                if year in obs.index:
+                    value, how = float(obs[year]), "observed"
+                elif prev is not None and nxt is not None and nxt - prev <= MAX_SPAN:
+                    w = (year - prev) / (nxt - prev)
+                    value, how = float(obs[prev] * (1 - w) + obs[nxt] * w), "linear_interpolation"
+                elif nxt is None and prev is not None and year - prev <= EDGE_LIMIT:
+                    value, how = float(obs[prev]), "carry_forward"
+                elif prev is None and nxt is not None and nxt - year <= EDGE_LIMIT:
+                    value, how = float(obs[nxt]), "carry_backward"
+                else:
+                    continue
+                rows.append({"country_code": code, "year": year, "modality": modality,
+                             "scanner_scope": scope, "units_per_million": value,
+                             "data_status": how,
+                             "series_break": ";".join(map(str, breaks))})
+    return pd.DataFrame(rows)

@@ -1,0 +1,3 @@
+modality,scanners_measured,sources,median_kwh_per_scanner_year,q1_kwh_per_scanner_year,q3_kwh_per_scanner_year,reference_utilisation,p75_utilisation,fixed_kwh_per_scanner_year,variable_kwh_per_examination,implied_kwh_per_examination_at_reference,base_load_fixed_kwh_per_scanner_year,base_load_variable_kwh_per_examination
+CT,17,6,26226.0,22627.0,38770.0,6456.252827447417,9323.004701676673,19746.603553695757,1.0035846828609987,4.06210857922193,0.0,4.06210857922193
+MRI,32,7,120401.5,101013.75,150566.25,5179.558011049723,7336.631648759085,84325.87845303869,6.964999999999999,23.24551626666667,81468.0,7.5167610666666675

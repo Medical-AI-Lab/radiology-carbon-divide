@@ -1,0 +1,117 @@
+country_code,country_name,scenario,ct_2030,mri_2030,fossil_2030,grid_gco2_2030,carbon_2030_kg,ct_2021,fossil_2021,grid_gco2_2021
+AUS,Australia,BAU,258,125,,606,2018.1,164.0,,605.91
+AUS,Australia,NDC-range -30%,258,125,,430,1432.6,164.0,,605.91
+AUS,Australia,2°C benchmark -50%,258,125,,313,1042.3,164.0,,605.91
+AUS,Australia,Near-zero stress test -90%,258,125,,79,261.8,164.0,,605.91
+AUT,Austria,BAU,150,44,,135,186.4,141.3,,135.29
+AUT,Austria,NDC-range -30%,150,44,,101,138.8,141.3,,135.29
+AUT,Austria,2°C benchmark -50%,150,44,,78,107.0,141.3,,135.29
+AUT,Austria,Near-zero stress test -90%,150,44,,32,43.4,141.3,,135.29
+BEL,Belgium,BAU,267,147,,132,500.9,223.3,,131.79
+BEL,Belgium,NDC-range -30%,267,147,,98,373.4,223.3,,131.79
+BEL,Belgium,2°C benchmark -50%,267,147,,76,288.5,223.3,,131.79
+BEL,Belgium,Near-zero stress test -90%,267,147,,31,118.5,223.3,,131.79
+CHE,Switzerland,BAU,203,129,,39,125.0,135.4,,38.52
+CHE,Switzerland,NDC-range -30%,203,129,,33,107.0,135.4,,38.52
+CHE,Switzerland,2°C benchmark -50%,203,129,,29,95.0,135.4,,38.52
+CHE,Switzerland,Near-zero stress test -90%,203,129,,22,70.9,135.4,,38.52
+CHL,Chile,BAU,199,58,,431,782.8,118.4,,430.99
+CHL,Chile,NDC-range -30%,199,58,,308,558.9,118.4,,430.99
+CHL,Chile,2°C benchmark -50%,199,58,,225,409.6,118.4,,430.99
+CHL,Chile,Near-zero stress test -90%,199,58,,61,111.0,118.4,,430.99
+CZE,Czechia,BAU,152,101,,472,1186.4,119.9,,471.79
+CZE,Czechia,NDC-range -30%,152,101,,336,845.6,119.9,,471.79
+CZE,Czechia,2°C benchmark -50%,152,101,,246,618.3,119.9,,471.79
+CZE,Czechia,Near-zero stress test -90%,152,101,,65,163.9,119.9,,471.79
+DEU,Germany,BAU,195,216,,395,1947.4,159.8,,394.64
+DEU,Germany,NDC-range -30%,195,216,,282,1392.8,159.8,,394.64
+DEU,Germany,2°C benchmark -50%,195,216,,207,1023.0,159.8,,394.64
+DEU,Germany,Near-zero stress test -90%,195,216,,57,283.6,159.8,,394.64
+DNK,Denmark,BAU,315,135,,223,831.7,202.3,,222.97
+DNK,Denmark,NDC-range -30%,315,135,,162,604.5,202.3,,222.97
+DNK,Denmark,2°C benchmark -50%,315,135,,121,453.1,202.3,,222.97
+DNK,Denmark,Near-zero stress test -90%,315,135,,40,150.3,202.3,,222.97
+ESP,Spain,BAU,198,186,,194,842.8,133.9,,193.54
+ESP,Spain,NDC-range -30%,198,186,,141,616.1,133.9,,193.54
+ESP,Spain,2°C benchmark -50%,198,186,,107,464.9,133.9,,193.54
+ESP,Spain,Near-zero stress test -90%,198,186,,37,162.7,133.9,,193.54
+FIN,Finland,BAU,47,55,,136,169.5,37.8,,135.63
+FIN,Finland,NDC-range -30%,47,55,,101,126.1,37.8,,135.63
+FIN,Finland,2°C benchmark -50%,47,55,,78,97.2,37.8,,135.63
+FIN,Finland,Near-zero stress test -90%,47,55,,32,39.4,37.8,,135.63
+FRA,France,BAU,276,227,,60,324.2,218.1,,59.8
+FRA,France,NDC-range -30%,276,227,,48,259.4,218.1,,59.8
+FRA,France,2°C benchmark -50%,276,227,,40,216.3,218.1,,59.8
+FRA,France,Near-zero stress test -90%,276,227,,24,130.0,218.1,,59.8
+GBR,United Kingdom,BAU,161,71,,267,518.9,100.4,,267.1
+GBR,United Kingdom,NDC-range -30%,161,71,,193,374.9,100.4,,267.1
+GBR,United Kingdom,2°C benchmark -50%,161,71,,144,278.9,100.4,,267.1
+GBR,United Kingdom,Near-zero stress test -90%,161,71,,45,86.9,100.4,,267.1
+GRC,Greece,BAU,125,167,,383,1433.8,150.4,,383.11
+GRC,Greece,NDC-range -30%,125,167,,274,1026.1,150.4,,383.11
+GRC,Greece,2°C benchmark -50%,125,167,,202,754.3,150.4,,383.11
+GRC,Greece,Near-zero stress test -90%,125,167,,56,210.7,150.4,,383.11
+HUN,Hungary,BAU,270,60,,238,499.2,151.5,,238.5
+HUN,Hungary,NDC-range -30%,270,60,,173,362.0,151.5,,238.5
+HUN,Hungary,2°C benchmark -50%,270,60,,129,270.5,151.5,,238.5
+HUN,Hungary,Near-zero stress test -90%,270,60,,42,87.6,151.5,,238.5
+ISL,Iceland,BAU,264,134,,28,98.5,215.4,,27.85
+ISL,Iceland,NDC-range -30%,264,134,,25,90.2,215.4,,27.85
+ISL,Iceland,2°C benchmark -50%,264,134,,24,84.6,215.4,,27.85
+ISL,Iceland,Near-zero stress test -90%,264,134,,21,73.5,215.4,,27.85
+ISR,Israel,BAU,177,79,,596,1284.0,156.8,,596.33
+ISR,Israel,NDC-range -30%,177,79,,423,911.8,156.8,,596.33
+ISR,Israel,2°C benchmark -50%,177,79,,308,663.6,156.8,,596.33
+ISR,Israel,Near-zero stress test -90%,177,79,,78,167.2,156.8,,596.33
+ITA,Italy,BAU,121,76,,339,649.2,101.9,,339.1
+ITA,Italy,NDC-range -30%,121,76,,243,466.0,101.9,,339.1
+ITA,Italy,2°C benchmark -50%,121,76,,180,343.8,101.9,,339.1
+ITA,Italy,Near-zero stress test -90%,121,76,,52,99.4,101.9,,339.1
+JPN,Japan,BAU,321,156,,514,2137.5,263.2,,514.49
+JPN,Japan,NDC-range -30%,321,156,,366,1521.2,263.2,,514.49
+JPN,Japan,2°C benchmark -50%,321,156,,267,1110.3,263.2,,514.49
+JPN,Japan,Near-zero stress test -90%,321,156,,69,288.5,263.2,,514.49
+KOR,Korea,BAU,554,265,,459,3264.3,281.4,,459.46
+KOR,Korea,NDC-range -30%,554,265,,328,2327.6,281.4,,459.46
+KOR,Korea,2°C benchmark -50%,554,265,,240,1703.2,281.4,,459.46
+KOR,Korea,Near-zero stress test -90%,554,265,,64,454.3,281.4,,459.46
+LTU,Lithuania,BAU,285,226,,221,1203.0,148.3,,220.93
+LTU,Lithuania,NDC-range -30%,285,226,,161,874.8,148.3,,220.93
+LTU,Lithuania,2°C benchmark -50%,285,226,,120,656.0,148.3,,220.93
+LTU,Lithuania,Near-zero stress test -90%,285,226,,40,218.3,148.3,,220.93
+LUX,Luxembourg,BAU,320,192,,163,793.9,263.2,,162.6
+LUX,Luxembourg,NDC-range -30%,320,192,,120,585.0,263.2,,162.6
+LUX,Luxembourg,2°C benchmark -50%,320,192,,91,445.8,263.2,,162.6
+LUX,Luxembourg,Near-zero stress test -90%,320,192,,34,167.3,263.2,,162.6
+LVA,Latvia,BAU,308,240,,176,1018.7,217.8,,176.07
+LVA,Latvia,NDC-range -30%,308,240,,129,747.8,217.8,,176.07
+LVA,Latvia,2°C benchmark -50%,308,240,,98,567.2,217.8,,176.07
+LVA,Latvia,Near-zero stress test -90%,308,240,,36,206.0,217.8,,176.07
+NLD,Netherlands,BAU,242,67,,352,748.4,133.5,,351.97
+NLD,Netherlands,NDC-range -30%,242,67,,252,536.6,133.5,,351.97
+NLD,Netherlands,2°C benchmark -50%,242,67,,186,395.5,133.5,,351.97
+NLD,Netherlands,Near-zero stress test -90%,242,67,,53,113.1,133.5,,351.97
+NOR,Norway,BAU,127,192,,27,114.0,90.5,,26.92
+NOR,Norway,NDC-range -30%,127,192,,25,105.2,90.5,,26.92
+NOR,Norway,2°C benchmark -50%,127,192,,23,99.3,90.5,,26.92
+NOR,Norway,Near-zero stress test -90%,127,192,,21,87.6,90.5,,26.92
+PRT,Portugal,BAU,515,172,,210,1079.4,261.6,,210.48
+PRT,Portugal,NDC-range -30%,515,172,,153,786.3,261.6,,210.48
+PRT,Portugal,2°C benchmark -50%,515,172,,115,591.0,261.6,,210.48
+PRT,Portugal,Near-zero stress test -90%,515,172,,39,200.2,261.6,,210.48
+SVK,Slovakia,BAU,260,142,,167,614.8,167.1,,167.34
+SVK,Slovakia,NDC-range -30%,260,142,,123,452.4,167.1,,167.34
+SVK,Slovakia,2°C benchmark -50%,260,142,,94,344.2,167.1,,167.34
+SVK,Slovakia,Near-zero stress test -90%,260,142,,35,127.6,167.1,,167.34
+SVN,Slovenia,BAU,190,284,,269,1691.2,99.9,,269.4
+SVN,Slovenia,NDC-range -30%,190,284,,195,1221.5,99.9,,269.4
+SVN,Slovenia,2°C benchmark -50%,190,284,,145,908.4,99.9,,269.4
+SVN,Slovenia,Near-zero stress test -90%,190,284,,45,282.1,99.9,,269.4
+TUR,Turkey,BAU,621,270,,501,3718.9,284.8,,500.61
+TUR,Turkey,NDC-range -30%,621,270,,356,2647.8,284.8,,500.61
+TUR,Turkey,2°C benchmark -50%,621,270,,260,1933.7,284.8,,500.61
+TUR,Turkey,Near-zero stress test -90%,621,270,,68,505.6,284.8,,500.61
+USA,United States,BAU,252,110,,424,1282.7,254.5,,423.78
+USA,United States,NDC-range -30%,252,110,,303,916.0,254.5,,423.78
+USA,United States,2°C benchmark -50%,252,110,,222,671.6,254.5,,423.78
+USA,United States,Near-zero stress test -90%,252,110,,60,182.7,254.5,,423.78

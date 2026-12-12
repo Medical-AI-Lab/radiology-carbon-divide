@@ -1,0 +1,4 @@
+Model,Term,Estimate,Lower 95% CI,Upper 95% CI,Lower 90% CI,Upper 90% CI,P value,N,Clusters
+Country and year fixed effects,Elasticity of CT/MRI kWh-demand estimate to grid intensity,0.083,-0.12,0.287,-0.086,0.253,0.409,290,29
+First differences (robustness),"Elasticity, year-on-year changes",-0.04,-0.132,0.051,-0.116,0.035,0.370,261,29
+Country-level changes (robustness),"Spearman rho, kWh-demand CAGR vs change in log grid intensity",0.138,,,,,0.474,29,29

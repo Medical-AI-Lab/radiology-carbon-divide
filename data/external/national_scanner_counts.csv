@@ -1,0 +1,4 @@
+country_code,modality,units,reference_date,basis,source,reliability_note
+IND,CT,11569,2023-12-31,count,"Atomic Energy Regulatory Board, Annual Report 2023, table 2.1 (Computed Tomography; diagnostic radiology)",Regulatory register of licensed equipment; excludes CT simulators and hybrid PET-CT and SPECT-CT units
+CHN,CT,36651,2023,density 26 per million x population 1409.67 million,"Beijing Wandong Medical Technology, annual report summary 2024, China Securities Journal 22 March 2025; population from National Bureau of Statistics communique for 2023",Company report quoting an approximate density without a primary source
+CHN,MRI,17480,2023,density 12.4 per million x population 1409.67 million,"Beijing Wandong Medical Technology, annual report summary 2024, China Securities Journal 22 March 2025; population from National Bureau of Statistics communique for 2023",Company report quoting an approximate density without a primary source

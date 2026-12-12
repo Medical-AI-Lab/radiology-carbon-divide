@@ -1,0 +1,4 @@
+Scenario,Role,CT kWh 2012,CT kWh 2021,MRI kWh 2012,MRI kWh 2021,Carbon 2012 (kg),Carbon 2021 (kg),Net change (kg),Net change (%),Activity effect (kg),Energy-intensity effect (kg),Grid effect (kg),Countries with net increase,Period
+Primary (constant 2021),Primary,3.3,3.3,19.9,19.9,17212.8,18904.6,1691.8,9.8,7058.0,0.0,-5366.2,17,2012-2021
+Sensitivity (literature-mean anchors),Sensitivity,5.5,5.5,15.6,15.6,17589.9,19061.2,1471.3,8.4,6902.8,0.0,-5431.6,17,2012-2021
+Reference scenario (generational efficiency),Reference scenario,3.9,3.3,23.8,19.9,20520.4,18904.6,-1615.8,-7.9,7681.6,-3424.6,-5872.7,13,2012-2021

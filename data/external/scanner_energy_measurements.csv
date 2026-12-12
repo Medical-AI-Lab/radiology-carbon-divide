@@ -1,0 +1,50 @@
+modality,study,site,scanner,kwh_per_scanner_year,metering_duration,derived,verification,note
+MRI,Heye 2020 Radiology 295:593,CHE Basel,1.5T scanner 1,94150,1 year (2a/2b extrapolated),no,full text,Table 4 totals; 2a and 2b occupy the same slot
+MRI,Heye 2020 Radiology 295:593,CHE Basel,1.5T scanner 2a,120133,1 year (2a/2b extrapolated),no,full text,Table 4 totals; 2a and 2b occupy the same slot
+MRI,Heye 2020 Radiology 295:593,CHE Basel,1.5T scanner 2b,103410,1 year (2a/2b extrapolated),no,full text,Table 4 totals; 2a and 2b occupy the same slot
+MRI,Heye 2020 Radiology 295:593,CHE Basel,3.0T,149655,1 year (2a/2b extrapolated),no,full text,Table 4 totals; 2a and 2b occupy the same slot
+MRI,Cauz & Rossier 2020 (Swiss Federal Office of Energy),CHE radiology centre,Philips Ingenia Ambition X 1.5T,89319,1 month,no,full text,authors' annual estimate
+MRI,Cauz & Rossier 2020 (Swiss Federal Office of Energy),CHE radiology centre,Philips Ingenia Elition 3T,90650,1 month,no,full text,authors' annual estimate
+MRI,McAlister 2022 Lancet Reg Health West Pac,AUS Melbourne,1.5T,100935,2 weeks,yes,full text,"3,883.0 kWh / 337 h x 8,760"
+MRI,Roletto 2026 Eur Radiol Exp,ITA Brescia,Siemens Aera 1.5T,120670,2 weeks,no,full text,authors' 10-year figure / 10
+MRI,Roletto 2026 Eur Radiol Exp,ITA Brescia,Siemens Sola 1.5T,101040,2 weeks,no,full text,authors' 10-year figure / 10
+MRI,Sheppy 2014 (NREL),USA Syracuse,MRI 1,113880,1 year,yes,full text,"mean 13 kW x 8,760 (rounded kW)"
+MRI,Sheppy 2014 (NREL),USA Syracuse,MRI 2,96360,1 year,yes,full text,"mean 11 kW x 8,760 (rounded kW)"
+MRI,Knott 2017 (CCGHC),CAN site 1,Siemens Aera 1.5T,190687,11 days (350 h logged),no,full text,"boundary not described; mean 21.8 kW exceeds the ready-to-scan power reported for the same unit"
+MRI,Knott 2017 (CCGHC),CAN site 2,Siemens Avanto (printed Advento),130897,7 days,no,full text,boundary not described
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L1_M2_T15_1,124726,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L1_M3_T30_1,176921,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L1_M3_T55_1,86453,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L2_M1_T30_1,153300,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L2_M2_T15_1,104442,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L2_M3_T30_1,126811,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L3_M3_T15_1,212274,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L3_M3_T30_1,299509,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M1_T15_1,138231,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M1_T30_1,116018,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M1_T30_2,114662,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M1_T30_3,58452,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M1_T30_4,165345,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M1_T30_6,179528,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M2_T30_1,83064,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M3_T15_1,144175,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M3_T30_2,203983,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M3_T30_3,138074,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+MRI,Ghatpande 2026 Applied Energy,USA (4 sites),L4_M3_T30_4,108405,12-76 days,yes,full text (figure values),(5 x weekday + 2 x weekend)/7 x 365; scanner alone; the study's 20th unit (combined PET/MRI) is not included
+CT,Heye 2020 Radiology 295:593,CHE Basel,CT 1 (fleet mean),26226,1 year,no,full text,"78,679 kWh / 3 scanners; individual values not extracted"
+CT,Heye 2020 Radiology 295:593,CHE Basel,CT 2 (fleet mean),26226,1 year,no,full text,"78,679 kWh / 3 scanners; individual values not extracted"
+CT,Heye 2020 Radiology 295:593,CHE Basel,CT 3 (fleet mean),26226,1 year,no,full text,"78,679 kWh / 3 scanners; individual values not extracted"
+CT,Cauz & Rossier 2020 (Swiss Federal Office of Energy),CHE (Geneva and centres),Philips Brilliance 16,40150,not stated,no,full text,authors' annual estimate
+CT,Cauz & Rossier 2020 (Swiss Federal Office of Energy),CHE (Geneva and centres),Philips Ingenuity Core 128,22265,not stated,no,full text,authors' annual estimate
+CT,Cauz & Rossier 2020 (Swiss Federal Office of Energy),CHE (Geneva and centres),Siemens Definition Flash,25289,not stated,no,full text,authors' annual estimate
+CT,Cauz & Rossier 2020 (Swiss Federal Office of Energy),CHE (Geneva and centres),Siemens Somatom Force,45625,not stated,no,full text,authors' annual estimate
+CT,Cauz & Rossier 2020 (Swiss Federal Office of Energy),CHE (Geneva and centres),Siemens Somatom Perspective,9073,not stated,no,full text,authors' annual estimate
+CT,Cauz & Rossier 2020 (Swiss Federal Office of Energy),CHE (Geneva and centres),Philips Incisive LE-128,7926,not stated,no,full text,authors' annual estimate
+CT,McAlister 2022 Lancet Reg Health West Pac,AUS Sydney,CT,38770,2 weeks,yes,full text,"1,486.2 kWh / 335.8 h x 8,760"
+CT,Marks 2025 J Med Radiat Sci,AUS NSW,Canon Aquilion Prime SP,22627,1 week,yes,full text,433.95 kWh / 7 x 365; low-volume scanner left on overnight
+CT,Knott 2017 (CCGHC),CAN,Siemens Flash 128,31775,7 days (142 h logged),no,full text,boundary not described
+CT,Knott 2017 (CCGHC),CAN,Siemens Edge 64,21652,7 days (90 h logged),no,full text,boundary not described
+CT,Knott 2017 (CCGHC),CAN,GE Discovery HD750,40942,8 days (188 h logged),no,full text,boundary not described
+CT,Sheppy 2014 (NREL),USA Syracuse,CT 1,26280,1 year,yes,full text,"mean 3 kW x 8,760 (rounded kW)"
+CT,Sheppy 2014 (NREL),USA Syracuse,CT 2,26280,1 year,yes,full text,"mean 3 kW x 8,760 (rounded kW)"
+CT,Sheppy 2014 (NREL),USA Syracuse,CT 3 (emergency department),96360,1 year,yes,full text,"mean 11 kW x 8,760 (rounded kW); Table 4-6"

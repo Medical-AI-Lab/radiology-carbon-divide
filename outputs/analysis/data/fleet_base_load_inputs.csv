@@ -1,0 +1,11 @@
+quantity,value
+mri_base_load_kwh_per_scanner_year,81468.0
+mri_base_load_share_of_pooled_total_pct,67.66360884208254
+mri_variable_kwh_per_examination,7.5167610666666675
+ct_variable_kwh_per_examination,4.06210857922193
+heye_mri_off_kw_min,8.327224219474315
+heye_mri_off_kw_max,10.284883763607402
+japan_mri_units,7240.0
+japan_mri_under_1_5t_pct,23.314917127071823
+kw_fewer_scanners_equals_exam_cut,3.3953035283163224
+kw_fixed_share_half,7.321290476019721

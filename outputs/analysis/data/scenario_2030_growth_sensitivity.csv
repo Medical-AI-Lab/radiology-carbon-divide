@@ -1,0 +1,13 @@
+Activity projection,Grid scenario,"Country-sum footprint index, 2030 (kg CO2 per 1000 population)",Percent of method-specific BAU
+"Endpoint CAGR, 2012-2021 (primary)",BAU,31065.6,100.0
+"Endpoint CAGR, 2012-2021 (primary)",NDC-range -30%,22408.4,72.1
+"Endpoint CAGR, 2012-2021 (primary)",2°C benchmark -50%,16637.1,53.6
+"Endpoint CAGR, 2012-2021 (primary)",Near-zero stress test -90%,5094.1,16.4
+"Log-linear trend, 2012-2021",BAU,30438.3,100.0
+"Log-linear trend, 2012-2021",NDC-range -30%,21952.6,72.1
+"Log-linear trend, 2012-2021",2°C benchmark -50%,16296.5,53.5
+"Log-linear trend, 2012-2021",Near-zero stress test -90%,4982.7,16.4
+"Endpoint CAGR, 2012-2019 (pre-COVID)",BAU,33610.0,100.0
+"Endpoint CAGR, 2012-2019 (pre-COVID)",NDC-range -30%,24228.5,72.1
+"Endpoint CAGR, 2012-2019 (pre-COVID)",2°C benchmark -50%,17974.4,53.5
+"Endpoint CAGR, 2012-2019 (pre-COVID)",Near-zero stress test -90%,5465.6,16.3

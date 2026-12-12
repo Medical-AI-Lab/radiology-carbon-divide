@@ -1,0 +1,65 @@
+name,value,lower_95,upper_95,unit,formatted,source
+bau_2030_index,31065.600000000002,,,kg CO2 / 1000 pop,"31,065.6",scenario_2030
+benchmark_2030_reduction_pct,46.44526421508035,,,%,46.4,scenario_2030
+ct_cagr_2019_median_pct,4.2,,,%,4.2,growth_rate_robustness
+ct_cagr_median_pct,3.926511724018611,2.2893543839478614,5.1798552332145364,%,3.9,bootstrap_headline_cis
+ct_rate_2021_median,156.8,133.5,218.1,exams per 1000 population,156.8,record_examination_rate_medians
+ct_trend_growth_median_pct,3.6,,,%,3.6,growth_rate_robustness
+fd_elasticity,-0.040492054230238536,-0.13155337394648955,0.05056926548601248,elasticity,-0.040,within_country_decoupling
+fe_elasticity,0.08342725045576291,-0.12026453715735158,0.2871190380688774,elasticity,0.083,within_country_decoupling
+fleet_base_load_exam_cut_pct,7.868416983188334,5.890395093184662,10.81057126008786,%,7.9,scanner_fleet_analysis
+fleet_base_load_fixed_share_pct,60.65791508405833,45.947143699560705,70.54802453407672,%,60.7,scanner_fleet_analysis
+fleet_base_load_lmdi_examinations_per_scanner_pct,3.2781323583211126,-0.22073139393446975,16.356924786966115,%,3.3,scanner_fleet_analysis
+fleet_base_load_lmdi_scanner_numbers_pct,20.960805588092455,16.038378136641253,41.07652477011208,%,21.0,scanner_fleet_analysis
+fleet_base_load_utilisation_p75_pct,35.300375414648144,17.58550602436826,44.622193402670675,%,35.3,scanner_fleet_analysis
+fleet_electricity_twh,4.752002008976064,3.9663946881962677,5.4939974380865495,TWh,4.75,scanner_fleet_analysis
+fleet_exam_cut_pct,4.231473033528468,2.7227987039534693,7.1845016375648285,%,4.2,scanner_fleet_analysis
+fleet_fixed_share_pct,78.84263483235765,64.07749181217586,86.38600648023264,%,78.8,scanner_fleet_analysis
+fleet_grid_q1_pct,80.56142603909505,62.993701830703316,91.8793192174828,%,80.6,scanner_fleet_analysis
+fleet_lmdi_examinations_per_scanner_pct,1.0868035594610748,-0.7129510252910001,7.552970712747649,%,1.1,scanner_fleet_analysis
+fleet_lmdi_grid_pct,-20.96290438191305,-29.664511310368045,-16.350626176402308,%,21.0,scanner_fleet_analysis
+fleet_lmdi_net_pct,0.25134716283306024,-7.000517375137065,22.90409549614516,%,0.3,scanner_fleet_analysis
+fleet_lmdi_scanner_numbers_pct,20.127447985285034,15.520816992812785,39.71828881760162,%,20.1,scanner_fleet_analysis
+fleet_total_mt,1.941032095623614,1.6184733271905167,2.248743468421477,Mt CO2,1.94,scanner_fleet_analysis
+fleet_utilisation_p75_pct,45.01029135674433,24.878884217457923,56.058932614423476,%,45.0,scanner_fleet_analysis
+fleet_variance_grid_pct,80.92812698288185,45.672185103357755,120.03038100799294,%,80.9,scanner_fleet_analysis
+global_access_lower_quartile_low_carbon_mt,0.29885866725172544,0.2532751297889167,0.3427901073670354,Mt CO2,0.30,global_fleet_analysis
+global_access_lower_quartile_mt,3.171541129060672,2.6838707603380056,3.629213293704014,Mt CO2,3.17,global_fleet_analysis
+global_access_lower_quartile_twh,5.977173345034509,5.065502595778334,6.855802147340707,TWh,5.98,global_fleet_analysis
+global_china_india_replaced_mt,5.040973486973885,4.3355696180546595,5.86679332481619,Mt CO2,5.04,global_fleet_analysis
+global_electricity_twh,8.656029279,7.417940112,9.974751012950005,TWh,8.66,global_fleet_analysis
+global_footprint_mt,3.8925889851832003,3.34780963019954,4.5204141756368,Mt CO2,3.89,global_fleet_analysis
+global_grid_q1_reduction_pct,77.05150938573937,76.98285441924033,77.22328085216999,%,77.1,global_fleet_analysis
+global_hic_footprint_share_pct,56.70641868266048,,,%,56.7,global_fleet_analysis
+global_hic_kg_per_1000,1609.992445969627,,,kg CO2 per 1000 population,1610,global_fleet_analysis
+global_hic_population_share_pct,17.509410667824724,,,%,17.5,global_fleet_analysis
+global_lic_kg_per_1000,16.969422145220573,,,kg CO2 per 1000 population,17,global_fleet_analysis
+global_mri_base_load_mt,1.84190166315936,,,Mt CO2,1.84,global_fleet_analysis
+global_mri_base_load_share_pct,47.318164598687346,,,%,47.3,global_fleet_analysis
+global_population_coverage_pct,98.4411723985456,,,%,98.4,global_fleet_analysis
+global_top4_share_pct,62.947675103005366,,,%,62.9,global_fleet_analysis
+lmdi_total_activity_kg,7058.01,4847.897250000001,9394.859749999996,kg CO2 / 1000 pop,+7058,bootstrap_headline_cis
+lmdi_total_grid_kg,-5366.159999999999,-7297.277249999999,-3585.4410000000025,kg CO2 / 1000 pop,-5366,bootstrap_headline_cis
+lmdi_total_net_kg,1691.83,-1038.83675,4426.464749999997,kg CO2 / 1000 pop,+1692,bootstrap_headline_cis
+lmdi_total_net_pct,9.828917815715997,-5.423874117773385,28.342052662738148,%,+9.8,bootstrap_headline_cis
+mri_cagr_2019_median_pct,4.8,,,%,4.8,growth_rate_robustness
+mri_cagr_median_pct,4.68143431740784,3.785950763549062,5.923741816364725,%,4.7,bootstrap_headline_cis
+mri_rate_2021_median,82.5,58.0,107.5,exams per 1000 population,82.5,record_examination_rate_medians
+mri_trend_growth_median_pct,4.2,,,%,4.2,growth_rate_robustness
+ndc_2030_reduction_pct,27.86748042851257,,,%,27.9,scenario_2030
+near_zero_2030_reduction_pct,83.60211938607334,,,%,83.6,scenario_2030
+q1_clean_reduction_fully_observed_pct,61.5995663657708,,,%,61.6,counterfactual_2021
+q1_clean_reduction_oecd_source_pct,68.14317145154133,,,%,68.1,counterfactual_2021
+q1_clean_reduction_pct,67.81646973847874,49.339504274002294,83.94613593079738,%,67.8,bootstrap_headline_cis
+rho_change_activity_grid,0.13842364532019702,,,rho,0.14,within_country_decoupling
+rho_dactivity_dgrid,0.13842364532019702,-0.2414611438740203,0.4867972394044602,rho,0.14,bootstrap_headline_cis
+rho_grid_carbon,0.866502463054187,0.7016757649711425,0.9416130628401778,rho,0.87,bootstrap_headline_cis
+rho_grid_energy_weighted,-0.10640394088669947,-0.49943787505463455,0.2988043428424709,rho,-0.11,bootstrap_headline_cis
+twopart_q1_reduction_adjusted_pct,71.65142613891906,,,%,71.7,two_part_energy_model
+twopart_q4_q1_ratio_adjusted,7.051009560062046,,,fold,7.05,two_part_energy_model
+twopart_rank_agreement_rho,0.9443478260869566,,,rho,0.94,two_part_energy_model
+var_share_activity_pct,19.187750268969307,9.703858485159973,35.12956986121377,%,19.2,decoupling_statistics
+var_share_cov_pct,-13.203623443865373,-49.15598771296048,13.239025573076418,%,-13.2,decoupling_statistics
+var_share_grid_pct,94.01587317489603,62.6158018679256,125.96555207763643,%,94.0,decoupling_statistics
+weighted_net_change_pct,0.23302272297756055,-14.104724640275366,34.75198943266588,%,+0.2,aggregation_weighting_sensitivity
+weighted_q1_reduction_pct,76.90515702702254,67.25191722875226,79.79688851854068,%,76.9,aggregation_weighting_sensitivity

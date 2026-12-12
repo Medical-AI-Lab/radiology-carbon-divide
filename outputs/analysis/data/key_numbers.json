@@ -1,21 +1,21 @@
 {
-  "bau_2030_growth_sensitivity_high": {
-    "formatted": "33,610.0",
+  "bau_2030_index": {
+    "formatted": "31,065.6",
     "lower_95": null,
     "patterns": [],
-    "source": "scenario_2030_growth_sensitivity",
+    "source": "scenario_2030",
     "unit": "kg CO2 / 1000 pop",
     "upper_95": null,
-    "value": 33610.0
+    "value": 31065.600000000002
   },
-  "bau_2030_growth_sensitivity_low": {
-    "formatted": "30,438.3",
+  "benchmark_2030_reduction_pct": {
+    "formatted": "46.4",
     "lower_95": null,
     "patterns": [],
-    "source": "scenario_2030_growth_sensitivity",
-    "unit": "kg CO2 / 1000 pop",
+    "source": "scenario_2030",
+    "unit": "%",
     "upper_95": null,
-    "value": 30438.3
+    "value": 46.44526421508035
   },
   "ct_cagr_2019_median_pct": {
     "formatted": "4.2",
@@ -45,7 +45,7 @@
     "patterns": [
       "133.5 to 218.1"
     ],
-    "source": "write_tables: Table 1 summary",
+    "source": "record_examination_rate_medians",
     "unit": "exams per 1000 population",
     "upper_95": 218.1,
     "value": 156.8
@@ -61,27 +61,368 @@
   },
   "fd_elasticity": {
     "formatted": "-0.040",
-    "lower_95": -0.1315533739464893,
+    "lower_95": -0.13155337394648955,
     "patterns": [
       "-0.132 to 0.051",
       "-0.132〜0.051"
     ],
     "source": "within_country_decoupling",
     "unit": "elasticity",
-    "upper_95": 0.05056926548601236,
-    "value": -0.04049205423023848
+    "upper_95": 0.05056926548601248,
+    "value": -0.040492054230238536
   },
   "fe_elasticity": {
     "formatted": "0.083",
-    "lower_95": -0.12026453715735391,
+    "lower_95": -0.12026453715735158,
     "patterns": [
       "-0.120 to 0.287",
       "-0.120〜0.287"
     ],
     "source": "within_country_decoupling",
     "unit": "elasticity",
-    "upper_95": 0.28711903806887423,
-    "value": 0.08342725045576016
+    "upper_95": 0.2871190380688774,
+    "value": 0.08342725045576291
+  },
+  "fleet_base_load_exam_cut_pct": {
+    "formatted": "7.9",
+    "lower_95": 5.890395093184662,
+    "patterns": [
+      "7·9"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 10.81057126008786,
+    "value": 7.868416983188334
+  },
+  "fleet_base_load_fixed_share_pct": {
+    "formatted": "60.7",
+    "lower_95": 45.947143699560705,
+    "patterns": [
+      "60·7"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 70.54802453407672,
+    "value": 60.65791508405833
+  },
+  "fleet_base_load_lmdi_examinations_per_scanner_pct": {
+    "formatted": "3.3",
+    "lower_95": -0.22073139393446975,
+    "patterns": [
+      "3·3"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 16.356924786966115,
+    "value": 3.2781323583211126
+  },
+  "fleet_base_load_lmdi_scanner_numbers_pct": {
+    "formatted": "21.0",
+    "lower_95": 16.038378136641253,
+    "patterns": [
+      "21·0"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 41.07652477011208,
+    "value": 20.960805588092455
+  },
+  "fleet_base_load_utilisation_p75_pct": {
+    "formatted": "35.3",
+    "lower_95": 17.58550602436826,
+    "patterns": [
+      "35·3"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 44.622193402670675,
+    "value": 35.300375414648144
+  },
+  "fleet_electricity_twh": {
+    "formatted": "4.75",
+    "lower_95": 3.9663946881962677,
+    "patterns": [
+      "4·75"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "TWh",
+    "upper_95": 5.4939974380865495,
+    "value": 4.752002008976064
+  },
+  "fleet_exam_cut_pct": {
+    "formatted": "4.2",
+    "lower_95": 2.7227987039534693,
+    "patterns": [
+      "4·2"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 7.1845016375648285,
+    "value": 4.231473033528468
+  },
+  "fleet_fixed_share_pct": {
+    "formatted": "78.8",
+    "lower_95": 64.07749181217586,
+    "patterns": [
+      "78·8"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 86.38600648023264,
+    "value": 78.84263483235765
+  },
+  "fleet_grid_q1_pct": {
+    "formatted": "80.6",
+    "lower_95": 62.993701830703316,
+    "patterns": [
+      "80·6"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 91.8793192174828,
+    "value": 80.56142603909505
+  },
+  "fleet_lmdi_examinations_per_scanner_pct": {
+    "formatted": "1.1",
+    "lower_95": -0.7129510252910001,
+    "patterns": [
+      "1·1"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 7.552970712747649,
+    "value": 1.0868035594610748
+  },
+  "fleet_lmdi_grid_pct": {
+    "formatted": "21.0",
+    "lower_95": -29.664511310368045,
+    "patterns": [
+      "21·0"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": -16.350626176402308,
+    "value": -20.96290438191305
+  },
+  "fleet_lmdi_net_pct": {
+    "formatted": "0.3",
+    "lower_95": -7.000517375137065,
+    "patterns": [
+      "0·3"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 22.90409549614516,
+    "value": 0.25134716283306024
+  },
+  "fleet_lmdi_scanner_numbers_pct": {
+    "formatted": "20.1",
+    "lower_95": 15.520816992812785,
+    "patterns": [
+      "20·1"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 39.71828881760162,
+    "value": 20.127447985285034
+  },
+  "fleet_total_mt": {
+    "formatted": "1.94",
+    "lower_95": 1.6184733271905167,
+    "patterns": [
+      "1·94"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "Mt CO2",
+    "upper_95": 2.248743468421477,
+    "value": 1.941032095623614
+  },
+  "fleet_utilisation_p75_pct": {
+    "formatted": "45.0",
+    "lower_95": 24.878884217457923,
+    "patterns": [
+      "45·0"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 56.058932614423476,
+    "value": 45.01029135674433
+  },
+  "fleet_variance_grid_pct": {
+    "formatted": "80.9",
+    "lower_95": 45.672185103357755,
+    "patterns": [
+      "80·9"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": 120.03038100799294,
+    "value": 80.92812698288185
+  },
+  "global_access_lower_quartile_low_carbon_mt": {
+    "formatted": "0.30",
+    "lower_95": 0.2532751297889167,
+    "patterns": [
+      "0·30"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "Mt CO2",
+    "upper_95": 0.3427901073670354,
+    "value": 0.29885866725172544
+  },
+  "global_access_lower_quartile_mt": {
+    "formatted": "3.17",
+    "lower_95": 2.6838707603380056,
+    "patterns": [
+      "3·17"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "Mt CO2",
+    "upper_95": 3.629213293704014,
+    "value": 3.171541129060672
+  },
+  "global_access_lower_quartile_twh": {
+    "formatted": "5.98",
+    "lower_95": 5.065502595778334,
+    "patterns": [
+      "5·98"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "TWh",
+    "upper_95": 6.855802147340707,
+    "value": 5.977173345034509
+  },
+  "global_china_india_replaced_mt": {
+    "formatted": "5.04",
+    "lower_95": 4.3355696180546595,
+    "patterns": [
+      "5·04"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "Mt CO2",
+    "upper_95": 5.86679332481619,
+    "value": 5.040973486973885
+  },
+  "global_electricity_twh": {
+    "formatted": "8.66",
+    "lower_95": 7.417940112,
+    "patterns": [
+      "8·66"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "TWh",
+    "upper_95": 9.974751012950005,
+    "value": 8.656029279
+  },
+  "global_footprint_mt": {
+    "formatted": "3.89",
+    "lower_95": 3.34780963019954,
+    "patterns": [
+      "3·89"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "Mt CO2",
+    "upper_95": 4.5204141756368,
+    "value": 3.8925889851832003
+  },
+  "global_grid_q1_reduction_pct": {
+    "formatted": "77.1",
+    "lower_95": 76.98285441924033,
+    "patterns": [
+      "77·1"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "%",
+    "upper_95": 77.22328085216999,
+    "value": 77.05150938573937
+  },
+  "global_hic_footprint_share_pct": {
+    "formatted": "56.7",
+    "lower_95": null,
+    "patterns": [
+      "56·7"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "%",
+    "upper_95": null,
+    "value": 56.70641868266048
+  },
+  "global_hic_kg_per_1000": {
+    "formatted": "1610",
+    "lower_95": null,
+    "patterns": [
+      "1610"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "kg CO2 per 1000 population",
+    "upper_95": null,
+    "value": 1609.992445969627
+  },
+  "global_hic_population_share_pct": {
+    "formatted": "17.5",
+    "lower_95": null,
+    "patterns": [
+      "17·5"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "%",
+    "upper_95": null,
+    "value": 17.509410667824724
+  },
+  "global_lic_kg_per_1000": {
+    "formatted": "17",
+    "lower_95": null,
+    "patterns": [
+      "17"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "kg CO2 per 1000 population",
+    "upper_95": null,
+    "value": 16.969422145220573
+  },
+  "global_mri_base_load_mt": {
+    "formatted": "1.84",
+    "lower_95": null,
+    "patterns": [
+      "1·84"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "Mt CO2",
+    "upper_95": null,
+    "value": 1.84190166315936
+  },
+  "global_mri_base_load_share_pct": {
+    "formatted": "47.3",
+    "lower_95": null,
+    "patterns": [
+      "47·3"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "%",
+    "upper_95": null,
+    "value": 47.318164598687346
+  },
+  "global_population_coverage_pct": {
+    "formatted": "98.4",
+    "lower_95": null,
+    "patterns": [
+      "98·4"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "%",
+    "upper_95": null,
+    "value": 98.4411723985456
+  },
+  "global_top4_share_pct": {
+    "formatted": "62.9",
+    "lower_95": null,
+    "patterns": [
+      "62·9"
+    ],
+    "source": "global_fleet_analysis",
+    "unit": "%",
+    "upper_95": null,
+    "value": 62.947675103005366
   },
   "lmdi_total_activity_kg": {
     "formatted": "+7058",
@@ -164,7 +505,7 @@
     "patterns": [
       "58.0 to 107.5"
     ],
-    "source": "write_tables: Table 1 summary",
+    "source": "record_examination_rate_medians",
     "unit": "exams per 1000 population",
     "upper_95": 107.5,
     "value": 82.5
@@ -177,6 +518,24 @@
     "unit": "%",
     "upper_95": null,
     "value": 4.2
+  },
+  "ndc_2030_reduction_pct": {
+    "formatted": "27.9",
+    "lower_95": null,
+    "patterns": [],
+    "source": "scenario_2030",
+    "unit": "%",
+    "upper_95": null,
+    "value": 27.86748042851257
+  },
+  "near_zero_2030_reduction_pct": {
+    "formatted": "83.6",
+    "lower_95": null,
+    "patterns": [],
+    "source": "scenario_2030",
+    "unit": "%",
+    "upper_95": null,
+    "value": 83.60211938607334
   },
   "q1_clean_reduction_fully_observed_pct": {
     "formatted": "61.6",

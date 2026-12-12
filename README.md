@@ -1,76 +1,100 @@
-# The Radiology Carbon Divide
+# Operational carbon footprint of CT and MRI: data and analysis code
 
 Data and analysis code for:
 
-> **The Radiology Carbon Divide: a Cross-National Accounting and Scenario
-> Analysis of CT and MRI Operational Carbon in 29 OECD Health Systems,
-> 2012-2021.** (Under review)
+> **Scanner Numbers, Grid Carbon Intensity, and the Operational Carbon
+> Footprint of CT and MRI: a Cross-Country Modelling Study.** (Manuscript in
+> preparation)
 
-The study estimates population-normalised operational CT/MRI carbon
-footprints (examinations per 1000 population × per-examination electricity
-use × electricity-grid carbon intensity) for 29 OECD health systems,
-2012-2021, and decomposes cross-national differences and within-country
-change into activity, energy-intensity, and grid components.
+The study has two parts.
+
+1. **Global estimate.** The operational footprint of CT and MRI in 2021 is
+   estimated from installed scanners in every country with scanner numbers
+   (175 countries), with electricity use per scanner-year calibrated to
+   published measurements of 49 scanners.
+2. **Analysis of OECD health systems.** For health systems with examination
+   data, electricity use is divided into fixed use per scanner and variable
+   use per examination. The change from 2012 to 2021 is decomposed (LMDI-I)
+   into contributions of scanner numbers, examinations per scanner, and grid
+   carbon intensity, and scenarios are compared.
 
 ## Repository layout
 
 ```
-data/external/     Committed source extracts (each row carries its source URL)
-data/processed/    Derived analysis panel + coverage audit
-scripts/           Panel construction pipeline
-src/greenradiology Analysis pipeline (figures, tables, statistics)
-outputs/analysis/data/key_numbers.json   Ledger of headline numbers as published
+data/external/          Committed source extracts (rows carry their source)
+data/processed/         Derived examination panel and coverage record
+scripts/                Panel construction, integrity check, global estimate
+src/greenradiology/     Analysis package
+outputs/analysis/data/  Derived datasets and results written by the pipeline
+tests/                  Tests of the scanner fleet and global estimate modules
 ```
 
 ## Data provenance
 
-| File | Source | Notes |
+| File | Source | Content |
 | --- | --- | --- |
-| `data/external/oecd_diagnostic_exams.csv` | OECD Health Statistics, `OECD.ELS.HD,DSD_HEALTH_PROC@DF_DIAG_EXAM` (SDMX API) | CT/MRI examinations per 1000 population, 2005-2023, all provider scopes |
-| `data/external/oecd_scanner_density.csv` | OECD Health Statistics (medical technology) | CT/MRI scanners per million population (utilisation sensitivity) |
-| `data/external/jpn_national_exams.csv` | MHLW NDB Open Data (1st-8th eds); Static Survey of Medical Institutions | Japan examination counts; per-row source URLs |
-| `data/external/tur_national_exams.csv` | Republic of Türkiye Ministry of Health, Health Statistics Yearbooks 2012-2021 | Hospital-scope examination counts; archived per-row URLs |
-| `data/external/ember_carbon_intensity_yearly.csv` | Ember yearly electricity data API | Grid carbon intensity (gCO2/kWh) |
-| `data/external/owid_carbon_intensity_electricity.csv` | Our World in Data grapher mirror of the Ember series | Fallback used for Chile |
-| `data/external/population.csv` | Our World in Data grapher population series (UN World Population Prospects compilation); each row carries its source, with World Bank WDI for the Japan 2011 anchor | Population denominators |
+| `data/external/iaea_imagine_ct_mri.csv` | IAEA IMAGINE database | CT and MRI scanner numbers by country |
+| `data/external/oecd_diagnostic_exams.csv` | OECD Health Statistics, diagnostic exams | CT and MRI examinations per 1000 population |
+| `data/external/oecd_scanner_density.csv`, `oecd_scanner_density_by_scope.csv` | OECD Health Statistics, medical technology | CT and MRI scanners per million population, by provider scope |
+| `data/external/jpn_national_exams.csv` | MHLW NDB Open Data; Static Survey of Medical Institutions | Examination numbers for Japan |
+| `data/external/tur_national_exams.csv` | Ministry of Health of Türkiye, Health Statistics Yearbooks | Examination numbers for Türkiye |
+| `data/external/scanner_energy_measurements.csv` | Published metering studies (source in each row) | Electricity use per scanner-year of 17 CT and 32 MRI scanners |
+| `data/external/ember_carbon_intensity_yearly.csv` | Ember | Grid carbon intensity for the OECD health systems |
+| `data/external/owid_carbon_intensity_electricity.csv` | Our World in Data (Ember series) | Grid carbon intensity for the global estimate |
+| `data/external/owid_global_population.csv`, `population.csv` | Our World in Data (UN World Population Prospects) | Population |
+| `data/external/world_bank_income_groups.csv` | World Bank | Income groups |
+| `data/external/national_scanner_counts.csv` | National sources (source in each row) | Scanner numbers for China and India used in a sensitivity analysis |
+| `data/external/owid_electricity_trade.csv`, `global_co2_emissions.csv` | Our World in Data | Inputs to additional calculations run by the pipeline and not reported in the article |
 
-SHA-256 checksums of the committed extracts are listed in
+SHA-256 checksums of the committed extracts are in
 `data/external/MANIFEST.sha256`.
-
-The derived panel (`data/processed/panel_carbon_divide.csv`) flags every
-imputed examination-rate cell (`ct_imputed`, `mri_imputed`; 16/580 cells,
-2.8%) and records each country's reporting scope (`provider_scope`: Total,
-Hospitals, Ambulatory for Hungary, National for Japan/Turkey).
-`data/processed/panel_coverage.csv` documents, for every OECD member and
-modality, the observed years and the inclusion decision with its reason.
 
 ## Reproducing the analysis
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
-# 1) Rebuild the panel from the committed extracts (no network needed)
-.venv/bin/python scripts/build_panel.py
+# 1) Check the committed extracts against their checksums
+.venv/bin/python scripts/check_data_integrity.py
 
-# 2) Run the full analysis (figures, tables, statistics)
-PYTHONPATH=src .venv/bin/python -m greenradiology.analysis --skip-map
+# 2) Rebuild the examination panel from the committed extracts (no network)
+PYTHONPATH=src .venv/bin/python scripts/build_panel.py
+
+# 3) Run the analysis (scanner fleet model and global estimate)
+PYTHONPATH=src .venv/bin/python -m greenradiology.analysis
 ```
 
-Outputs are written under `outputs/`. Headline values can be compared
-against `outputs/analysis/data/key_numbers.json`, which records every
-manuscript number with its bootstrap interval where applicable.
+Step 3 takes about four minutes and writes the datasets in
+`outputs/analysis/data/`. The committed copies of these files are the
+outputs of this pipeline, and a rerun reproduces them to within
+floating-point rounding. The code that draws the figures and renders the
+tables of the article is not part of this repository.
+`requirements.lock.txt` lists the package versions used.
 
-Inclusion rules (both modalities ≥6 observed in-window years; interior
-gaps interpolated across brackets ≤3 years using 2005-2023 anchors; edge
-fill ≤1 year; all imputations flagged) are implemented and documented in
-`scripts/build_panel.py`.
+Main outputs:
 
-## Licences
+| File | Content |
+| --- | --- |
+| `global_fleet_summary.csv`, `global_fleet_income_groups.csv`, `global_fleet_country.csv` | Global estimate: totals, income groups, countries |
+| `global_fleet_access_expansion.csv` | Scenario with higher scanner density |
+| `global_fleet_sensitivity.csv`, `global_fleet_imagine_vs_oecd.csv` | Sensitivity analyses of the global estimate |
+| `fleet_country_2021.csv`, `fleet_summary_2021.csv` | OECD health systems in 2021, with uncertainty intervals |
+| `fleet_lmdi_2012_2021.csv` | Decomposition of change from 2012 to 2021 |
+| `fleet_base_load_summary_2021.csv`, `fleet_sensitivity.csv`, `fleet_leave_one_out_2021.csv`, `fleet_leave_one_source_out.csv` | Lower bound and sensitivity analyses |
+| `fleet_calibration.csv`, `fleet_base_load_inputs.csv` | Electricity use values |
 
-- **Code** (`scripts/`, `src/`): MIT License (see `LICENSE`).
-- **Committed data extracts**: remain subject to the terms of their
-  original providers — OECD (OECD terms of use), Ember and Our World in
-  Data (CC BY 4.0), World Bank (CC BY 4.0), MHLW open data (Government of
-  Japan Standard Terms of Use, CC BY 4.0-compatible), Türkiye Ministry of
-  Health yearbooks (cited factual statistics). Please attribute the
-  original sources listed above when reusing the extracts.
+The pipeline also writes outputs of an earlier examination-based analysis
+(for example `lmdi_decomposition.csv`, `scenario_2030.csv`) and of
+additional calculations that the article does not report.
+
+## Tests
+
+```bash
+.venv/bin/pip install pytest
+PYTHONPATH=src:. .venv/bin/python -m pytest -q tests
+```
+
+## Licence
+
+Code is released under the MIT License (see `LICENSE`). The source extracts
+remain subject to the terms of their original providers.
