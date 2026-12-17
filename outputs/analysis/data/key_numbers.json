@@ -105,27 +105,27 @@
     "upper_95": 70.54802453407672,
     "value": 60.65791508405833
   },
-  "fleet_base_load_lmdi_examinations_per_scanner_pct": {
-    "formatted": "3.3",
-    "lower_95": -0.22073139393446975,
+  "fleet_base_load_lmdi_examination_numbers_pct": {
+    "formatted": "10.2",
+    "lower_95": 4.529858270487708,
     "patterns": [
-      "3·3"
+      "10·2"
     ],
     "source": "scanner_fleet_analysis",
     "unit": "%",
-    "upper_95": 16.356924786966115,
-    "value": 3.2781323583211126
+    "upper_95": 32.74357041932112,
+    "value": 10.227415188897258
   },
   "fleet_base_load_lmdi_scanner_numbers_pct": {
-    "formatted": "21.0",
-    "lower_95": 16.038378136641253,
+    "formatted": "14.0",
+    "lower_95": 10.962294678053217,
     "patterns": [
-      "21·0"
+      "14·0"
     ],
     "source": "scanner_fleet_analysis",
     "unit": "%",
-    "upper_95": 41.07652477011208,
-    "value": 20.960805588092455
+    "upper_95": 25.744775756622772,
+    "value": 14.011522757516307
   },
   "fleet_base_load_utilisation_p75_pct": {
     "formatted": "35.3",
@@ -182,16 +182,16 @@
     "upper_95": 91.8793192174828,
     "value": 80.56142603909505
   },
-  "fleet_lmdi_examinations_per_scanner_pct": {
-    "formatted": "1.1",
-    "lower_95": -0.7129510252910001,
+  "fleet_lmdi_examination_numbers_pct": {
+    "formatted": "5.5",
+    "lower_95": 2.4269165291880666,
     "patterns": [
-      "1·1"
+      "5·5"
     ],
     "source": "scanner_fleet_analysis",
     "unit": "%",
-    "upper_95": 7.552970712747649,
-    "value": 1.0868035594610748
+    "upper_95": 19.189992799711437,
+    "value": 5.492559767333958
   },
   "fleet_lmdi_grid_pct": {
     "formatted": "21.0",
@@ -216,15 +216,15 @@
     "value": 0.25134716283306024
   },
   "fleet_lmdi_scanner_numbers_pct": {
-    "formatted": "20.1",
-    "lower_95": 15.520816992812785,
+    "formatted": "15.7",
+    "lower_95": 11.826452797063181,
     "patterns": [
-      "20·1"
+      "15·7"
     ],
     "source": "scanner_fleet_analysis",
     "unit": "%",
-    "upper_95": 39.71828881760162,
-    "value": 20.127447985285034
+    "upper_95": 29.378976672698077,
+    "value": 15.721691777412158
   },
   "fleet_total_mt": {
     "formatted": "1.94",

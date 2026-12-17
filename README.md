@@ -15,7 +15,7 @@ The study has two parts.
 2. **Analysis of OECD health systems.** For health systems with examination
    data, electricity use is divided into fixed use per scanner and variable
    use per examination. The change from 2012 to 2021 is decomposed (LMDI-I)
-   into contributions of scanner numbers, examinations per scanner, and grid
+   into contributions of scanner numbers, examination numbers, and grid
    carbon intensity, and scenarios are compared.
 
 ## Repository layout

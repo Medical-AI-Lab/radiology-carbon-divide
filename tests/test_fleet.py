@@ -111,25 +111,53 @@ def test_weighted_lmdi_sums_to_change_and_separates_the_three_factors():
     p1 = _frame().assign(weight=[1000.0, 2000.0, 500.0, 4000.0])
     par = fleet.calibrate({"CT": 26_000.0, "MRI": 120_000.0},
                           {"CT": 6_000.0, "MRI": 5_000.0})
-    # More scanners at unchanged examinations per scanner and grid.
+    # More scanners at unchanged examination numbers and grid.
     p0 = p1.copy()
-    p0[["CT", "MRI", "ct_exams_per_1000", "mri_exams_per_1000"]] *= 0.8
+    p0[["CT", "MRI"]] *= 0.8
     dec = fleet.lmdi(p0, p1, par)
     assert np.allclose(dec["residual"], 0)
-    assert np.allclose(dec["examinations_per_scanner"], 0)
+    assert np.allclose(dec["examination_numbers"], 0)
     assert np.allclose(dec["grid"], 0)
     assert np.allclose(dec["scanner_numbers"], dec["change"])
-    # More examinations per scanner only: the fixed component does not respond.
+    # More examinations only: the fixed component does not respond.
     p0 = p1.copy()
     p0[["ct_exams_per_1000", "mri_exams_per_1000"]] *= 0.8
     dec = fleet.lmdi(p0, p1, par)
     variable = fleet.components(p1, par)[["CT_var", "MRI_var"]].sum(axis=1) * p1["weight"]
     assert np.allclose(dec["scanner_numbers"], 0)
-    assert np.allclose(dec["examinations_per_scanner"], variable * 0.2)
-    # Population growth at unchanged density counts as scanner numbers.
+    assert np.allclose(dec["examination_numbers"], variable * 0.2)
+    # Higher population at unchanged rates increases both national counts.
     p0 = p1.assign(weight=p1["weight"] * 0.9)
     dec = fleet.lmdi(p0, p1, par)
-    assert np.allclose(dec["scanner_numbers"], dec["change"])
+    fixed = fleet.components(p1, par)[["CT_fixed", "MRI_fixed"]].sum(axis=1) * p1["weight"]
+    assert np.allclose(dec["scanner_numbers"], fixed * 0.1)
+    assert np.allclose(dec["examination_numbers"], variable * 0.1)
+    assert np.allclose(dec["residual"], 0)
+
+
+def test_lmdi_no_fixed_use_assigns_no_change_to_scanners():
+    p1 = _frame()
+    p0 = p1.copy()
+    p0[["CT", "MRI", "ct_exams_per_1000", "mri_exams_per_1000"]] *= 0.5
+    par = fleet.calibrate_base_load({"CT": 26_000.0, "MRI": 120_000.0},
+                                    {"CT": 6_000.0, "MRI": 5_000.0}, mri_kw=0.0)
+    dec = fleet.lmdi(p0, p1, par)
+    assert (dec["scanner_numbers"] == 0).all()
+    assert np.allclose(dec["examination_numbers"], dec["change"])
+
+
+def test_lmdi_pct_reports_the_scanner_minus_examination_contrast():
+    p1 = _frame().assign(weight=[1000.0, 2000.0, 500.0, 4000.0])
+    p0 = p1.assign(weight=p1["weight"] * 0.9, grid_gco2=p1["grid_gco2"] * 1.3)
+    p0["CT"] *= 1.2
+    p0["mri_exams_per_1000"] *= 0.6
+    par = fleet.calibrate({"CT": 26_000.0, "MRI": 120_000.0},
+                          {"CT": 6_000.0, "MRI": 5_000.0})
+    dec = fleet.lmdi(p0, p1, par)
+    assert np.allclose(dec["residual"], 0)
+    pct = fleet.lmdi_pct(dec)
+    assert np.isclose(pct["lmdi_scanner_minus_examination_pp"],
+                      pct["lmdi_scanner_numbers_pct"] - pct["lmdi_examination_numbers_pct"])
 
 
 def test_density_is_taken_in_the_examination_scope_and_completed_by_panel_rules():

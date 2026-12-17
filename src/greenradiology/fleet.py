@@ -37,8 +37,8 @@ used, the result is a lower bound on the share of the footprint that depends
 on scanner numbers.
 
 Change over time. An additive LMDI-I decomposition divides the 2012-2021
-change in each national footprint into scanner numbers, examinations per
-scanner, and grid carbon intensity.
+change in each national footprint into scanner numbers, examination
+numbers, and grid carbon intensity.
 """
 from __future__ import annotations
 
@@ -222,14 +222,12 @@ def _logmean(a, b):
 
 
 def lmdi(p0, p1, par):
-    """Additive LMDI-I: scanner numbers, examinations per scanner, grid.
+    """Additive LMDI-I: scanner numbers, examination numbers, grid.
 
     p0 and p1 hold the same countries in the same order. With a weight column
-    the footprints are national totals and scanner numbers are counts;
-    without it they are per 1000 population. The fixed component is
-    scanners x fixed electricity x grid, and the variable component is
-    scanners x examinations per scanner x variable electricity x grid, so the
-    three effects sum to the change.
+    the footprints are national totals and both counts include population
+    change. Without it, the quantities are per 1000 population. Only fixed
+    electricity is attributed to scanner numbers.
     """
     w0, w1 = _weight(p0).to_numpy(), _weight(p1).to_numpy()
     c0, c1 = components(p0, par), components(p1, par)
@@ -239,30 +237,34 @@ def lmdi(p0, p1, par):
     grd = np.zeros(len(p0))
     for m in MODALITIES:
         ln_n = np.log(p1[m].to_numpy() * w1 / (p0[m].to_numpy() * w0))
-        ln_u = np.log(utilisation(p1, m).to_numpy() / utilisation(p0, m).to_numpy())
+        col = ACT_COL[m]
+        ln_a = np.log(p1[col].to_numpy() * w1 / (p0[col].to_numpy() * w0))
         wf = _logmean(c1[f"{m}_fixed"].to_numpy() * w1, c0[f"{m}_fixed"].to_numpy() * w0)
         wv = _logmean(c1[f"{m}_var"].to_numpy() * w1, c0[f"{m}_var"].to_numpy() * w0)
-        num += (wf + wv) * ln_n
-        use += wv * ln_u
+        num += wf * ln_n
+        use += wv * ln_a
         grd += (wf + wv) * ln_g
     t0 = c0.sum(axis=1).to_numpy() * w0
     t1 = c1.sum(axis=1).to_numpy() * w1
     return pd.DataFrame({
         "footprint_2012": t0, "footprint_2021": t1, "change": t1 - t0,
-        "scanner_numbers": num, "examinations_per_scanner": use, "grid": grd,
+        "scanner_numbers": num, "examination_numbers": use, "grid": grd,
         "residual": (t1 - t0) - (num + use + grd)}, index=p0.index)
 
 
 def lmdi_pct(x):
     """Aggregate change and contributions as percentages of the 2012 total."""
     s = x[["footprint_2012", "change", "scanner_numbers",
-           "examinations_per_scanner", "grid"]].sum()
+           "examination_numbers", "grid"]].sum()
     return {"lmdi_countries": len(x),
             "lmdi_index_2012_kg": s["footprint_2012"],
             "lmdi_net_pct": s["change"] / s["footprint_2012"] * 100,
             "lmdi_scanner_numbers_pct": s["scanner_numbers"] / s["footprint_2012"] * 100,
-            "lmdi_examinations_per_scanner_pct":
-                s["examinations_per_scanner"] / s["footprint_2012"] * 100,
+            "lmdi_examination_numbers_pct":
+                s["examination_numbers"] / s["footprint_2012"] * 100,
+            # Form the paired contrast before taking uncertainty quantiles.
+            "lmdi_scanner_minus_examination_pp":
+                (s["scanner_numbers"] - s["examination_numbers"]) / s["footprint_2012"] * 100,
             "lmdi_grid_pct": s["grid"] / s["footprint_2012"] * 100}
 
 
@@ -628,15 +630,14 @@ def scanner_fleet_analysis(panel, scoped, pop, output_dir, record=None,
     rec("fleet_variance_grid_pct", summary, "variance_grid_pct")
     rec("fleet_lmdi_net_pct", summary, "lmdi_net_pct")
     rec("fleet_lmdi_scanner_numbers_pct", summary, "lmdi_scanner_numbers_pct")
-    rec("fleet_lmdi_examinations_per_scanner_pct", summary,
-        "lmdi_examinations_per_scanner_pct")
+    rec("fleet_lmdi_examination_numbers_pct", summary, "lmdi_examination_numbers_pct")
     rec("fleet_lmdi_grid_pct", summary, "lmdi_grid_pct")
     rec("fleet_base_load_fixed_share_pct", bound, "fixed_share_pct")
     rec("fleet_base_load_exam_cut_pct", bound, "exam_cut_pct")
     rec("fleet_base_load_utilisation_p75_pct", bound, "utilisation_p75_pct")
     rec("fleet_base_load_lmdi_scanner_numbers_pct", bound, "lmdi_scanner_numbers_pct")
-    rec("fleet_base_load_lmdi_examinations_per_scanner_pct", bound,
-        "lmdi_examinations_per_scanner_pct")
+    rec("fleet_base_load_lmdi_examination_numbers_pct", bound,
+        "lmdi_examination_numbers_pct")
 
     return {"calibration": cal, "country": tab, "summary": summary, "sensitivity": sens,
             "leave_one_out": loo, "leave_one_source_out": src_loo,
