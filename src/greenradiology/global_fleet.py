@@ -194,7 +194,7 @@ def global_fleet_analysis(output_dir, year=YEAR, n_iter=N_ITER, seed=SEED, recor
     inc = by_income(c)
     hic = inc.set_index("income_group")["footprint_kg_per_1000"]
     summary["hic_to_lic_ratio_per_1000"] = float(hic["HIC"] / hic["LIC"])
-    # Quartile 1 counterfactual: mean grid intensity of the lowest quartile of countries.
+    # Scenario with lower grid carbon intensity: mean grid intensity of the lowest quartile of countries.
     g_q1 = float(have.loc[have["grid_gco2"] <= have["grid_gco2"].quantile(0.25),
                           "grid_gco2"].mean())
     summary["grid_q1_gco2"] = g_q1
