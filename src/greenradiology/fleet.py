@@ -180,6 +180,24 @@ def scenarios(d, par):
     return res
 
 
+def fewer_scanners(d):
+    """Scanner numbers removed in the scenario with fewer scanners, by modality."""
+    rows = []
+    for m in MODALITIES:
+        u = utilisation(d, m)
+        n = d[m] * d["population"] / 1e6
+        removed = n * (1 - np.minimum(u / u.quantile(0.75), 1.0))
+        rows.append({"modality": m, "scanners": n.sum(), "scanners_removed": removed.sum(),
+                     "countries_below_upper_quartile": int((u < u.quantile(0.75)).sum())})
+    out = pd.DataFrame(rows)
+    both = {"modality": "CT and MRI", "scanners": out["scanners"].sum(),
+            "scanners_removed": out["scanners_removed"].sum(),
+            "countries_below_upper_quartile": np.nan}
+    out = pd.concat([out, pd.DataFrame([both])], ignore_index=True)
+    out["removed_pct"] = out["scanners_removed"] / out["scanners"] * 100
+    return out
+
+
 def _weight(d):
     """Population in thousands when present, otherwise equal country weights."""
     return d["weight"] if "weight" in d.columns else pd.Series(1.0, index=d.index)
@@ -404,6 +422,8 @@ def scanner_fleet_analysis(panel, scoped, pop, output_dir, record=None,
         "in_decomposition": d.index.isin(both),
     }).sort_values("footprint_kg_per_1000", ascending=False)
     tab.to_csv(output_dir / "fleet_country_2021.csv")
+    fewer = fewer_scanners(d)
+    fewer.to_csv(output_dir / "fleet_fewer_scanners_2021.csv", index=False)
 
     # ---- descriptive quantities
     energy = tab["electricity_kwh_per_1000"]
@@ -639,10 +659,21 @@ def scanner_fleet_analysis(panel, scoped, pop, output_dir, record=None,
     rec("fleet_base_load_lmdi_examination_numbers_pct", bound,
         "lmdi_examination_numbers_pct")
 
+    for _, r in fewer.iterrows():
+        tag = r["modality"].lower().replace(" and ", "_")
+        pct = f"{r['removed_pct']:.1f}"
+        record(f"fleet_fewer_scanners_{tag}_removed_pct", r["removed_pct"], unit="%",
+               formatted=pct, patterns=[pct.replace(".", "·")],
+               source="scanner_fleet_analysis")
+        if tag != "ct_mri":
+            record(f"fleet_fewer_scanners_{tag}_removed", r["scanners_removed"],
+                   unit="scanners", formatted=f"{r['scanners_removed']:,.0f}",
+                   source="scanner_fleet_analysis")
+
     return {"calibration": cal, "country": tab, "summary": summary, "sensitivity": sens,
             "leave_one_out": loo, "leave_one_source_out": src_loo,
             "base_load_summary": bound, "base_load_inputs": base_load_inputs,
             "descriptive": desc, "quartiles": quart,
-            "lmdi": dec, "lmdi_base_load": dec_bound,
+            "fewer_scanners": fewer, "lmdi": dec, "lmdi_base_load": dec_bound,
             "u_ref": u_ref, "par": par, "bound_par": bound_par, "data": d,
             "panel": ok}

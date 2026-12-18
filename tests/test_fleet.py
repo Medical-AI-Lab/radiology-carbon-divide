@@ -200,3 +200,18 @@ def test_import_adjustment_changes_only_european_net_importers(tmp_path):
     out = fleet.import_adjusted_grid(df, path)
     assert np.isclose(out[0], (60 * 100 + 20 * 300) / 80)
     assert out[1] == 60.0 and out[2] == 500.0
+
+
+def test_fewer_scanners_removes_only_below_the_upper_quartile():
+    d = _frame()
+    if "population" not in d.columns:
+        d["population"] = 1e6
+    out = fleet.fewer_scanners(d).set_index("modality")
+    for m in fleet.MODALITIES:
+        u = fleet.utilisation(d, m)
+        n = d[m] * d["population"] / 1e6
+        kept = (n * np.minimum(u / u.quantile(0.75), 1.0)).sum()
+        assert np.isclose(out.loc[m, "scanners"] - out.loc[m, "scanners_removed"], kept)
+        assert 0 <= out.loc[m, "removed_pct"] < 100
+    assert np.isclose(out.loc["CT and MRI", "scanners_removed"],
+                      out.loc[["CT", "MRI"], "scanners_removed"].sum())

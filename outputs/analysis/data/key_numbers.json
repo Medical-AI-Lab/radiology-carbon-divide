@@ -61,27 +61,27 @@
   },
   "fd_elasticity": {
     "formatted": "-0.040",
-    "lower_95": -0.13155337394648955,
+    "lower_95": -0.13155337394648942,
     "patterns": [
       "-0.132 to 0.051",
       "-0.132〜0.051"
     ],
     "source": "within_country_decoupling",
     "unit": "elasticity",
-    "upper_95": 0.05056926548601248,
-    "value": -0.040492054230238536
+    "upper_95": 0.050569265486012524,
+    "value": -0.04049205423023844
   },
   "fe_elasticity": {
     "formatted": "0.083",
-    "lower_95": -0.12026453715735158,
+    "lower_95": -0.12026453715735316,
     "patterns": [
       "-0.120 to 0.287",
       "-0.120〜0.287"
     ],
     "source": "within_country_decoupling",
     "unit": "elasticity",
-    "upper_95": 0.2871190380688774,
-    "value": 0.08342725045576291
+    "upper_95": 0.28711903806887595,
+    "value": 0.08342725045576138
   },
   "fleet_base_load_exam_cut_pct": {
     "formatted": "7.9",
@@ -135,7 +135,7 @@
     ],
     "source": "scanner_fleet_analysis",
     "unit": "%",
-    "upper_95": 44.622193402670675,
+    "upper_95": 44.62219340267066,
     "value": 35.300375414648144
   },
   "fleet_electricity_twh": {
@@ -159,6 +159,57 @@
     "unit": "%",
     "upper_95": 7.1845016375648285,
     "value": 4.231473033528468
+  },
+  "fleet_fewer_scanners_ct_mri_removed_pct": {
+    "formatted": "52.1",
+    "lower_95": null,
+    "patterns": [
+      "52·1"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": null,
+    "value": 52.12576402243329
+  },
+  "fleet_fewer_scanners_ct_removed": {
+    "formatted": "22,858",
+    "lower_95": null,
+    "patterns": [],
+    "source": "scanner_fleet_analysis",
+    "unit": "scanners",
+    "upper_95": null,
+    "value": 22858.333017756442
+  },
+  "fleet_fewer_scanners_ct_removed_pct": {
+    "formatted": "50.1",
+    "lower_95": null,
+    "patterns": [
+      "50·1"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": null,
+    "value": 50.0537398452962
+  },
+  "fleet_fewer_scanners_mri_removed": {
+    "formatted": "18,208",
+    "lower_95": null,
+    "patterns": [],
+    "source": "scanner_fleet_analysis",
+    "unit": "scanners",
+    "upper_95": null,
+    "value": 18208.118178478162
+  },
+  "fleet_fewer_scanners_mri_removed_pct": {
+    "formatted": "55.0",
+    "lower_95": null,
+    "patterns": [
+      "55·0"
+    ],
+    "source": "scanner_fleet_analysis",
+    "unit": "%",
+    "upper_95": null,
+    "value": 54.983139496961456
   },
   "fleet_fixed_share_pct": {
     "formatted": "78.8",

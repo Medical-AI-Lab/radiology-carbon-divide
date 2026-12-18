@@ -5,15 +5,20 @@ ct_cagr_2019_median_pct,4.2,,,%,4.2,growth_rate_robustness
 ct_cagr_median_pct,3.926511724018611,2.2893543839478614,5.1798552332145364,%,3.9,bootstrap_headline_cis
 ct_rate_2021_median,156.8,133.5,218.1,exams per 1000 population,156.8,record_examination_rate_medians
 ct_trend_growth_median_pct,3.6,,,%,3.6,growth_rate_robustness
-fd_elasticity,-0.040492054230238536,-0.13155337394648955,0.05056926548601248,elasticity,-0.040,within_country_decoupling
-fe_elasticity,0.08342725045576291,-0.12026453715735158,0.2871190380688774,elasticity,0.083,within_country_decoupling
+fd_elasticity,-0.04049205423023844,-0.13155337394648942,0.050569265486012524,elasticity,-0.040,within_country_decoupling
+fe_elasticity,0.08342725045576138,-0.12026453715735316,0.28711903806887595,elasticity,0.083,within_country_decoupling
 fleet_base_load_exam_cut_pct,7.868416983188334,5.890395093184662,10.81057126008786,%,7.9,scanner_fleet_analysis
 fleet_base_load_fixed_share_pct,60.65791508405833,45.947143699560705,70.54802453407672,%,60.7,scanner_fleet_analysis
 fleet_base_load_lmdi_examination_numbers_pct,10.227415188897258,4.529858270487708,32.74357041932112,%,10.2,scanner_fleet_analysis
 fleet_base_load_lmdi_scanner_numbers_pct,14.011522757516307,10.962294678053217,25.744775756622772,%,14.0,scanner_fleet_analysis
-fleet_base_load_utilisation_p75_pct,35.300375414648144,17.58550602436826,44.622193402670675,%,35.3,scanner_fleet_analysis
+fleet_base_load_utilisation_p75_pct,35.300375414648144,17.58550602436826,44.62219340267066,%,35.3,scanner_fleet_analysis
 fleet_electricity_twh,4.752002008976064,3.9663946881962677,5.4939974380865495,TWh,4.75,scanner_fleet_analysis
 fleet_exam_cut_pct,4.231473033528468,2.7227987039534693,7.1845016375648285,%,4.2,scanner_fleet_analysis
+fleet_fewer_scanners_ct_mri_removed_pct,52.12576402243329,,,%,52.1,scanner_fleet_analysis
+fleet_fewer_scanners_ct_removed,22858.333017756442,,,scanners,"22,858",scanner_fleet_analysis
+fleet_fewer_scanners_ct_removed_pct,50.0537398452962,,,%,50.1,scanner_fleet_analysis
+fleet_fewer_scanners_mri_removed,18208.118178478162,,,scanners,"18,208",scanner_fleet_analysis
+fleet_fewer_scanners_mri_removed_pct,54.983139496961456,,,%,55.0,scanner_fleet_analysis
 fleet_fixed_share_pct,78.84263483235765,64.07749181217586,86.38600648023264,%,78.8,scanner_fleet_analysis
 fleet_grid_q1_pct,80.56142603909505,62.993701830703316,91.8793192174828,%,80.6,scanner_fleet_analysis
 fleet_lmdi_examination_numbers_pct,5.492559767333958,2.4269165291880666,19.189992799711437,%,5.5,scanner_fleet_analysis
