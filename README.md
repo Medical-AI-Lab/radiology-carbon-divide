@@ -3,7 +3,7 @@
 Data and analysis code for:
 
 > **Scanner Numbers, Grid Carbon Intensity, and the Operational Carbon
-> Footprint of CT and MRI: a Cross-Country Modelling Study.** (Manuscript in
+> Footprint of CT and MRI: a Global Modelling Study.** (Manuscript in
 > preparation)
 
 The study has two parts.
